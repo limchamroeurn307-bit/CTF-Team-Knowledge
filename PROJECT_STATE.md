@@ -39,20 +39,19 @@ A permanent, expandable CTF knowledge base for a four-person team (P1 RE+Forensi
 See README.md. Key generated files: `KNOWLEDGE/INDEX.md` (taxonomy), `meta/status.json` (per-chapter status), `LAB/web-lab/results/` (verbatim demo output).
 
 ## Storage
-- **GitHub:** **not connected** (no GitHub account linked to the session). The repository exists locally with commits (see STORAGE_AND_SYNC_LOG.md). The full repo including `.git` is delivered as `CTF-Team-Knowledge-repo.zip`.
+- **GitHub:** private repo https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge, `main` pushed and verified (see STORAGE_AND_SYNC_LOG.md).
 - **Google Drive:** folder **CTF Team Preparation** created and populated (4 Google Docs + 4 files); links in STORAGE_AND_SYNC_LOG.md.
 
 ## Blockers
-1. GitHub access: link a GitHub account in claude.ai settings (or push manually; commands in STORAGE_AND_SYNC_LOG.md).
-2. Past challenge material: notes and artifacts for IndigoNotes, angrybird, the PCAP/stego challenge, the cyclist OSINT challenge, the pip-package challenge and the hash/impostor puzzle.
+1. Past challenge material: notes and artifacts for IndigoNotes, angrybird, the PCAP/stego challenge, the cyclist OSINT challenge, the pip-package challenge and the hash/impostor puzzle.
 
 ## Exact next actions (in order)
-1. **Push to GitHub** (private repo `CTF-Team-Knowledge`); record the URL and commit in STORAGE_AND_SYNC_LOG.md.
-2. **Next category: Cryptography** (P2; weakest existing coverage). Build `LAB/crypto-lab/` with SageMath-free Python solves first (classical → encodings → RSA family), then 44 chapters with the same sync/QA pipeline, plus `SCRIPTS/ctf-toolkit/crypto/` (xor_solver, rsa_analyzer, classical_cipher_solver, modular_arithmetic, frequency_analyzer) with tests.
-3. Then PWN (needs gcc toy binaries + pwntools; gdb is present, checksec/ROPgadget must be installed), then Reverse Engineering + Forensics, then OSINT and Misc.
-4. Remaining Shared Fundamentals 04–11.
-5. Archive the six team-reported challenges once material is supplied (CHALLENGES/README.md workflow).
-6. Re-run `python3 meta/build_deliverables.py` and `python3 meta/build_tracker.py`, then **update the existing Drive files** (don't create duplicates; IDs are in the storage log).
+1. **Next category: Cryptography** (P2; weakest existing coverage). Build `LAB/crypto-lab/` with SageMath-free Python solves first (classical → encodings → RSA family), then 44 chapters with the same sync/QA pipeline, plus `SCRIPTS/ctf-toolkit/crypto/` (xor_solver, rsa_analyzer, classical_cipher_solver, modular_arithmetic, frequency_analyzer) with tests.
+2. Then PWN (needs gcc toy binaries + pwntools; gdb is present, checksec/ROPgadget must be installed), then Reverse Engineering + Forensics, then OSINT and Misc.
+3. Remaining Shared Fundamentals 04–11.
+4. Archive the six team-reported challenges once material is supplied (CHALLENGES/README.md workflow).
+5. Re-run `python3 meta/build_deliverables.py` and `python3 meta/build_tracker.py`, then **update the existing Drive files** (don't create duplicates; IDs are in the storage log).
 
 ## Session-start checklist (for humans and AI)
+`git clone https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge` (or `git pull`), then:
 Read README.md → this file → STORAGE_AND_SYNC_LOG.md → `KNOWLEDGE/INDEX.md` → `CHALLENGES/CHALLENGE_INDEX.md`. Run `python3 meta/qa_check.py` and `python3 LAB/web-lab/run_all.py` to confirm a healthy baseline before adding anything.

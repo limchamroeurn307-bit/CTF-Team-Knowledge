@@ -11,7 +11,7 @@
 | 4. Cheat sheets | `CTF_Competition_Cheat_Sheets.pdf` (13 pages): universal checklist, decision tree, team and AI rules, web first-15-minutes, symptom map, 42 quick-reference tables | **Done (web + universal)** |
 | 5. Progress tracker | `CTF_Team_Progress_Tracker.xlsx`: Dashboard, Members, Skills Matrix, Practice Log, Type Coverage (all 247 types), Mock Competitions, Weak Areas, Training Progress, Competition Log | **Done** (2,382 formulas, 0 errors) |
 | 6. This report | `PROJECT_COMPLETION_REPORT.md` | Done |
-| 7. GitHub repository | `CTF-Team-Knowledge-repo.zip` (full repo incl. `.git`, commit `4f1b81f` + follow-up) | **Built locally; NOT pushed** (no GitHub access) |
+| 7. GitHub repository | https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge (private) | **Pushed and verified** |
 | 8. Drive library | folder *CTF Team Preparation* with the 4 central Google Docs + 4 files | **Done** (links in STORAGE_AND_SYNC_LOG.md) |
 | 9. Storage log | `STORAGE_AND_SYNC_LOG.md` | Done |
 
@@ -46,8 +46,8 @@ Also: `LAB/web-lab` (7 local vulnerable services + real headless-Chrome admin bo
 - Some advanced statements (e.g. CVE mentions, framework quirks) come from general knowledge and are not lab-verified. They appear in sections C and I, never in the verified demos.
 
 ## 6. Storage
-- **GitHub:** not pushed. Blocked by missing GitHub access; manual push commands are in STORAGE_AND_SYNC_LOG.md.
+- **GitHub:** pushed to the private repo above; verified with the GitHub API.
 - **Google Drive:** synchronized (8 items). Folder: https://drive.google.com/drive/folders/1u6OG291P2myoc9rbCJXCbNxK449clUQF
 
 ## 7. Next session
-Start with PROJECT_STATE.md → "Exact next actions": push to GitHub, then the Cryptography category with a `LAB/crypto-lab` and the same verify → sync → QA → build pipeline.
+Start with PROJECT_STATE.md → "Exact next actions": the Cryptography category with a `LAB/crypto-lab` and the same verify → sync → QA → build pipeline.

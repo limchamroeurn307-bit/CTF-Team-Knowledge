@@ -9,18 +9,14 @@ Only facts confirmed by tool results are recorded here. Nothing is assumed uploa
 - Commit `4f1b81f`: "Session 1: foundation + complete Web category" (203 files). Confirmed by `git log`.
 - Follow-up commit adding this log, the completion report and the rebuilt repo zip: see `git log` (made after this entry was written).
 - Secret scan of tracked files (`git ls-files | grep -iE "\.env$|secret|\.pem$|\.key$"`): **no matches**. Lab secret files are generated at run time and gitignored. `LAB/web-lab/flags.py` contains fake training flags only.
-- Delivered copy: `CTF-Team-Knowledge-repo.zip` (whole repository **including `.git`** history).
+- Delivered copy: `CTF-Team-Knowledge-repo.zip` (whole repository **including `.git`** history, as of `bc32e69`).
 
 ### GitHub
-- **Status: NOT PUSHED.** No GitHub account is linked to the session (`list_repos`: "no GitHub account linked"), so no repository was inspected, created or pushed. No URL exists yet.
-- To push manually (keeps the repo private):
-  ```bash
-  unzip CTF-Team-Knowledge-repo.zip && cd CTF-Team-Knowledge
-  gh repo create CTF-Team-Knowledge --private --source . --remote origin --push
-  # or: create an empty private repo on github.com, then
-  git remote add origin git@github.com:<owner>/CTF-Team-Knowledge.git && git push -u origin main
-  ```
-- Next storage action: after the push, record the repo URL and pushed commit here.
+- **Status: PUSHED (2026-12-12).** Private repository **https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge** (default branch `main`).
+- Pushed commits: `4f1b81f` (foundation + Web) and `bc32e69` (storage log, report, state). Confirmed with the GitHub API: repo `private: true`, `main` at `bc32e69`, `LAB/web-lab/RESULTS.md` readable.
+- The repository was created by the owner on github.com (the Claude GitHub App can't create repositories: HTTP 403 "Resource not accessible by integration") and then granted to the app.
+- Tracked-file secret scan before push: no matches (205 files).
+- The follow-up commit recording this entry is listed under "Log entries" below.
 
 ### Google Drive (owner: limchamroeurn307@gmail.com; sharing: private, nothing shared)
 Folder **CTF Team Preparation**: https://drive.google.com/drive/folders/1u6OG291P2myoc9rbCJXCbNxK449clUQF (`1u6OG291P2myoc9rbCJXCbNxK449clUQF`)
@@ -38,9 +34,15 @@ Folder **CTF Team Preparation**: https://drive.google.com/drive/folders/1u6OG291
 
 ### Sync status
 - Drive ↔ repository: **in sync as of commit 4f1b81f** (Drive docs generated from that tree).
-- GitHub ↔ local: **not synced** (GitHub unavailable).
+- GitHub ↔ local: **in sync** (`main` pushed; see GitHub section).
 - Existing team Drive docs (Claude-training guide, CTF Club training, AUCC plan, CTF tools) were **read only**; none were modified.
 
 ### Rules for future updates
 - Update the canonical Markdown first, run QA, commit, rebuild, then **update the existing Drive files by ID** (don't create new copies).
 - If a Google Doc was edited directly, reconcile those edits into the Markdown before regenerating (regenerating overwrites the doc).
+
+## Log entries
+| Date | Action | Commit | Result |
+|---|---|---|---|
+| 2026-12-12 | Initial push of session 1 to GitHub | `4f1b81f`, `bc32e69` | confirmed via API |
+| 2026-12-12 | Record GitHub location in log and project state | see `git log` | pushed in the same session |
