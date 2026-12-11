@@ -42,6 +42,10 @@ Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not 
 
 ## Sync log
 _(only verified operations)_
+- 2026-12-12 GitHub: commit `4524b76` (restructure) pushed to `main`; `gh api .../commits/main` returned `4524b76c2422eff5d8af5db6b4a12bf38941fd49`; repo private; `challenges/web/challenge-types` has 42 entries.
+- 2026-12-12 Drive: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) rebuilt in place with `gdoc_requests.py archive` (same link) and renamed from "CTF Challenge Archive and Index"; checked with `read_doc` outline and Drive text read.
+- 2026-12-12 Drive: moved to trash (restorable for 30 days): Competition Quick Reference, Team Training and Progress Guide, CTF_Team_Progress_Tracker.xlsx, CTF_Toolkit.zip, CTF_Competition_Cheat_Sheets.pdf, CTF_Practice_Exercises.docx.
+- **Not done:** *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`, 217 pages) still has the session-1 content and old title. The Docs connector can't open it (`read_doc`: "service unavailable" ×3; `update_doc`: "Document not found"), most likely because of its size. Waiting for the owner's decision: replace it with a new, short Doc built by `gdoc_requests.py handbook` (new link), or update it by hand.
 
 ## Next action
-**Cryptography: write solves s16–s44 in `challenges/cryptography/scripts/lab/` until `run_all.py` shows 44/44 PASS, then create `challenges/cryptography/challenge-types/<type>/README.md` guides (same sections as web), starting with the classical/encoding/XOR types whose solves already pass.**
+**First (5 min): settle the Handbook Doc (see Sync log, "Not done").** Then: **Cryptography: write solves s16–s44 in `challenges/cryptography/scripts/lab/` until `run_all.py` shows 44/44 PASS, then create `challenges/cryptography/challenge-types/<type>/README.md` guides (same sections as web), starting with the classical/encoding/XOR types whose solves already pass.**
