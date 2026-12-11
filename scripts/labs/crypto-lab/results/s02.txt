@@ -1,0 +1,22 @@
+    ciphertext: Pvrkc krlm gaek cwall grceuex xyr qlnz pvncnf mlv flmr eijfzn fhserc oe eekrc. Tux jrfeefm wfygee bw ebe tux tvedoa plf  ...[truncated]
+[*] Average IC of the columns for each candidate key length (English ~0.066, random ~0.038)
+    len  1: IC=0.0424
+    len  2: IC=0.0418
+    len  3: IC=0.0430
+    len  4: IC=0.0427
+    len  5: IC=0.0442
+    len  6: IC=0.0433
+    len  7: IC=0.0654
+    len  8: IC=0.0425
+    len  9: IC=0.0401
+    len 10: IC=0.0421
+    len 11: IC=0.0426
+    len 12: IC=0.0444
+    len 13: IC=0.0417
+    len 14: IC=0.0625
+    len 15: IC=0.0450
+    key length: 7
+[*] Each column is a Caesar cipher: pick the shift with the lowest chi-squared
+    key: lantern
+    plaintext (end): ion and you will waste far less time. The flag is FLAG{kasiski_found_the_period}
+[+] FLAG: FLAG{kasiski_found_the_period}

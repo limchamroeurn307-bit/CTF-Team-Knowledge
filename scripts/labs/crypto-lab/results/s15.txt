@@ -1,0 +1,14 @@
+    encrypt.py: def rol(x, n):
+    return ((x << n) | (x >> (8 - n))) & 0xFF
+
+def encrypt(data: bytes) -> bytes:
+    out = []
+    for i, ch in enumerate(data):
+        x = ch ^ (i * 7 & 0xFF)
+        x = rol(x, 3)
+        x = ((x & 0x0F) << 4) | (x >> 4)
+        out.append(x)
+    return bytes(out)
+[*] Forward: x = ch ^ (7i) -> rol(x,3) -> swap nibbles. Reverse: swap nibbles -> ror(x,3) -> ^ (7i)
+    decrypted: b'FLAG{undo_each_step_backwards}'
+[+] FLAG: FLAG{undo_each_step_backwards}

@@ -1,0 +1,13 @@
+    first 16 encrypted bytes: 5acf1231d9ce50ee5a2567fd9ad71824
+[*] Known plaintext: PNG signature (8 bytes) + IHDR length/type (8 bytes) are fixed for every PNG
+    keystream for bytes 0..15: d39f5c76d4c44ae45a2567f0d39f5c76
+[*] Find the shortest period consistent with the keystream
+    period candidate: 12
+[*] The 16 known bytes can't prove a period > 8; repeating-key XOR keys are often 12-16 bytes. Test lengths
+    key length  8: -
+    key length  9: -
+    key length 10: -
+    key length 11: -
+    key length 12: IEND found -> valid PNG
+    key: d39f5c76d4c44ae45a2567f0
+[+] FLAG: FLAG{png_header_gives_the_key}

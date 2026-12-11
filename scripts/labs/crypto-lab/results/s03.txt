@@ -1,0 +1,9 @@
+    ciphertext: PNIG{tsm_nyttylc_poj_txy_novy}
+[*] Known plaintext 'FLAG' lines up with the first 4 ciphertext letters. E(x) = a*x + b (mod 26)
+    (plain, cipher) pairs: [(5, 15), (11, 13), (0, 8), (6, 6)]
+[*] Subtracting two equations: (x1-x2)*a = y1-y2 (mod 26). Need gcd(x1-x2, 26) = 1 to divide
+    x1-x2 = 20  gcd(.,26) = 2 (not invertible)
+    x1-x2 =  5  gcd(.,26) = 1 <- usable
+    a, b: (17, 8)
+    decrypted: FLAG{two_letters_fix_the_line}
+[+] FLAG: FLAG{two_letters_fix_the_line}

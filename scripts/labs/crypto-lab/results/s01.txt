@@ -1,0 +1,6 @@
+    ciphertext: Lzw xdsy ak XDSY{jglslw_sfv_jwsv}
+[*] Brute-force all shifts; lowest chi-squared = most English-like
+    shift 18  chi2=   19.7  The flag is FLAG{rotate_and_read}
+    shift  3  chi2=   96.0  Iwt uapv xh UAPV{gdipit_pcs_gtps}
+    shift 11  chi2=  104.3  Aol mshn pz MSHN{yvahal_huk_ylhk}
+[+] FLAG: FLAG{rotate_and_read}

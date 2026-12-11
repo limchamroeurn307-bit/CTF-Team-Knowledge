@@ -1,57 +1,43 @@
-# PROJECT_STATE: handover for the next session
+# PROJECT_STATE
 
-_Last updated: 2026-12-12 (end of session 1)_
+_Last updated: 2026-12-12 (session 2: restructure to the revised spec)_
 
-## Purpose
-A permanent, expandable CTF knowledge base for a four-person team (P1 RE+Forensics, P2 Crypto, P3 PWN, P4 Web; OSINT and Misc shared): reusable technique chapters (KNOWLEDGE/), an archive of real challenges (CHALLENGES/), tested scripts (SCRIPTS/), a verified lab (LAB/), and training material (TRAINING/).
+New session: read [README.md](README.md), this file and [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) first, then do the **next action** below.
 
-## Current status
-- **Phase reached:** phases 1–10 completed **for the Web category and the shared foundation**. All other categories are at Phase 2 (taxonomy only).
-- **Last completed milestone:** Web category complete with 42/42 lab demos executed; deliverables built and uploaded to Google Drive.
+## Status
+| Area | State |
+|---|---|
+| Structure | ✅ Matches the revised spec: `README`, `PROJECT_STATE`, `CHALLENGE_TEMPLATE`, `KNOWLEDGE_INDEX`, `knowledge/`, `challenges/` (created with the first record), `scripts/` |
+| `knowledge/fundamentals.md` | ✅ written (workflow, team play, AI rules, training, core tools, glossary) |
+| `knowledge/web.md` | ✅ complete: 42 types in compact form + 42 exercises (answers = lab solve scripts) |
+| `knowledge/crypto.md` | 🔄 not yet written; lab in progress (below) |
+| pwn / reverse-engineering / forensics / osint / misc | ⏳ planned (type lists in KNOWLEDGE_INDEX) |
+| Challenge archive | ⏳ 0 records. 6 team-reported challenges are listed in KNOWLEDGE_INDEX, awaiting notes/files |
 
-### Coverage (from `python3 meta/taxonomy.py coverage`)
-| Category | Types | Complete (written + demo executed) | Written | Planned |
-|---|---|---|---|---|
-| Shared Fundamentals | 11 | 0 | 3 (01 workflow, 02 team strategy, 03 AI-assisted) | 8 |
-| Web Exploitation | 42 | **42** | 0 | 0 |
-| Reverse Engineering | 34 | 0 | 0 | 34 |
-| Digital Forensics | 28 | 0 | 0 | 28 |
-| Cryptography | 44 | 0 | 0 | 44 |
-| PWN | 42 | 0 | 0 | 42 |
-| OSINT | 23 | 0 | 0 | 23 |
-| Misc | 23 | 0 | 0 | 23 |
-| **Total** | **247** | **42** | **3** | **202** |
+## In progress
+- **Crypto lab** `scripts/labs/crypto-lab`: generators + oracles for all 44 types exist; solves **01–15 written, 15/15 PASS** (s14 fixed this session: choose the shortest near-best key size). Solves 16–44 still to write.
 
-### Verified
-- `LAB/web-lab/RESULTS.md`: **42/42 PASS** (last run 2026-12-11, Python 3.13, PHP 8.3, Node 22, Chrome).
-- `SCRIPTS/ctf-toolkit/tests/TEST_RESULTS.md`: **28/28 checks pass** (shared + web tools against the lab).
-- `meta/qa_check.py`: OK (43 chapters with A–J, 103 Python blocks compile, all relative links resolve).
-- Tracker XLSX: 2,382 formulas, 0 errors (LibreOffice recalc); example rows spot-checked.
-- Handbook DOCX rendered to PDF (217 pages) and inspected visually; cheat-sheet PDF (13 pages) inspected.
+## Session 2 changes
+- Folded the old layout into the spec's minimal layout. Removed `KNOWLEDGE/` (43 long chapters), `TRAINING/`, `TEMPLATES/`, `CHALLENGES/`, `meta/`, `CHANGELOG.md`, `GAP_ANALYSIS.md`, `STORAGE_AND_SYNC_LOG.md`, `PROJECT_COMPLETION_REPORT.md`. Their content is condensed into `knowledge/web.md` + `knowledge/fundamentals.md` and stays available in git history (commit `239debd`).
+- Moved: `SCRIPTS/ctf-toolkit/*` → `scripts/`; `LAB/web-lab` → `scripts/labs/web-lab`; crypto lab → `scripts/labs/crypto-lab` (now committed, WIP); `qa_check.py`, `make_reference_docx.js`, `build_docs.py` → `scripts/maintenance/`.
+- New: `README.md`, `KNOWLEDGE_INDEX.md`, `CHALLENGE_TEMPLATE.md` (new path + status scheme), `knowledge/fundamentals.md`, `knowledge/web.md`, `scripts/labs/crypto-lab/README.md`.
+- Rewritten: `scripts/maintenance/qa_check.py` (new layout), `scripts/maintenance/build_docs.py` (builds only the two Drive Docs), `.gitignore`, path references in the scripts/lab READMEs and tests.
 
-### Not verified / limitations
-- Section G code **snippets** are syntax-checked only; the F demos and toolkit scripts are executed.
-- Handbook diagrams are text diagrams (ASCII), not images.
-- Exercises reuse the lab scenarios that the chapters also solve (students must avoid reading section F first). New variant exercises are not built yet.
-- Team-reported challenges (CNCC-2026, auppCTF) have **no records** yet: there's no material in the repo to build them from.
+## Tests (2026-12-12)
+| Check | Result |
+|---|---|
+| `python3 scripts/labs/web-lab/run_all.py` (from the new path) | **42/42 PASS** |
+| `python3 scripts/tests/run_tests.py --lab scripts/labs/web-lab` | **28/28 PASS** |
+| `python3 scripts/labs/crypto-lab/run_all.py` | **15/15 PASS** (of 44 planned) |
+| `python3 scripts/maintenance/qa_check.py` | **OK**: 10 Markdown files, 117 links (55 anchors), 42 guide sections, each citing an existing solve script |
+| `build_docs.py` → rendered to PDF and inspected | Handbook 18 pages, Archive 4 pages; tables and code render correctly |
 
-## Repository map
-See README.md. Key generated files: `KNOWLEDGE/INDEX.md` (taxonomy), `meta/status.json` (per-chapter status), `LAB/web-lab/results/` (verbatim demo output).
+## Sync status
+- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, branch `main`: session 1 ended at `239debd`. The session 2 commit and its verification are recorded under "Sync log" below.
+- **Google Drive** folder *CTF Team Preparation*: target state is two Google Docs, *CTF Preparation Handbook* and *CTF Challenge Archive*, updated in place from `dist/` (see "Sync log").
 
-## Storage
-- **GitHub:** private repo https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge, `main` pushed and verified (see STORAGE_AND_SYNC_LOG.md).
-- **Google Drive:** folder **CTF Team Preparation** created and populated (4 Google Docs + 4 files); links in STORAGE_AND_SYNC_LOG.md.
+## Sync log
+_(filled in after push/upload; only verified operations are listed)_
 
-## Blockers
-1. Past challenge material: notes and artifacts for IndigoNotes, angrybird, the PCAP/stego challenge, the cyclist OSINT challenge, the pip-package challenge and the hash/impostor puzzle.
-
-## Exact next actions (in order)
-1. **Next category: Cryptography** (P2; weakest existing coverage). Build `LAB/crypto-lab/` with SageMath-free Python solves first (classical → encodings → RSA family), then 44 chapters with the same sync/QA pipeline, plus `SCRIPTS/ctf-toolkit/crypto/` (xor_solver, rsa_analyzer, classical_cipher_solver, modular_arithmetic, frequency_analyzer) with tests.
-2. Then PWN (needs gcc toy binaries + pwntools; gdb is present, checksec/ROPgadget must be installed), then Reverse Engineering + Forensics, then OSINT and Misc.
-3. Remaining Shared Fundamentals 04–11.
-4. Archive the six team-reported challenges once material is supplied (CHALLENGES/README.md workflow).
-5. Re-run `python3 meta/build_deliverables.py` and `python3 meta/build_tracker.py`, then **update the existing Drive files** (don't create duplicates; IDs are in the storage log).
-
-## Session-start checklist (for humans and AI)
-`git clone https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge` (or `git pull`), then:
-Read README.md → this file → STORAGE_AND_SYNC_LOG.md → `KNOWLEDGE/INDEX.md` → `CHALLENGES/CHALLENGE_INDEX.md`. Run `python3 meta/qa_check.py` and `python3 LAB/web-lab/run_all.py` to confirm a healthy baseline before adding anything.
+## Next action
+**Write crypto solves s16–s44 in `scripts/labs/crypto-lab` until `run_all.py` shows 44/44 PASS, then write `knowledge/crypto.md` in the same compact format as `web.md`.**

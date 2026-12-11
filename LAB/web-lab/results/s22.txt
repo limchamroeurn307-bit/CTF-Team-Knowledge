@@ -1,8 +1,0 @@
-[*] Normal use
-    normal: {"imported":["widget"]}
-[*] Internal entity: does the parser expand DTD entities at all?
-    internal entity: {"imported":["expanded!"]}
-[*] External entity with file://
-    /etc/hostname: {"imported":["vm\n"]}
-    /home/claude/CTF-Team-Knowledge/LAB/web-lab/secret/xxe_flag.txt: {"imported":["FLAG{external_entities_read_files}\n"]}
-[+] FLAG: FLAG{external_entities_read_files}

@@ -1,0 +1,4 @@
+# shared/ scripts use only the Python standard library.
+# web/ scripts need:
+requests>=2.28
+# tests/run_tests.py --lab additionally needs the lab's requirements (labs/web-lab/requirements.txt).

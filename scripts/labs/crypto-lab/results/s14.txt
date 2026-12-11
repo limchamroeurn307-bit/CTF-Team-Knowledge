@@ -1,0 +1,18 @@
+    ciphertext bytes: 690
+[*] Normalised Hamming distance averaged over up to 30 consecutive block pairs (lowest = likely keysize)
+    keysize 16: 2.510
+    keysize 32: 2.570
+    keysize  8: 2.612
+    keysize 24: 2.613
+    keysize 40: 2.636
+[*] Solve each column as single-byte XOR for the top candidates
+    keysize 16: key=b'OBSIDIANOBSIDIAN' score/byte=1.81
+    keysize 32: key=b'OBSIDIANOBSIDI@NOBSIDIANOBSIDIAN' score/byte=1.82
+    keysize  8: key=b'OBSIDIAN' score/byte=1.81
+    keysize 24: key=b'OBSIDIANOBSIDIANOBSIDIAN' score/byte=1.81
+    keysize 40: key=b'OBSIDIANOBSIDI@NOBSIDI@NOBSIDIANOBSIDIAN' score/byte=1.81
+[*] Multiples of the true size score almost as well (but have fewer bytes per column, so more errors).
+[*] Pick the SHORTEST candidate scoring within 3% of the best: its columns have the most bytes, so fewest errors
+    key: b'OBSIDIAN'
+    plaintext end: b'afternoon.  The flag is FLAG{hamming_distance_finds_keysize}'
+[+] FLAG: FLAG{hamming_distance_finds_keysize}

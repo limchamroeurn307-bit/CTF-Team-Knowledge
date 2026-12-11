@@ -1,0 +1,5 @@
+    encoded: 9nOP9HhrMCSJeJOzevlL/CP0iD7z6vlriDXz4gXL6NLl
+[*] Read the encoder: it base64-encodes, then translates STD -> ALPHABET. Invert the translation
+    custom alphabet: jPsy+vNCU7wd2IEZ19mVGSD4ieM/Y6bx5LfRnzJF0Ak38hqocOWrtXgHpKaBTluQ
+    standard base64: RkxBR3tzaHVmZmxlZF9hbHBoYWJldF9zYW1lX21hdGh9
+[+] FLAG: FLAG{shuffled_alphabet_same_math}

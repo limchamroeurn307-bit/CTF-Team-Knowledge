@@ -1,0 +1,8 @@
+    input length: 9856
+[*] Loop: try standard base64, then URL-safe; re-add missing '=' padding each time
+    layer  1 (standard) -> 7392 bytes: b'Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMVl3WkRSV01W'
+    layer  2 (standard) -> 5544 bytes: b'Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMVl3WkRSV01W'
+    layer  3 (standard) -> 4156 bytes: b'Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMVl3WkRSV01W'
+    layer 20 (standard) -> 29 bytes: b'FLAG{twenty_layers_of_base64}'
+    layers: 20
+[+] FLAG: FLAG{twenty_layers_of_base64}

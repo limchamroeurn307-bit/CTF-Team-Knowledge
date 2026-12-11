@@ -1,0 +1,51 @@
+"""Flags for the local training lab. These are fake training flags, safe to commit.
+
+Each key matches a type number in knowledge/web.md.
+"""
+FLAGS = {
+    "01": "FLAG{robots_txt_is_a_map_not_a_lock}",
+    "02": "FLAG{403_means_it_exists}",
+    "03": "FLAG{comments_ship_to_production}",
+    "04": "FLAG{client_side_secrets_are_public}",
+    "05": "FLAG{undocumented_is_not_unreachable}",
+    "06": "FLAG{custom_verbs_and_spoofed_headers}",
+    "07": "FLAG{unsigned_cookies_are_suggestions}",
+    "08": "FLAG{union_select_all_the_things}",
+    "09": "FLAG{one_bit_at_a_time}",
+    "10": "FLAG{context_decides_the_payload}",
+    "11": "FLAG{stored_payload_waits_for_admin}",
+    "12": "FLAG{case_sensitive_filters_fail}",
+    "13": "FLAG{hash_never_reaches_the_server}",
+    "14": "FLAG{same_site_is_not_same_origin}",
+    "15": "FLAG{127_dot_1_is_still_localhost}",
+    "16": "FLAG{php_filter_reads_source}",
+    "17": "FLAG{include_over_http_is_rce}",
+    "18": "FLAG{strip_once_bypass_twice}",
+    "19": "FLAG{phtml_is_still_php}",
+    "20": "FLAG{newline_is_a_command_separator}",
+    "21": "FLAG{jinja_globals_lead_to_os}",
+    "22": "FLAG{external_entities_read_files}",
+    "23": "FLAG{pickle_reduce_runs_code}",
+    "24": "FLAG{null_equals_null}",
+    "25": "FLAG{hidden_button_is_not_authorization}",
+    "26": "FLAG{sequential_ids_enumerate}",
+    "27": "FLAG{weak_hmac_secret_cracked}",
+    "28": "FLAG{rotate_session_on_login}",
+    "29": "FLAG{time_is_not_a_secret}",
+    "30": "FLAG{check_then_act_is_racy}",
+    "31": "FLAG{proto_poisoned_every_object}",
+    "32": "FLAG{front_and_back_disagree_on_length}",
+    "33": "FLAG{unkeyed_header_poisoned_cache}",
+    "34": "FLAG{reflected_origin_with_credentials}",
+    "35": "FLAG{introspection_reveals_hidden_fields}",
+    "36": "FLAG{websocket_messages_need_authz_too}",
+    "37": "FLAG{redirect_uri_host_check_only}",
+    "38": "FLAG{mass_assignment_promoted_me}",
+    "39": "FLAG{negative_quantity_positive_balance}",
+    "40": "FLAG{empty_prefix_matches_everything}",
+    "41": "FLAG{git_history_never_forgets}",
+    "42": "FLAG{cbc_bitflip_made_me_admin}",
+}
+
+# Cookie value the admin bot carries. XSS-style demos steal it.
+ADMIN_BOT_COOKIE = "admin_token"

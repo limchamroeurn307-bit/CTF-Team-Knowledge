@@ -1,0 +1,12 @@
+[*] For each message: index of coincidence (IC) and the most common letters
+    A: IC=0.0416  top letters=xrkuin  chi2 vs English=  2533.9
+    B: IC=0.0733  top letters=peldzc  chi2 vs English=  3562.3
+    C: IC=0.0753  top letters=etsaor  chi2 vs English=    34.2
+[*] Interpretation: IC ~0.066 = monoalphabetic or transposition; ~0.04 = polyalphabetic
+[*] High IC + English letters on top (e,t,a,o...) = transposition (letters unchanged, order changed)
+[*] High IC + shifted letters on top = substitution/Caesar  -> the Caesar one is the one to shift
+    Caesar-like message: B
+    most common letter -> 'e' gives shift: 11
+    decrypted (end): ten than others, and that the flag part one is FLAG{index_o
+    flag part 1 + README part: ('FLAG{index_o', 'f_coincidence_tells_all}')
+[+] FLAG: FLAG{index_of_coincidence_tells_all}

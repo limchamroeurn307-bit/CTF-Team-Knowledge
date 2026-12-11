@@ -1,0 +1,6 @@
+    ciphertext: d7ffe9e9fbfdffbafcf5e8baeef2ffbaeefffbf7a0badcd6dbdde1f5f4ffc5f8...
+[*] Try every key 1..255, score plaintexts (letters/space good, non-printable bad)
+    key 0x9a score  106.0  b'Message for the team: FLAG{one_byte_two_'
+    key 0x9b score  100.0  b'Ldrr`fd!gns!uid!ud`l;!GM@Fznod^cxud^uvn^'
+    key 0x86 score   92.0  b'Qyoo}{y<zsn<hty<hy}q&<ZP][gsryC~ehyChksC'
+[+] FLAG: FLAG{one_byte_two_hundred_fifty_six_tries}

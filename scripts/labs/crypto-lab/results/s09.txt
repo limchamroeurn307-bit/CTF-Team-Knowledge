@@ -1,0 +1,6 @@
+    words: 0x47414c46 0x74696c7b 0x5f656c74 0x69646e65 ...
+[*] Naive: concatenate the hex digits
+    naive: b'GALFtil{_eltidnew_nasdro\x00\x00\x00}'
+[*] x86 stores uint32 little-endian: reverse the bytes of each word
+    little-endian: b'FLAG{little_endian_words}\x00\x00\x00'
+[+] FLAG: FLAG{little_endian_words}
