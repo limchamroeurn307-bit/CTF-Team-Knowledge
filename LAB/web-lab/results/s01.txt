@@ -1,0 +1,13 @@
+[*] GET /robots.txt  (paths the owner asked crawlers to skip)
+    robots.txt: User-agent: *
+Disallow: /staging-portal-7f3a/
+Disallow: /cgi-bin/
+Sitemap: http://localhost:5000/sitemap.xml
+[*] Disallowed paths: ['/staging-portal-7f3a/', '/cgi-bin/']
+[*] GET /sitemap.xml and /.well-known/security.txt for more paths
+    sitemap: <?xml version="1.0"?><urlset><url><loc>http://localhost:5000/</loc></url><url><loc>http://localhost:5000/about</loc></url><url><loc>http://localhost:5000/products</loc></url><url><loc>http://localhost:5000/contact</loc></url></urlset>
+    security.txt: Contact: mailto:security@lab.test
+Policy: /about
+[*] GET /staging-portal-7f3a/ -> 200
+[*] GET /cgi-bin/ -> 404
+[+] FLAG: FLAG{robots_txt_is_a_map_not_a_lock}

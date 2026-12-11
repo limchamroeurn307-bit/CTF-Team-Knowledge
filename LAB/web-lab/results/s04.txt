@@ -1,0 +1,14 @@
+[*] Find script tags on the home page
+    scripts: ['/static/app.js']
+    bundle: // minified bundle (excerpt)
+var _0x1a=["==wZ1JWZk9Cbh5mclRnbp9SawF2L","X-Debug-Key"];
+function _k(){return String.fromCharCode(100,98,103,45,50,48,50,54);}
+function loadDebug(){fetch(atob(_0x1a[0].split("").reverse().join("")),{headers:{[_0x1a[1]]:_k()}});}
+// loadDebug() is only called when window.DEBUG === true
+[*] String array entry is base64 written backwards: reverse, then base64-decode
+    endpoint: /api/internal/debug
+    header: X-Debug-Key
+[*] Key is built with String.fromCharCode(...): convert the numbers
+    key: dbg-2026
+    response: {"debug":true,"flag":"FLAG{client_side_secrets_are_public}"}
+[+] FLAG: FLAG{client_side_secrets_are_public}

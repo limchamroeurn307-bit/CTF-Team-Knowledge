@@ -1,0 +1,5 @@
+[*] Pass 1: directories (trailing slash)
+    /backup/  -> 403 (9 bytes)
+[*] Pass 2: files inside non-404 directories (403 = exists, listing denied)
+    /backup/db.sql.bak -> 200 (66 bytes)
+[+] FLAG: FLAG{403_means_it_exists}

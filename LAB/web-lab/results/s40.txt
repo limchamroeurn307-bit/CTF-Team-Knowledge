@@ -1,0 +1,11 @@
+    source: @app.get("/review/flag")
+def flag():
+    token = request.args.get("token", "")
+    # Compare only as many characters as the user sent (to "support short tokens")
+    if REVIEW_SECRET.startswith(token):
+        return FLAG
+    return "denied", 403
+[*] REVIEW_SECRET.startswith(token): every string starts with the empty string
+[*] Test the edge case directly
+    token='': FLAG{empty_prefix_matches_everything}
+[+] FLAG: FLAG{empty_prefix_matches_everything}

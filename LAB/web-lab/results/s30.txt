@@ -1,0 +1,7 @@
+[*] Sequential: second redemption is refused
+    1st: {'balance': 10}
+    2nd: {'error': 'already redeemed'}
+[*] Parallel: 10 threads released at the same moment by a barrier
+    status codes: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]
+    buy: {'flag': 'FLAG{check_then_act_is_racy}'}
+[+] FLAG: FLAG{check_then_act_is_racy}

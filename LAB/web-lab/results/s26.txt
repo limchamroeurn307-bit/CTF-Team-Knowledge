@@ -1,0 +1,7 @@
+[*] Our own notes
+    mine: {'notes': [7]}
+    note 7: {'id': 7, 'owner': 'alice', 'text': "alice's note"}
+[*] IDs are small integers. Enumerate 1..20 and keep anything not owned by us
+    note 1: {'id': 1, 'owner': 'admin', 'text': 'FLAG{sequential_ids_enumerate}'}
+    note 2: {'id': 2, 'owner': 'admin', 'text': 'buy milk'}
+[+] FLAG: FLAG{sequential_ids_enumerate}

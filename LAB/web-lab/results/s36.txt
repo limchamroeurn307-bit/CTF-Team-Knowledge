@@ -1,0 +1,8 @@
+    hello: {"hello": "guest", "rooms_you_can_join": ["general"]}
+[*] Unknown action -> the server lists what it supports
+    help: {"error": "unknown action", "actions": ["history", "say"]}
+[*] Read our allowed room
+    general: {"room": "general", "messages": ["welcome!"]}
+[*] Ask for a room we were never offered
+    admins: {"room": "admins", "messages": ["deploy key: FLAG{websocket_messages_need_authz_too}"]}
+[+] FLAG: FLAG{websocket_messages_need_authz_too}

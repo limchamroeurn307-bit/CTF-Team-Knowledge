@@ -1,0 +1,7 @@
+[*] HTML comments
+    comment: TODO(dev): remove before release. QA account qa:qa-pass-2026
+[*] Elements hidden with CSS
+    hidden: FLAG{comments_ship_to_production}
+[*] meta tags
+    meta: <meta name="build" content="v2.3.1">
+[+] FLAG: FLAG{comments_ship_to_production}

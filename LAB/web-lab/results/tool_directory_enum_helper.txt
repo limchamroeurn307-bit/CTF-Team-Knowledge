@@ -1,0 +1,10 @@
+[i] baseline for missing paths: [(404, 207)] (results matching these are hidden)
+[i] scanning http://localhost:5000/ (6 words, depth 0)
+  403       9  http://localhost:5000/backup/   [forbidden: EXISTS, try files inside]
+  200      79  http://localhost:5000/staging-portal-7f3a/   [OK]
+  200     109  http://localhost:5000/robots.txt   [OK]
+[i] scanning http://localhost:5000/backup/ (6 words, depth 1)
+  200      66  http://localhost:5000/backup/db.sql.bak   [OK]
+[i] scanning http://localhost:5000/staging-portal-7f3a/ (6 words, depth 1)
+[i] backup-variant pass on 2 file hit(s)
+[i] done: 4 hit(s)

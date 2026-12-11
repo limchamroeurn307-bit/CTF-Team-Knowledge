@@ -1,0 +1,7 @@
+    login: {'note': 'session cookie set', 'plaintext_format': 'role=guest;user=<name>;ts=<n>'}
+    cookie length: 64 bytes = 16 IV + 48 ciphertext (multiple of 16 -> block cipher)
+    whoami: {'role': 'guest'}
+[*] Block 0 plaintext = 'role=guest;user=' (16 bytes). 'guest' sits at offsets 5..9
+[*] P0 = Decrypt(C0) XOR IV  ->  new_IV = IV XOR old XOR new
+    forged whoami: {'flag': 'FLAG{cbc_bitflip_made_me_admin}', 'role': 'admin'}
+[+] FLAG: FLAG{cbc_bitflip_made_me_admin}

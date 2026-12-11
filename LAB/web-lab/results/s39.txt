@@ -1,0 +1,9 @@
+[*] Normal purchase and the expensive item
+    1 sticker: {'balance': 95, 'bought': 'sticker', 'qty': 1}
+    1 flag: {'balance': 95, 'error': 'insufficient funds'}
+[*] Boundary values for qty: zero and negative
+    qty=0: {'balance': 95, 'bought': 'sticker', 'qty': 0}
+    qty=-200: {'balance': 1095, 'bought': 'sticker', 'qty': -200}
+[*] Negative quantity refunded us 1000 credits. Buy the flag
+    1 flag: {'balance': 95, 'bought': 'flag', 'flag': 'FLAG{negative_quantity_positive_balance}', 'qty': 1}
+[+] FLAG: FLAG{negative_quantity_positive_balance}

