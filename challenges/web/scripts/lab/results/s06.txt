@@ -1,0 +1,12 @@
+[*] GET -> 403
+    body: Access restricted to the internal network (10.0.0.0/8).
+    headers: {'Server': 'Werkzeug/3.1.9 Python/3.13.18', 'Date': 'Fri, 11 Dec 2026 18:35:00 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '56', 'Vary': 'X-Forwarded-For', 'Connection': 'close'}
+[*] 'Vary: X-Forwarded-For' + message about 10.0.0.0/8 -> the app trusts XFF
+[*] GET with XFF -> 200
+    body: Internal client recognised. Nothing to show for this method.
+[*] OPTIONS reveals which methods the endpoint accepts
+    Allow: GET, OPTIONS, DEBUG
+[*] Send the non-standard DEBUG method
+[*] DEBUG -> 200
+    body: debug dump: FLAG{custom_verbs_and_spoofed_headers}
+[+] FLAG: FLAG{custom_verbs_and_spoofed_headers}

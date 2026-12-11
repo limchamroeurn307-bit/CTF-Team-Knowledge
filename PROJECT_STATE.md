@@ -1,43 +1,47 @@
 # PROJECT_STATE
 
-_Last updated: 2026-12-12 (session 2: restructure to the revised spec)_
+_Last updated: 2026-12-12 (session 3: restructure to the category → challenge type → challenge layout)_
 
 New session: read [README.md](README.md), this file and [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) first, then do the **next action** below.
 
 ## Status
-| Area | State |
-|---|---|
-| Structure | ✅ Matches the revised spec: `README`, `PROJECT_STATE`, `CHALLENGE_TEMPLATE`, `KNOWLEDGE_INDEX`, `knowledge/`, `challenges/` (created with the first record), `scripts/` |
-| `knowledge/fundamentals.md` | ✅ written (workflow, team play, AI rules, training, core tools, glossary) |
-| `knowledge/web.md` | ✅ complete: 42 types in compact form + 42 exercises (answers = lab solve scripts) |
-| `knowledge/crypto.md` | 🔄 not yet written; lab in progress (below) |
-| pwn / reverse-engineering / forensics / osint / misc | ⏳ planned (type lists in KNOWLEDGE_INDEX) |
-| Challenge archive | ⏳ 0 records. 6 team-reported challenges are listed in KNOWLEDGE_INDEX, awaiting notes/files |
+| Category | Type guides | Tools / scripts | Real challenges | State |
+|---|---|---|---|---|
+| web | 42 (all required sections; worked examples copied from the verified lab run) | `tools/README.md`; 7 tested scripts; lab 42/42; `EXERCISES.md` (42) | 0 | ✅ complete |
+| cryptography | 0 | lab: generators + oracles for 44 types; solves 15/44 (15/15 PASS) | 0 | 🔄 in progress |
+| shared | `challenges/shared/README.md` (workflow, competition, training, AI rules, core tools) | 5 tested scripts; test runner; repo-maintenance tools | — | ✅ |
+| pwn, reverse-engineering, digital-forensics, osint, misc | 0 | — | 0 | ⏳ planned (type lists in KNOWLEDGE_INDEX) |
 
-## In progress
-- **Crypto lab** `scripts/labs/crypto-lab`: generators + oracles for all 44 types exist; solves **01–15 written, 15/15 PASS** (s14 fixed this session: choose the shortest near-best key size). Solves 16–44 still to write.
+Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not yet recorded*; they need the team's notes/files before records can be written.
 
-## Session 2 changes
-- Folded the old layout into the spec's minimal layout. Removed `KNOWLEDGE/` (43 long chapters), `TRAINING/`, `TEMPLATES/`, `CHALLENGES/`, `meta/`, `CHANGELOG.md`, `GAP_ANALYSIS.md`, `STORAGE_AND_SYNC_LOG.md`, `PROJECT_COMPLETION_REPORT.md`. Their content is condensed into `knowledge/web.md` + `knowledge/fundamentals.md` and stays available in git history (commit `239debd`).
-- Moved: `SCRIPTS/ctf-toolkit/*` → `scripts/`; `LAB/web-lab` → `scripts/labs/web-lab`; crypto lab → `scripts/labs/crypto-lab` (now committed, WIP); `qa_check.py`, `make_reference_docx.js`, `build_docs.py` → `scripts/maintenance/`.
-- New: `README.md`, `KNOWLEDGE_INDEX.md`, `CHALLENGE_TEMPLATE.md` (new path + status scheme), `knowledge/fundamentals.md`, `knowledge/web.md`, `scripts/labs/crypto-lab/README.md`.
-- Rewritten: `scripts/maintenance/qa_check.py` (new layout), `scripts/maintenance/build_docs.py` (builds only the two Drive Docs), `.gitignore`, path references in the scripts/lab READMEs and tests.
+## Gap analysis against the current spec (start of session 3)
+- Layout was `knowledge/*.md` + global `scripts/`; the spec requires `challenges/<category>/{challenge-types/<type>/README.md, tools/, scripts/}` → **fixed this session**.
+- Web knowledge was condensed into one file; the spec wants one README per type with Overview … Quick reference → **restored the 42 full guides from history (commit `239debd`), renamed sections to the spec's names.**
+- Exercises lacked separate solutions → `EXERCISES.md` is learner-facing; solutions are the type guides' worked examples and `solves/`.
+- Drive Docs duplicated whole guides → Docs become a reading layer that links to GitHub (rebuild in progress, see Sync status).
+- Still missing: all categories except web; crypto guides; real challenge records.
 
-## Tests (2026-12-12)
+## Session 3 changes
+- Moved: web scripts → `challenges/web/scripts/`; web lab → `challenges/web/scripts/lab/`; shared scripts + tests → `challenges/shared/scripts/`; crypto lab → `challenges/cryptography/scripts/lab/`; maintenance → `challenges/shared/repo-maintenance/`; `knowledge/fundamentals.md` → `challenges/shared/README.md`.
+- New: 42 `challenges/web/challenge-types/<type>/README.md`; `challenges/web/tools/README.md` (triage tables + tool notes); `challenges/web/scripts/lab/EXERCISES.md`; category script READMEs; `repo-maintenance/sync_demos.py` (keeps worked examples identical to lab code/output, `--check` mode).
+- Rewritten: `README.md`, `KNOWLEDGE_INDEX.md` (category table, 42-type index, planned types, archive), `CHALLENGE_TEMPLATE.md` (new path), `qa_check.py` (layout, required sections in order, demo sync, labs), `gdoc_requests.py` (link-based Docs), `run_tests.py` paths, `.gitignore`.
+- Removed: `knowledge/`, top-level `scripts/`, `build_docs.py`, `make_reference_docx.js` (DOCX export no longer needed).
+
+## Tests (2026-12-12, after the move)
 | Check | Result |
 |---|---|
-| `python3 scripts/labs/web-lab/run_all.py` (from the new path) | **42/42 PASS** |
-| `python3 scripts/tests/run_tests.py --lab scripts/labs/web-lab` | **28/28 PASS** |
-| `python3 scripts/labs/crypto-lab/run_all.py` | **15/15 PASS** (of 44 planned) |
-| `python3 scripts/maintenance/qa_check.py` | **OK**: 10 Markdown files, 117 links (55 anchors), 42 guide sections, each citing an existing solve script |
-| `build_docs.py` → rendered to PDF and inspected | Handbook 18 pages, Archive 4 pages; tables and code render correctly |
+| `python3 challenges/web/scripts/lab/run_all.py` | **42/42 PASS** |
+| `python3 challenges/shared/scripts/tests/run_tests.py --lab challenges/web/scripts/lab` | **28/28 PASS** |
+| `python3 challenges/cryptography/scripts/lab/run_all.py` | **15/15 PASS** (of 44 planned) |
+| `python3 challenges/shared/repo-maintenance/sync_demos.py --check` | up to date (7 guides refreshed with the latest run's output: tokens/timings differ per run) |
+| `python3 challenges/shared/repo-maintenance/qa_check.py` | **OK**: 56 Markdown files, 492 links, 103 Python blocks compile, 42 type guides with all sections in order |
 
 ## Sync status
-- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, branch `main`: session 1 ended at `239debd`. The session 2 commit and its verification are recorded under "Sync log" below.
-- **Google Drive** folder *CTF Team Preparation*: target state is two Google Docs, *CTF Preparation Handbook* and *CTF Challenge Archive*, updated in place from `dist/` (see "Sync log").
+- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: previous verified commits `239debd` (session 1) and `413f0ed` (session 2). Session 3 commit: see Sync log.
+- **Google Drive** folder *CTF Team Preparation* (`1u6OG291P2myoc9rbCJXCbNxK449clUQF`): target is two Docs, *CTF Preparation Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) and *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`), rebuilt in place with `gdoc_requests.py`. Extras from session 1 to trash (user-approved): Competition Quick Reference, Team Training and Progress Guide, CTF_Team_Progress_Tracker.xlsx, CTF_Practice_Exercises.docx, CTF_Competition_Cheat_Sheets.pdf, CTF_Toolkit.zip.
 
 ## Sync log
-_(filled in after push/upload; only verified operations are listed)_
+_(only verified operations)_
 
 ## Next action
-**Write crypto solves s16–s44 in `scripts/labs/crypto-lab` until `run_all.py` shows 44/44 PASS, then write `knowledge/crypto.md` in the same compact format as `web.md`.**
+**Cryptography: write solves s16–s44 in `challenges/cryptography/scripts/lab/` until `run_all.py` shows 44/44 PASS, then create `challenges/cryptography/challenge-types/<type>/README.md` guides (same sections as web), starting with the classical/encoding/XOR types whose solves already pass.**
