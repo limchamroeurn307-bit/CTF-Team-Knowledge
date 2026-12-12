@@ -43,7 +43,7 @@ Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not 
 
 ## Sync status
 - **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
-- **Google Drive**: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) is current (no archive changes this session). *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) still holds session-1 content: the Docs connector can't open it (too large); **waiting for the owner's decision** (replace it with a new short Doc built by `gdoc_requests.py handbook`, or edit by hand).
+- **Google Drive**: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) is current (no archive changes this session). *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) keeps its session-1 content. Owner decision (2026-12-12): **no Docs changes needed**; GitHub is the working copy. Don't update or replace the Docs unless the owner asks.
 
 ## Sync log
 _(only verified operations)_
@@ -52,4 +52,4 @@ _(only verified operations)_
 - 2026-12-12 session 4: GitHub `0ba25dd` pushed and verified (`gh api .../commits/main` = `0ba25dd967942876e8a5e7f43be3741042b3dccc`; repo private).
 
 ## Next action
-**Handbook Doc decision (owner), then cryptography: write lab solves s16–s44 (`challenges/cryptography/scripts/lab/`) and their type guides, same format as the 15 existing ones.**
+**Cryptography: write lab solves s16–s44 (`challenges/cryptography/scripts/lab/`) and their type guides, same format as the 15 existing ones.**
