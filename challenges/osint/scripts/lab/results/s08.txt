@@ -1,0 +1,12 @@
+    account: @sokha_travels (Sokha): Coffee, rivers and photos
+[*] Every post with its media alt text, replies and edit history
+    2026-02-02T08:10:00Z  New city, new start!
+    2026-02-03T07:45:00Z  First shift at the new job today. Wish me luck
+        media IMG_2231.jpg: alt='Latte art on a wooden counter'
+        EDITED 2026-02-03T09:02:00Z, previous text: 'First shift at Blue Lotus Café today. Wish me luck'
+    2026-02-07T18:30:00Z  Sunset by the river
+        media IMG_2290.jpg: alt='River at sunset'
+    2026-02-09T12:00:00Z  @lotus_regular thanks for the kind review!
+        reply to @lotus_regular  (another account worth checking)
+    workplace (from the edit history): Blue Lotus Café
+[+] FLAG: FLAG{blue_lotus_cafe}

@@ -1,0 +1,11 @@
+@sokha_travels: Coffee, rivers and photos
+2026-02-02T08:10:00Z  New city, new start!
+2026-02-03T07:45:00Z  First shift at the new job today. Wish me luck
+    alt: Latte art on a wooden counter
+    EDITED 2026-02-03T09:02:00Z: First shift at Blue Lotus Café today. Wish me luck
+2026-02-07T18:30:00Z  Sunset by the river
+    alt: River at sunset
+2026-02-09T12:00:00Z  @lotus_regular thanks for the kind review!
+    reply to @lotus_regular
+[*] workplace before the edit: Blue Lotus Café
+[+] FLAG: FLAG{blue_lotus_cafe}

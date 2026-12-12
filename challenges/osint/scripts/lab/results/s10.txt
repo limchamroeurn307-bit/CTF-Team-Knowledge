@@ -1,0 +1,7 @@
+    addresses: 22
+[*] Addresses per announcing AS
+    AS64502  NIGHTSKY-HOSTING         17
+    AS64500  EXAMPLE-ACADEMIC-NET     3
+    AS64503  METRO-FIBER-ISP          2
+    note: the same AS announces ranges in two different /24 blocks: count by AS, not by prefix
+[+] FLAG: FLAG{nightsky_hosting}

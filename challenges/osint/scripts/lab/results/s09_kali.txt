@@ -1,0 +1,4 @@
+[*] hash 04a65f907f3b13f9e5c1a06aca388028
+[*] 24 candidates
+sophea.chan@lotus-trading.example
+[+] FLAG: FLAG{sophea.chan@lotus-trading.example}

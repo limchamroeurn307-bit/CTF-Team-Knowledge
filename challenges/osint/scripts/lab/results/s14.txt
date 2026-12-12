@@ -1,0 +1,5 @@
+    sun from the shadow: elevation 36.1 deg, azimuth 102 deg (the shadow points away from the sun)
+[*] Scan 2026-03-14 05:00-19:00 local (UTC+7) minute by minute
+    best match: 08:40 local: elevation 36.0, azimuth 102
+    rounded to 10 minutes: 0840
+[+] FLAG: FLAG{0840}

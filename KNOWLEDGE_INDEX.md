@@ -10,7 +10,7 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 | pwn | P3 | 22 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 21/21 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
 | reverse-engineering | P1 | 22 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 21/21 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
 | digital-forensics | P1 | 21 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 21/21 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
-| osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
+| osint | all | 15 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 9/9 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
 | misc | all | 15 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 14/14 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
 | shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) | — |
 
@@ -184,16 +184,24 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 19 | [Web server access logs](challenges/digital-forensics/challenge-types/web-server-logs/README.md) | Logs | Beginner | [`s19_web_access_logs.py`](challenges/digital-forensics/scripts/lab/solves/s19_web_access_logs.py) |
 | 20 | [Cloud logs (AWS CloudTrail)](challenges/digital-forensics/challenge-types/cloud-logs/README.md) | Logs | Beginner → Intermediate | [`s20_cloud_logs.py`](challenges/digital-forensics/scripts/lab/solves/s20_cloud_logs.py) |
 | 21 | [Timeline analysis](challenges/digital-forensics/challenge-types/timeline-analysis/README.md) | Filesystems | Intermediate | [`s21_timeline.py`](challenges/digital-forensics/scripts/lab/solves/s21_timeline.py) |
-### OSINT (7)
+### OSINT (15)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [Photo geolocation from metadata (EXIF GPS)](challenges/osint/challenge-types/image-geolocation-exif/README.md) | Geolocation | Beginner | [`s01_exif_geolocation.py`](challenges/osint/scripts/lab/solves/s01_exif_geolocation.py) |
 | 02 | [Code repository OSINT (commit metadata)](challenges/osint/challenge-types/code-repository-osint/README.md) | Identity | Beginner | [`s02_git_identity.py`](challenges/osint/scripts/lab/solves/s02_git_identity.py) |
-| – | [Certificate transparency](challenges/osint/challenge-types/certificate-transparency/README.md) | Infrastructure | Beginner | illustrative |
-| – | [Domain, DNS and WHOIS reconnaissance](challenges/osint/challenge-types/domain-dns-whois/README.md) | Infrastructure | Beginner | illustrative |
-| – | [Username enumeration across platforms](challenges/osint/challenge-types/username-enumeration/README.md) | Identity | Beginner | illustrative |
 | – | [Visual geolocation](challenges/osint/challenge-types/visual-geolocation/README.md) | Geolocation | Intermediate → Advanced | illustrative |
+| – | [Username enumeration across platforms](challenges/osint/challenge-types/username-enumeration/README.md) | Identity | Beginner | illustrative |
+| – | [Domain, DNS and WHOIS reconnaissance](challenges/osint/challenge-types/domain-dns-whois/README.md) | Infrastructure | Beginner | illustrative |
+| – | [Certificate transparency](challenges/osint/challenge-types/certificate-transparency/README.md) | Infrastructure | Beginner | illustrative |
 | – | [Web archives (Wayback Machine)](challenges/osint/challenge-types/web-archives/README.md) | History | Beginner | illustrative |
+| 08 | [Social media investigation](challenges/osint/challenge-types/social-media-investigation/README.md) | Identity | Beginner → Intermediate | [`s08_social_media.py`](challenges/osint/scripts/lab/solves/s08_social_media.py) |
+| 09 | [Email address OSINT](challenges/osint/challenge-types/email-osint/README.md) | Identity | Beginner | [`s09_email_osint.py`](challenges/osint/scripts/lab/solves/s09_email_osint.py) |
+| 10 | [IP addresses and ASN lookups](challenges/osint/challenge-types/ip-asn-lookups/README.md) | Infrastructure | Beginner | [`s10_ip_asn.py`](challenges/osint/scripts/lab/solves/s10_ip_asn.py) |
+| – | [Search engine operators (dorking)](challenges/osint/challenge-types/search-operators/README.md) | Search | Beginner | illustrative |
+| 12 | [Public records and document metadata](challenges/osint/challenge-types/public-documents/README.md) | Documents | Beginner | [`s12_document_metadata.py`](challenges/osint/scripts/lab/solves/s12_document_metadata.py) |
+| 13 | [Organisation reconnaissance](challenges/osint/challenge-types/organisation-recon/README.md) | Organisations | Beginner | [`s13_organisation_recon.py`](challenges/osint/scripts/lab/solves/s13_organisation_recon.py) |
+| 14 | [Chronolocation (when was it taken?)](challenges/osint/challenge-types/chronolocation/README.md) | Geolocation | Intermediate | [`s14_chronolocation.py`](challenges/osint/scripts/lab/solves/s14_chronolocation.py) |
+| 15 | [Source verification (finding the original)](challenges/osint/challenge-types/source-verification/README.md) | Verification | Beginner → Intermediate | [`s15_source_verification.py`](challenges/osint/scripts/lab/solves/s15_source_verification.py) |
 ### Misc (15)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
@@ -214,9 +222,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 15 | [Multi-stage puzzles](challenges/misc/challenge-types/multi-stage-puzzles/README.md) | Data | Beginner → Intermediate | [`s15_multi_stage.py`](challenges/misc/scripts/lab/solves/s15_multi_stage.py) |
 
 ## Planned types (not written yet)
-Type folders are created only when their guide is written (no empty folders).
-
-- **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.
+Type folders are created only when their guide is written (no empty folders). Every type planned at the start is now written; add new ideas here as `- **category:** type, type`.
 
 ## Challenge archive
 Records live at `challenges/<category>/challenge-types/<type>/<challenge-name-event-year>/writeup.md` (template: [CHALLENGE_TEMPLATE.md](CHALLENGE_TEMPLATE.md)). Before adding one, search this table and the folder, and update an existing record instead of duplicating it.

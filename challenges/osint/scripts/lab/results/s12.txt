@@ -1,0 +1,7 @@
+[*] pdfinfo / docProps for every document
+    annual_report_2025.pdf: {'Title': 'Annual report 2025', 'Author': 'Lotus Trading', 'Creator': 'Microsoft Word', 'Producer': 'macOS Quartz PDFContext'}
+    holidays_2026.docx: {'title': 'Holiday schedule', 'creator': 'HR', 'lastModifiedBy': 'Lina Sok'}
+    price_list_q1.pdf: {'Title': 'Price list Q1', 'Author': 'Ratana Lim', 'Creator': 'Writer', 'Producer': 'LibreOffice 7.6'}
+    supplier_terms.pdf: {'Title': 'C:\\Users\\vchea_fin\\Documents\\finance\\supplier_terms_v3.docx', 'Author': 'Finance', 'Creator': 'Microsoft Word for Microsoft 365', 'Producer': 'Microsoft Word for Microsoft 365'}
+    username in a Windows path: vchea_fin
+[+] FLAG: FLAG{vchea_fin}

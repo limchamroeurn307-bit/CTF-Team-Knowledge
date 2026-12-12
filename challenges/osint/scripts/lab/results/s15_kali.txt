@@ -1,0 +1,23 @@
+======== viral.jpg
+ImageSize                       : 500x350
+======== candidates/photo_a.jpg
+ImageSize                       : 1200x800
+Artist                          : Chanthou Pich
+ModifyDate                      : 2025:11:02 06:41:10
+Model                           : X-T5
+======== candidates/photo_b.jpg
+ImageSize                       : 800x560
+Artist                          : R. Meas
+ModifyDate                      : 2026:02:20 19:03:44
+Software                        : Instagram
+======== candidates/photo_c.jpg
+ImageSize                       : 1200x800
+Artist                          : Unknown
+ModifyDate                      : 2026:03:13 10:00:00
+    4 image files read
+[*] candidates/photo_a.jpg vs viral.jpg: PHASH 5.42062
+[*] candidates/photo_b.jpg vs viral.jpg: PHASH 0.424678
+[*] candidates/photo_c.jpg vs viral.jpg: PHASH 5.29291
+[*] earliest: photo_a.jpg
+[*] photographer: Chanthou Pich
+[+] FLAG: FLAG{chanthou_pich}

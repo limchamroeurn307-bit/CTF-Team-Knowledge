@@ -1,0 +1,5 @@
+    nightfox gravatar hash: 04a65f907f3b13f9e5c1a06aca388028
+[*] Candidates: first.last, flast, firstl, first, last.first, first_last @ lotus-trading.example
+    candidates: 24 addresses, e.g. ['lina.sok@lotus-trading.example', 'lsok@lotus-trading.example', 'linas@lotus-trading.example']
+    match: sophea.chan@lotus-trading.example
+[+] FLAG: FLAG{sophea.chan@lotus-trading.example}

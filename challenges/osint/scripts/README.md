@@ -20,6 +20,6 @@ Tested by `python3 challenges/shared/scripts/tests/run_tests.py` (see [TEST_RESU
 | [`evidence_logger.py`](evidence_logger.py) | CSV evidence log: UTC time, source, note, tags, SHA-256 of saved copies; list and Markdown export | Local file only; you still need to save screenshots/pages |
 
 ## Local lab
-[`lab/`](lab/): offline material for the two verifiable types (geotagged photo + gazetteer, git repository), verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md). Types that need live services have illustrative examples in their guides.
+[`lab/`](lab/): offline material for the nine verifiable types (geotagged photo + gazetteer, git repository, account export, forum dump with a Gravatar hash, IP/ASN table, company documents and website, shadow measurements, image copies), verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md). Types that need live services have illustrative examples in their guides.
 
 **Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

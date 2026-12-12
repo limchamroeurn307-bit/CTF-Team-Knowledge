@@ -21,8 +21,13 @@ Everyone's category. Type guides: [`../challenge-types/`](../challenge-types/). 
 | GitHub/GitLab user or repository | [Code repository OSINT](../challenge-types/code-repository-osint/README.md) |
 | Domain name | [Domain, DNS, WHOIS](../challenge-types/domain-dns-whois/README.md) → [Certificate transparency](../challenge-types/certificate-transparency/README.md) |
 | Deleted or changed page | [Web archives](../challenge-types/web-archives/README.md) |
-| Email address | Username enumeration (local part as handle), Gravatar, breach-check services only where the challenge allows |
-| Document (PDF/Office) | Forensics [metadata analysis](../../digital-forensics/challenge-types/metadata-analysis/README.md) (author, software, dates) |
+| Email address / Gravatar hash | [Email OSINT](../challenge-types/email-osint/README.md) |
+| Social media account or export | [Social media investigation](../challenge-types/social-media-investigation/README.md) |
+| IP addresses | [IP and ASN lookups](../challenge-types/ip-asn-lookups/README.md) |
+| A company name or domain | [Organisation recon](../challenge-types/organisation-recon/README.md) → [Search operators](../challenge-types/search-operators/README.md) |
+| Documents published by the target | [Public documents](../challenge-types/public-documents/README.md) (single files: forensics [metadata analysis](../../digital-forensics/challenge-types/metadata-analysis/README.md)) |
+| 'When was it taken?' (shadows) | [Chronolocation](../challenge-types/chronolocation/README.md) |
+| 'Is this image real / who took it?' | [Source verification](../challenge-types/source-verification/README.md) |
 
 ## Tool notes
 | Tool | Use it for | Install / access | Pitfalls |
@@ -37,3 +42,6 @@ Everyone's category. Type guides: [`../challenge-types/`](../challenge-types/). 
 | crt.sh / Censys | Certificate transparency | web | Wildcards hide names |
 | Wayback Machine / archive.today / waybackurls | Old versions of pages | web / `go install` | Check http/https and www variants |
 | Search operators | Precise searching | `site:` `inurl:` `filetype:` `"exact"` `before:`/`after:` | Engines differ; repeat on several |
+| holehe / epieos / hunter.io | Email registrations and company formats | `pip install holehe` / web | Passive only; never trigger password resets |
+| Team Cymru whois / bgp.he.net / ipinfo | IP → ASN → organisation | `whois -h whois.cymru.com " -v IP"` | Geolocation databases disagree |
+| metagoofil / FOCA | Download a domain's documents and pull metadata | `metagoofil -d example.com -t pdf` | Respect robots/scope; log sources |

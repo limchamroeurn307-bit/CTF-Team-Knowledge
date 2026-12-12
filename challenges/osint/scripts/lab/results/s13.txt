@@ -1,0 +1,7 @@
+    team: [('Lina Sok', 'Head of Communications'), ('Vuthy Chea', 'Chief Financial Officer'), ('Sophea Chan', 'IT Administrator'), ('Ratana Lim', 'Sales Manager'), ('Dara Ouk', 'Chief Executive Officer')]
+    published addresses: ['info@lotus-trading.example', 'lina.sok@lotus-trading.example', 'ratana.lim@lotus-trading.example']
+[*] Pattern: compare each personal address with the names on the team page
+    lina.sok@lotus-trading.example = first.last (Lina Sok)
+    ratana.lim@lotus-trading.example = first.last (Ratana Lim)
+    CFO: Vuthy Chea -> vuthy.chea@lotus-trading.example
+[+] FLAG: FLAG{vuthy.chea@lotus-trading.example}
