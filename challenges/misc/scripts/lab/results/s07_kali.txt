@@ -1,0 +1,4 @@
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 8000 Hz, 1 channels, s16, 128 kb/s
+-.. .. - ... ..--.- .- -. -.. ..--.- -.. .- .... ... ..--.- -.-. .- .-. .-. -.-- ..--.- - .... . ..--.- -- . ... ... .- --. . / 
+FLAG{dits_and_dahs_carry_the_message}
+[+] FLAG: FLAG{dits_and_dahs_carry_the_message}

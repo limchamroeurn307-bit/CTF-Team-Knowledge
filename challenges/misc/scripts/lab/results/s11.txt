@@ -1,0 +1,13 @@
+    tags: ['lab/webapp:1.0']
+[*] Build history (docker history --no-trunc shows the same)
+    2026-03-10T09:00:00Z  /bin/sh -c #(nop) COPY dir:app in /app
+    2026-03-10T09:01:00Z  /bin/sh -c #(nop) COPY file:.env in /app/.env
+    2026-03-10T09:02:00Z  /bin/sh -c rm /app/.env && echo '# webapp' > /app/README.md
+    2026-03-10T09:02:01Z  /bin/sh -c #(nop)  CMD ["python3" "/app/server.py"]
+[*] Files per layer
+    layer 1: ['app/server.py', 'app/requirements.txt']
+    layer 2: ['app/.env']
+      layer 2 app/.env: DB_PASSWORD=FLAG{deleted_in_a_later_layer_still_ships}
+    layer 3: ['app/.wh..env', 'app/README.md']
+      whiteout: app/.wh..env hides app/.env in the final image
+[+] FLAG: FLAG{deleted_in_a_later_layer_still_ships}

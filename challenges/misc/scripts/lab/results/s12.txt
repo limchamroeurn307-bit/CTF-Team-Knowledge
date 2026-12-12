@@ -1,0 +1,14 @@
+    banner: Five mazes. Send the length of the shortest path from S to E. 3 seconds each.
+[*] First maze (first 5 rows)
+    ###############################
+    #S  #       #   #             #
+    ### ### ### # # ####### # #####
+    #   #   #     #         # #   #
+    # ### ### ########### # ### # #
+    maze 1: 31x31, shortest path 80
+    maze 2: 31x31, shortest path 212
+    maze 3: 31x31, shortest path 92
+    maze 4: 31x31, shortest path 92
+    maze 5: 31x31, shortest path 204
+    server: You found every way out: FLAG{breadth_first_finds_the_shortest_way}
+[+] FLAG: FLAG{breadth_first_finds_the_shortest_way}

@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-_Last updated: 2026-12-12 (session 7, in progress: filling every category's planned types; PWN, RE and forensics done)_
+_Last updated: 2026-12-12 (session 7, in progress: filling every category's planned types; PWN, RE, forensics and misc done)_
 
 New session: read [README.md](README.md), this file and [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) first, then do the **next action** below.
 
@@ -15,7 +15,7 @@ Every category now has the same layout: `challenge-types/<type>/README.md` guide
 | reverse-engineering | 22 (strings … gdb, Go, Rust, Java, JS, WASM, custom VM, angr, anti-VM, self-modifying code, protocols, firmware, save files, config extraction; .NET illustrative) | 3: `re_triage.py`, `gdb_peek.py`, `pyc_dump.py` | 21/21 PASS | 0 |
 | digital-forensics | 21 (signatures … git history, memory, disk images, registry, event logs, email, audio, PDF, Office, web/cloud logs, timelines) | 3: `stego_check.py`, `carve.py`, `pcap_summary.py` | 21/21 PASS | 0 |
 | osint | 7 (2 verified offline, 5 illustrative: need live services) | 3: `exif_gps.py`, `username_variants.py`, `evidence_logger.py` | 2/2 PASS | 0 |
-| misc | 6 (encoding chains … python jail) | 4: `qr_decode.py`, `esolang.py`, `zero_width.py`, `nc_solver_template.py` | 6/6 PASS | 0 |
+| misc | 15 (encoding chains … python jail, Morse, DTMF, contract storage, Docker layers, algorithms, number theory, network configs, multi-stage; SSTV illustrative) | 4: `qr_decode.py`, `esolang.py`, `zero_width.py`, `nc_solver_template.py` | 14/14 PASS | 0 |
 | shared | fundamentals | 5 shared scripts + lab runner, tests, maintenance | — | — |
 
 Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not recorded*; they need the team's notes/files.
@@ -27,6 +27,7 @@ Owner decision: fill every category's planned types before anything else (order:
 - Not run here: seccomp-tools (Ruby gem), one_gadget.
 - RE 09–21 added (Go, Rust, Java bytecode, obfuscated JavaScript, hand-assembled WebAssembly, custom VM, angr, anti-VM patching, self-modifying code, custom protocol with a local service on port 62018, firmware carving, save-file CRC editing, RC4 config extraction), Python + Kali solves 21/21 + 21/21. Guide 22 (.NET) is illustrative: no .NET/Mono toolchain here. The RE lab now needs go, rustc, a JDK and node to build; angr was installed with pip (it pins capstone 5 and its own z3; all labs re-verified afterwards).
 - Forensics 11–21 added (synthetic memory excerpt with UTF-16 strings, ext2 images built with mke2fs/debugfs for deleted-file recovery and mactime timelines, regedit export with ROT13 UserAssist, wevtutil-style event XML, phishing .eml, WAV with spectrogram key + LSB payload, PDF with an incremental update, XLSX with a veryHidden sheet, Nginx access log with a web shell, CloudTrail JSON), Python + Kali solves 21/21 + 21/21. Not run here: Volatility (the memory file is synthetic), RegRipper/regipy (no binary hive), python-evtx/Chainsaw (XML export instead of EVTX), oletools, plaso.
+- Misc 07–15 added (Morse and DTMF WAVs, Solidity storage dump with a long private string, `docker save` image with a whiteout-deleted .env, maze service on port 61012, CRT lock, Cisco config with a type 7 password, PNG+ZIP+Morse+base32 chain), Python + Kali solves 14/14 + 14/14. Guide 09 (SSTV) is illustrative: no SSTV tools here. Not run: multimon-ng, Foundry cast, dive.
 - `lab_runner.py` decodes Kali-solve output with `errors="replace"`; `requirements.txt` now lists gmpy2 and sympy (crypto lab).
 
 ## Session 6 changes
@@ -51,10 +52,10 @@ Owner decision: fill every category's planned types before anything else (order:
 ## Tests (2026-12-12, session 7)
 | Check | Result |
 |---|---|
-| Labs `run_all.py` (Python solves; web · crypto · pwn · RE · forensics · osint · misc) | 42/42 · 44/44 · 21/21 · 21/21 · 21/21 · 2/2 · 6/6 PASS |
-| Labs `run_all.py` (Kali terminal solves) | 42/42 · 44/44 · 21/21 · 21/21 · 21/21 · 2/2 · 6/6 PASS |
+| Labs `run_all.py` (Python solves; web · crypto · pwn · RE · forensics · osint · misc) | 42/42 · 44/44 · 21/21 · 21/21 · 21/21 · 2/2 · 14/14 PASS |
+| Labs `run_all.py` (Kali terminal solves) | 42/42 · 44/44 · 21/21 · 21/21 · 21/21 · 2/2 · 14/14 PASS |
 | `run_tests.py --lab challenges/web/scripts/lab` (all team scripts) | **57/57 PASS** |
-| `qa_check.py` | **OK**: 203 Markdown files, 1953 links, 219 Python blocks compile, 164 type guides with all sections in order, worked examples (Python + Kali) in sync |
+| `qa_check.py` | **OK**: 212 Markdown files, 2044 links, 227 Python blocks compile, 173 type guides with all sections in order, worked examples (Python + Kali) in sync |
 
 ## Sync status
 - **GitHub** `limchamroeurn307-bit/CTF-Team-Knowledge` (**public**: owner decision 2026-12-12, keep it public; was private in session 4), `main`: session 6 content commit `4b04e28`; session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
@@ -68,4 +69,4 @@ _(only verified operations)_
 - 2026-12-12 session 4: GitHub `0ba25dd` pushed and verified (`gh api .../commits/main` = `0ba25dd967942876e8a5e7f43be3741042b3dccc`; repo private).
 
 ## Next action
-**Misc: add the planned types (KNOWLEDGE_INDEX → *Planned types*) to `challenges/misc/scripts/lab/` with Python + Kali solves, then guides; then OSINT.**
+**OSINT: add the planned types (KNOWLEDGE_INDEX → *Planned types*): offline-verifiable parts in `challenges/osint/scripts/lab/`, live-service parts labelled illustrative.**

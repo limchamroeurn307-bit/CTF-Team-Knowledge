@@ -1,0 +1,6 @@
+    congruences: 6
+    product of moduli (bits): 381
+    x (bits): 303
+[*] CRT by hand would be: x = sum(r_i * N_i * inverse(N_i, m_i)) mod N, with N_i = N / m_i
+    bytes: b'FLAG{chinese_remainders_unlock_vaults}'
+[+] FLAG: FLAG{chinese_remainders_unlock_vaults}

@@ -1,0 +1,6 @@
+    stage 1: PNG ends at 1971, file is 2305 bytes; trailing data starts with b'PK\x03\x04'
+    stage 2 (zip): ['radio_log.txt']
+    stage 3 (Morse): .. --.. --. . -.-. .-. ...-- ...-- -. ..... -..- --. -.- -.....
+    Morse -> text (base32 alphabet): IZGECR33N5XGKX3TORQWOZK7MF2F6YK7ORUW2ZL5
+    stage 4 (base32): FLAG{one_stage_at_a_time}
+[+] FLAG: FLAG{one_stage_at_a_time}

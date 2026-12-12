@@ -1,0 +1,5 @@
+    tones: 107
+    keys pressed: 70*76*65*71*123*101*118*101*114*121*95*1...
+[*] '*' separates decimal ASCII codes, '#' ends the message
+    decoded: FLAG{every_key_has_two_tones}
+[+] FLAG: FLAG{every_key_has_two_tones}

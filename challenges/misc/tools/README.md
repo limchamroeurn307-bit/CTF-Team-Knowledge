@@ -19,11 +19,14 @@ Everyone's category. Type guides: [`../challenge-types/`](../challenge-types/). 
 | `nc` service with many timed questions | [Programming challenges](../challenge-types/programming-challenges/README.md) |
 | Text bigger than it looks, odd copy/paste | [Unicode steganography](../challenge-types/unicode-steganography/README.md) |
 | Python `eval` sandbox, blocked words | [Python jail](../challenge-types/python-jail/README.md) |
-| Audio file | Spectrogram (Audacity/Sonic Visualiser), Morse, DTMF, SSTV (qsstv): guide planned |
-| Blockchain contract address / `.sol` file | Smart-contract guide planned: read the contract, use Foundry/cast against the given RPC |
-| Docker image / `Dockerfile` | Layers keep deleted files: `docker save` + inspect each layer tar; `dive` |
+| Audio: beeps at one pitch · phone keypad tones · 1–2 min warbling | [Morse](../challenge-types/morse-code-audio/README.md) · [DTMF](../challenge-types/dtmf-tones/README.md) · [SSTV](../challenge-types/sstv-images/README.md) (illustrative); hidden spectrogram/LSB data: forensics [audio steganography](../../digital-forensics/challenge-types/audio-steganography/README.md) |
+| Blockchain contract address / `.sol` file | [Smart contract storage](../challenge-types/smart-contract-storage/README.md) |
+| Docker image / `Dockerfile` | [Docker image layers](../challenge-types/docker-image-layers/README.md) |
 | Git repository | See forensics [git history](../../digital-forensics/challenge-types/git-history-forensics/README.md) |
-| Maths/number puzzle | Python + sympy; OEIS for sequences |
+| Maths/number puzzle | [Maths and number theory](../challenge-types/maths-number-theory/README.md) (sequences: OEIS) |
+| `nc` service with mazes/graphs and a timer | [Algorithmic challenges](../challenge-types/algorithmic-challenges/README.md) |
+| Router/switch/firewall config | [Network configuration](../challenge-types/network-configuration/README.md) |
+| One file hides the next, several times | [Multi-stage puzzles](../challenge-types/multi-stage-puzzles/README.md) |
 
 ## Tool notes
 | Tool | Use it for | Install / key command | Pitfalls |
@@ -37,3 +40,5 @@ Everyone's category. Type guides: [`../challenge-types/`](../challenge-types/). 
 | sympy / OEIS | Number theory, sequences | `pip install sympy`; oeis.org | — |
 | Foundry (cast/forge) | Smart-contract challenges | `curl -L https://foundry.paradigm.xyz \| bash` | Use the challenge's RPC/chain id |
 | dive / docker | Container image layers | `dive image:tag` | Deleted files still exist in lower layers |
+| multimon-ng | DTMF, Morse, pagers from audio | `apt install multimon-ng` | Expects 22050 Hz raw input with `-t raw`; give `-t wav` for WAV files |
+| sstv / QSSTV | SSTV audio → image | `pip install sstv` · `apt install qsstv` | Sample-rate errors slant the picture |

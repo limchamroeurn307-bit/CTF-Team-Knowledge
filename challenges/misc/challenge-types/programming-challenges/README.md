@@ -77,7 +77,7 @@ Output of the verified run:
 $ python3 solves/s04_fast_math.py
 banner: Answer 30 questions. You have 2 seconds for each.
 [*] Loop: read the question, compute with integer arithmetic (no eval on untrusted input), reply
-    last question: Q30: 274810 + 4769 = ?
+    last question: Q30: 995276 + 2688 = ?
     server: Well done: FLAG{scripts_answer_faster_than_humans}
 [+] FLAG: FLAG{scripts_answer_faster_than_humans}
 ```
@@ -118,7 +118,7 @@ Output of the verified run:
 ```text
 $ bash solves/s04_fast_math.sh
 Answer 30 questions. You have 2 seconds for each.
-    last: Q30: 46372 + 2072 = ? -> 48444
+    last: Q30: 546426 + 5477 = ? -> 551903
 Well done: FLAG{scripts_answer_faster_than_humans}
 [+] FLAG: FLAG{scripts_answer_faster_than_humans}
 ```

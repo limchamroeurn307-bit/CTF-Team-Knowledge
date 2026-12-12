@@ -1,0 +1,8 @@
+Five mazes. Send the length of the shortest path from S to E. 3 seconds each.
+[*] MAZE 1: 31 rows, shortest path 132
+[*] MAZE 2: 31 rows, shortest path 104
+[*] MAZE 3: 31 rows, shortest path 116
+[*] MAZE 4: 31 rows, shortest path 76
+[*] MAZE 5: 31 rows, shortest path 120
+You found every way out: FLAG{breadth_first_finds_the_shortest_way}
+[+] FLAG: FLAG{breadth_first_finds_the_shortest_way}

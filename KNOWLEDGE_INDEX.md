@@ -11,7 +11,7 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 | reverse-engineering | P1 | 22 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 21/21 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
 | digital-forensics | P1 | 21 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 21/21 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
 | osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
-| misc | all | 6 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 6/6 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
+| misc | all | 15 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 14/14 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
 | shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) | — |
 
 Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. scripts) · Solving workflow · Worked example · Troubleshooting and advanced approaches · Quick reference. "Worked example" links to the lab solve whose code and output are copied into the guide from a verified run; *illustrative* means the method needs live internet services or a setup the lab cannot provide (e.g. a kernel VM) and was not executed.
@@ -194,7 +194,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | – | [Username enumeration across platforms](challenges/osint/challenge-types/username-enumeration/README.md) | Identity | Beginner | illustrative |
 | – | [Visual geolocation](challenges/osint/challenge-types/visual-geolocation/README.md) | Geolocation | Intermediate → Advanced | illustrative |
 | – | [Web archives (Wayback Machine)](challenges/osint/challenge-types/web-archives/README.md) | History | Beginner | illustrative |
-### Misc (6)
+### Misc (15)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [Encoding chains (data transformation)](challenges/misc/challenge-types/encoding-chains/README.md) | Data | Beginner → Intermediate | [`s01_encoding_chain.py`](challenges/misc/scripts/lab/solves/s01_encoding_chain.py) |
@@ -203,12 +203,20 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 04 | [Programming challenges (scripted interaction)](challenges/misc/challenge-types/programming-challenges/README.md) | Code | Beginner → Intermediate | [`s04_fast_math.py`](challenges/misc/scripts/lab/solves/s04_fast_math.py) |
 | 05 | [Unicode tricks and zero-width steganography](challenges/misc/challenge-types/unicode-steganography/README.md) | Data | Beginner → Intermediate | [`s05_zero_width.py`](challenges/misc/scripts/lab/solves/s05_zero_width.py) |
 | 06 | [Python jails (pyjail escapes)](challenges/misc/challenge-types/python-jail/README.md) | Code | Intermediate → Advanced | [`s06_pyjail.py`](challenges/misc/scripts/lab/solves/s06_pyjail.py) |
+| 07 | [Morse code in audio](challenges/misc/challenge-types/morse-code-audio/README.md) | Audio | Beginner | [`s07_morse_audio.py`](challenges/misc/scripts/lab/solves/s07_morse_audio.py) |
+| 08 | [DTMF (telephone keypad tones)](challenges/misc/challenge-types/dtmf-tones/README.md) | Audio | Beginner | [`s08_dtmf.py`](challenges/misc/scripts/lab/solves/s08_dtmf.py) |
+| – | [SSTV (slow-scan television) audio](challenges/misc/challenge-types/sstv-images/README.md) | Audio | Beginner | illustrative |
+| 10 | [Blockchain: smart contract storage and bytecode](challenges/misc/challenge-types/smart-contract-storage/README.md) | Blockchain | Beginner → Intermediate | [`s10_smart_contract_storage.py`](challenges/misc/scripts/lab/solves/s10_smart_contract_storage.py) |
+| 11 | [Docker image layers](challenges/misc/challenge-types/docker-image-layers/README.md) | Containers | Beginner | [`s11_docker_layers.py`](challenges/misc/scripts/lab/solves/s11_docker_layers.py) |
+| 12 | [Algorithmic programming challenges](challenges/misc/challenge-types/algorithmic-challenges/README.md) | Code | Beginner → Intermediate | [`s12_algorithmic_maze.py`](challenges/misc/scripts/lab/solves/s12_algorithmic_maze.py) |
+| 13 | [Maths and number theory puzzles](challenges/misc/challenge-types/maths-number-theory/README.md) | Maths | Beginner → Intermediate | [`s13_number_theory.py`](challenges/misc/scripts/lab/solves/s13_number_theory.py) |
+| 14 | [Network device configuration analysis](challenges/misc/challenge-types/network-configuration/README.md) | Networks | Beginner | [`s14_network_config.py`](challenges/misc/scripts/lab/solves/s14_network_config.py) |
+| 15 | [Multi-stage puzzles](challenges/misc/challenge-types/multi-stage-puzzles/README.md) | Data | Beginner → Intermediate | [`s15_multi_stage.py`](challenges/misc/scripts/lab/solves/s15_multi_stage.py) |
 
 ## Planned types (not written yet)
 Type folders are created only when their guide is written (no empty folders).
 
 - **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.
-- **misc:** audio puzzles (Morse, DTMF, SSTV), blockchain/smart contracts, Docker image layers, algorithmic programming, maths/number theory, network configuration, multi-stage puzzles.
 
 ## Challenge archive
 Records live at `challenges/<category>/challenge-types/<type>/<challenge-name-event-year>/writeup.md` (template: [CHALLENGE_TEMPLATE.md](CHALLENGE_TEMPLATE.md)). Before adding one, search this table and the folder, and update an existing record instead of duplicating it.

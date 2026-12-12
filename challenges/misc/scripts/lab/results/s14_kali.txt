@@ -1,0 +1,39 @@
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+username netops privilege 15 secret 9 $9$nhEmQVczB7dqsO$X.HsgL6x1il0RxkOSSvyQYwucySCt7qFm4v7pqCxkKM
+username backup privilege 1 password 7 07290D6D69120D1C0717341F013C2E2A173A261D191205173E4E564A4E
+ ip address 198.51.100.2 255.255.255.252
+ ip address 10.10.20.1 255.255.255.0
+snmp-server community publ1c RO
+ transport input ssh telnet
+FLAG{type_seven_is_just_xor}
+[+] FLAG: FLAG{type_seven_is_just_xor}
+
+[stderr]
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x
+s14_network_config.sh: line 11: printf: missing hex digit for \x

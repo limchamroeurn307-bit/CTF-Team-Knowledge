@@ -1,0 +1,7 @@
+    state variables: ['address public owner;        // slot 0', 'bool public locked = true;   // slot 1', "string private password;     // slot 2: 'private' only means other contracts can't read it"]
+    slot 0 (owner): 0x5b38da6a701c568545dcfcb03fcb875f56beddc4
+    slot 1 (locked): 1
+[*] slot 2 = 79: odd -> long string of 39 bytes stored from keccak256(uint256(2))
+    keccak256(slot 2): 0x405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace
+    password: b'FLAG{private_storage_is_public_onchain}'
+[+] FLAG: FLAG{private_storage_is_public_onchain}

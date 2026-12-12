@@ -1,0 +1,19 @@
+lab/webapp:1.0
+21a3bf2524097e3c3755de74dfcb7ff0bcc5352741a08830b6f1493a8940d270/layer.tar
+1358b533b9635fce5b710d34e553cfdab0700f5751dbc96e033e6a85de9ef0d8/layer.tar
+39778c8fbe1846d1458038130f3e2eccdef945662956032ddf83db7fb8fe2502/layer.tar
+2026-03-10T09:00:00Z  /bin/sh -c #(nop) COPY dir:app in /app
+2026-03-10T09:01:00Z  /bin/sh -c #(nop) COPY file:.env in /app/.env
+2026-03-10T09:02:00Z  /bin/sh -c rm /app/.env && echo '# webapp' > /app/README.md
+2026-03-10T09:02:01Z  /bin/sh -c #(nop)  CMD ["python3" "/app/server.py"]
+--- 21a3bf2524097e3c3755de74dfcb7ff0bcc5352741a08830b6f1493a8940d270/layer.tar
+app/
+app/server.py
+app/requirements.txt
+--- 1358b533b9635fce5b710d34e553cfdab0700f5751dbc96e033e6a85de9ef0d8/layer.tar
+app/.env
+--- 39778c8fbe1846d1458038130f3e2eccdef945662956032ddf83db7fb8fe2502/layer.tar
+app/.wh..env
+app/README.md
+DB_PASSWORD=FLAG{deleted_in_a_later_layer_still_ships}
+[+] FLAG: FLAG{deleted_in_a_later_layer_still_ships}

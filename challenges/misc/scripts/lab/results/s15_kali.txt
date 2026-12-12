@@ -1,0 +1,7 @@
+../public/15/poster.png: PNG image data, 360 x 200, 8-bit/color RGB, non-interlaced
+[*] bytes after IEND: 334
+intercepted transmission:
+.. --.. --. . -.-. .-. ...-- ...-- -. ..... -..- --. -.- -..- ...-- - 
+[*] Morse -> IZGECR33N5XGKX3TORQWOZK7MF2F6YK7ORUW2ZL5
+FLAG{one_stage_at_a_time}
+[+] FLAG: FLAG{one_stage_at_a_time}

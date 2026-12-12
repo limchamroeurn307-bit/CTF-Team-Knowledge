@@ -1,0 +1,4 @@
+    sample rate / unit: 8000 Hz / 64 ms
+[*] on: <2 units = dot, else dash · off: <2 intra-letter, <5 letter gap, else word gap
+    decoded: DITS_AND_DAHS_CARRY_THE_MESSAGE
+[+] FLAG: FLAG{dits_and_dahs_carry_the_message}

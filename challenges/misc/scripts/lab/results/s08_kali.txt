@@ -1,0 +1,3 @@
+70*76*65*71*123*101*118*101*114*121*95*1
+FLAG{every_key_has_two_tones}
+[+] FLAG: FLAG{every_key_has_two_tones}
