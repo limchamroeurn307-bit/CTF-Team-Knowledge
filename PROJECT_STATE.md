@@ -1,51 +1,47 @@
 # PROJECT_STATE
 
-_Last updated: 2026-12-12 (session 3: restructure to the category → challenge type → challenge layout)_
+_Last updated: 2026-12-12 (session 4: every category in the same layout as web)_
 
 New session: read [README.md](README.md), this file and [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) first, then do the **next action** below.
 
 ## Status
-| Category | Type guides | Tools / scripts | Real challenges | State |
+Every category now has the same layout: `challenge-types/<type>/README.md` guides, `tools/README.md` (first minutes, situation → type, tool notes), `scripts/` (tested scripts, a "Pick the right script" table, and `lab/` with `EXERCISES.md`).
+
+| Category | Type guides | Category scripts (tested) | Lab | Real challenges |
 |---|---|---|---|---|
-| web | 42 (all required sections; worked examples copied from the verified lab run) | `tools/README.md`; 7 tested scripts; lab 42/42; `EXERCISES.md` (42) | 0 | ✅ complete |
-| cryptography | 0 | lab: generators + oracles for 44 types; solves 15/44 (15/15 PASS) | 0 | 🔄 in progress |
-| shared | `challenges/shared/README.md` (workflow, competition, training, AI rules, core tools) | 5 tested scripts; test runner; repo-maintenance tools | — | ✅ |
-| pwn, reverse-engineering, digital-forensics, osint, misc | 0 | — | 0 | ⏳ planned (type lists in KNOWLEDGE_INDEX) |
+| web | 42 | 7 | 42/42 PASS | 0 |
+| cryptography | 15 (classical, encodings, XOR) | 2: `classic_solver.py`, `xor_breaker.py` | 15/15 PASS (44 types planned) | 0 |
+| pwn | 8 (ret2win … canary bypass) | 3: `pwn_triage.py`, `find_offset.py`, `exploit_template.py` | 8/8 PASS | 0 |
+| reverse-engineering | 8 (strings … dynamic analysis) | 3: `re_triage.py`, `gdb_peek.py`, `pyc_dump.py` | 8/8 PASS | 0 |
+| digital-forensics | 10 (signatures … git history) | 3: `stego_check.py`, `carve.py`, `pcap_summary.py` | 10/10 PASS | 0 |
+| osint | 7 (2 verified offline, 5 illustrative: need live services) | 3: `exif_gps.py`, `username_variants.py`, `evidence_logger.py` | 2/2 PASS | 0 |
+| misc | 6 (encoding chains … python jail) | 4: `qr_decode.py`, `esolang.py`, `zero_width.py`, `nc_solver_template.py` | 6/6 PASS | 0 |
+| shared | fundamentals | 5 shared scripts + lab runner, tests, maintenance | — | — |
 
-Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not yet recorded*; they need the team's notes/files before records can be written.
+Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not recorded*; they need the team's notes/files.
 
-## Gap analysis against the current spec (start of session 3)
-- Layout was `knowledge/*.md` + global `scripts/`; the spec requires `challenges/<category>/{challenge-types/<type>/README.md, tools/, scripts/}` → **fixed this session**.
-- Web knowledge was condensed into one file; the spec wants one README per type with Overview … Quick reference → **restored the 42 full guides from history (commit `239debd`), renamed sections to the spec's names.**
-- Exercises lacked separate solutions → `EXERCISES.md` is learner-facing; solutions are the type guides' worked examples and `solves/`.
-- Drive Docs duplicated whole guides → Docs become a reading layer that links to GitHub (rebuild in progress, see Sync status).
-- Still missing: all categories except web; crypto guides; real challenge records.
+## Session 4 changes
+- New guides: 15 cryptography, 8 pwn, 8 reverse-engineering, 10 digital-forensics, 7 osint, 6 misc (54). Worked examples are copied from verified lab runs by `sync_demos.py`; OSINT live-service types are labelled *illustrative, not executed*.
+- New labs (same design as web): `challenges/{pwn,reverse-engineering,digital-forensics,osint,misc}/scripts/lab/` with `build.py` (challenge files generated into git-ignored `public/`), `solves/`, `results/`, `RESULTS.md`, `EXERCISES.md`; misc has local services (61004, 61006).
+- New category scripts (18) listed above; each category `scripts/README.md` and the root README have **"which script for which task"** tables and usage tips.
+- Shared: `lab_runner.py` + `labkit.py` (common lab runner/helpers); `repo-maintenance/` moved to `shared/scripts/maintenance/`; `run_tests.py` now also tests all category scripts on freshly built lab files; `sync_demos.py` handles every category lab and C sources.
+- Root `requirements.txt` for all scripts and labs; README setup updated; KNOWLEDGE_INDEX rebuilt (category table, per-category type tables, remaining planned types).
 
-## Session 3 changes
-- Moved: web scripts → `challenges/web/scripts/`; web lab → `challenges/web/scripts/lab/`; shared scripts + tests → `challenges/shared/scripts/`; crypto lab → `challenges/cryptography/scripts/lab/`; maintenance → `challenges/shared/repo-maintenance/`; `knowledge/fundamentals.md` → `challenges/shared/README.md`.
-- New: 42 `challenges/web/challenge-types/<type>/README.md`; `challenges/web/tools/README.md` (triage tables + tool notes); `challenges/web/scripts/lab/EXERCISES.md`; category script READMEs; `repo-maintenance/sync_demos.py` (keeps worked examples identical to lab code/output, `--check` mode).
-- Rewritten: `README.md`, `KNOWLEDGE_INDEX.md` (category table, 42-type index, planned types, archive), `CHALLENGE_TEMPLATE.md` (new path), `qa_check.py` (layout, required sections in order, demo sync, labs), `gdoc_requests.py` (link-based Docs), `run_tests.py` paths, `.gitignore`.
-- Removed: `knowledge/`, top-level `scripts/`, `build_docs.py`, `make_reference_docx.js` (DOCX export no longer needed).
-
-## Tests (2026-12-12, after the move)
+## Tests (2026-12-12)
 | Check | Result |
 |---|---|
-| `python3 challenges/web/scripts/lab/run_all.py` | **42/42 PASS** |
-| `python3 challenges/shared/scripts/tests/run_tests.py --lab challenges/web/scripts/lab` | **28/28 PASS** |
-| `python3 challenges/cryptography/scripts/lab/run_all.py` | **15/15 PASS** (of 44 planned) |
-| `python3 challenges/shared/repo-maintenance/sync_demos.py --check` | up to date (7 guides refreshed with the latest run's output: tokens/timings differ per run) |
-| `python3 challenges/shared/repo-maintenance/qa_check.py` | **OK**: 56 Markdown files, 492 links, 103 Python blocks compile, 42 type guides with all sections in order |
+| Labs `run_all.py`: web / crypto / pwn / RE / forensics / osint / misc | 42/42 · 15/15 · 8/8 · 8/8 · 10/10 · 2/2 · 6/6 PASS |
+| `run_tests.py --lab challenges/web/scripts/lab` (all team scripts) | **57/57 PASS** |
+| `qa_check.py` | **OK**: 135 Markdown files, 1084 links, 152 Python blocks compile, 96 type guides with all sections in order, worked examples in sync |
 
 ## Sync status
-- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: previous verified commits `239debd` (session 1) and `413f0ed` (session 2). Session 3 commit: see Sync log.
-- **Google Drive** folder *CTF Team Preparation* (`1u6OG291P2myoc9rbCJXCbNxK449clUQF`): target is two Docs, *CTF Preparation Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) and *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`), rebuilt in place with `gdoc_requests.py`. Extras from session 1 to trash (user-approved): Competition Quick Reference, Team Training and Progress Guide, CTF_Team_Progress_Tracker.xlsx, CTF_Practice_Exercises.docx, CTF_Competition_Cheat_Sheets.pdf, CTF_Toolkit.zip.
+- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
+- **Google Drive**: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) is current (no archive changes this session). *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) still holds session-1 content: the Docs connector can't open it (too large); **waiting for the owner's decision** (replace it with a new short Doc built by `gdoc_requests.py handbook`, or edit by hand).
 
 ## Sync log
 _(only verified operations)_
-- 2026-12-12 GitHub: commit `4524b76` (restructure) pushed to `main`; `gh api .../commits/main` returned `4524b76c2422eff5d8af5db6b4a12bf38941fd49`; repo private; `challenges/web/challenge-types` has 42 entries.
-- 2026-12-12 Drive: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) rebuilt in place with `gdoc_requests.py archive` (same link) and renamed from "CTF Challenge Archive and Index"; checked with `read_doc` outline and Drive text read.
-- 2026-12-12 Drive: moved to trash (restorable for 30 days): Competition Quick Reference, Team Training and Progress Guide, CTF_Team_Progress_Tracker.xlsx, CTF_Toolkit.zip, CTF_Competition_Cheat_Sheets.pdf, CTF_Practice_Exercises.docx.
-- **Not done:** *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`, 217 pages) still has the session-1 content and old title. The Docs connector can't open it (`read_doc`: "service unavailable" ×3; `update_doc`: "Document not found"), most likely because of its size. Waiting for the owner's decision: replace it with a new, short Doc built by `gdoc_requests.py handbook` (new link), or update it by hand.
+- 2026-12-12 session 3: GitHub `4524b76`, `545e554` verified with `gh api`; Archive Doc rebuilt in place and renamed; six extra Drive files moved to trash.
+- 2026-12-12 session 4: GitHub `0ba25dd` pushed and verified (`gh api .../commits/main` = `0ba25dd967942876e8a5e7f43be3741042b3dccc`; repo private).
 
 ## Next action
-**First (5 min): settle the Handbook Doc (see Sync log, "Not done").** Then: **Cryptography: write solves s16–s44 in `challenges/cryptography/scripts/lab/` until `run_all.py` shows 44/44 PASS, then create `challenges/cryptography/challenge-types/<type>/README.md` guides (same sections as web), starting with the classical/encoding/XOR types whose solves already pass.**
+**Handbook Doc decision (owner), then cryptography: write lab solves s16–s44 (`challenges/cryptography/scripts/lab/`) and their type guides, same format as the 15 existing ones.**
