@@ -1,0 +1,4 @@
+[*] win at offset 0x000000000000137b, sending low bytes 0x0380
+[*] attempt 6
+Data: FLAG{two_bytes_and_some_luck}
+[+] FLAG: FLAG{two_bytes_and_some_luck}

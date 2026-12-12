@@ -1,0 +1,12 @@
+role 
+role 
+role 
+role 
+role 
+profile created
+role 
+role 
+role 
+FLAG{erase_the_key_free_it_twice}
+role 
+[+] FLAG: FLAG{erase_the_key_free_it_twice}

@@ -1,0 +1,4 @@
+denied: only regular files, and not the flag
+checked, opening...
+FLAG{checked_then_swapped}
+[+] FLAG: FLAG{checked_then_swapped}

@@ -7,14 +7,14 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 |---|---|---|---|---|---|
 | web | P4 | 42 | [tools](challenges/web/tools/README.md) | [7 scripts](challenges/web/scripts/README.md) | [lab](challenges/web/scripts/lab/) 42/42 PASS · [exercises](challenges/web/scripts/lab/EXERCISES.md) |
 | cryptography | P2 | 44 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 44/44 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
-| pwn | P3 | 8 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 8/8 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
+| pwn | P3 | 22 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 21/21 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
 | reverse-engineering | P1 | 8 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 8/8 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
 | digital-forensics | P1 | 10 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 10/10 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
 | osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
 | misc | all | 6 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 6/6 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
 | shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) | — |
 
-Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. scripts) · Solving workflow · Worked example · Troubleshooting and advanced approaches · Quick reference. "Worked example" links to the lab solve whose code and output are copied into the guide from a verified run; *illustrative* means the method needs live internet services and was not executed.
+Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. scripts) · Solving workflow · Worked example · Troubleshooting and advanced approaches · Quick reference. "Worked example" links to the lab solve whose code and output are copied into the guide from a verified run; *illustrative* means the method needs live internet services or a setup the lab cannot provide (e.g. a kernel VM) and was not executed.
 
 ## Type guides
 
@@ -110,7 +110,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 42 | [Hash length extension](challenges/cryptography/challenge-types/hash-length-extension/README.md) | Hashes | Intermediate | [`s42_length_extension.py`](challenges/cryptography/scripts/lab/solves/s42_length_extension.py) |
 | 43 | [Hash collisions and the birthday bound](challenges/cryptography/challenge-types/hash-collisions-birthday/README.md) | Hashes | Beginner → Intermediate | [`s43_birthday.py`](challenges/cryptography/scripts/lab/solves/s43_birthday.py) |
 | 44 | [ECB byte-at-a-time (chosen-plaintext)](challenges/cryptography/challenge-types/ecb-byte-at-a-time/README.md) | Oracles & side channels | Intermediate | [`s44_ecb_byte_at_a_time.py`](challenges/cryptography/scripts/lab/solves/s44_ecb_byte_at_a_time.py) |
-### PWN (8)
+### PWN (22)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [ret2win (stack overflow to a win function)](challenges/pwn/challenge-types/ret2win/README.md) | Stack | Beginner | [`s01_ret2win.py`](challenges/pwn/scripts/lab/solves/s01_ret2win.py) |
@@ -121,6 +121,20 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 06 | [ROP chains (ret2syscall)](challenges/pwn/challenge-types/rop-chains/README.md) | ROP | Intermediate | [`s06_rop_chain.py`](challenges/pwn/scripts/lab/solves/s06_rop_chain.py) |
 | 07 | [Integer overflow and signedness bugs](challenges/pwn/challenge-types/integer-overflow/README.md) | Memory errors | Beginner → Intermediate | [`s07_integer_overflow.py`](challenges/pwn/scripts/lab/solves/s07_integer_overflow.py) |
 | 08 | [Stack canary bypass](challenges/pwn/challenge-types/stack-canary-bypass/README.md) | Mitigations | Intermediate | [`s08_canary_bypass.py`](challenges/pwn/scripts/lab/solves/s08_canary_bypass.py) |
+| 09 | [Heap use-after-free (UAF)](challenges/pwn/challenge-types/heap-use-after-free/README.md) | Heap | Beginner → Intermediate | [`s09_use_after_free.py`](challenges/pwn/scripts/lab/solves/s09_use_after_free.py) |
+| 10 | [Heap double free (tcache dup)](challenges/pwn/challenge-types/heap-double-free/README.md) | Heap | Intermediate | [`s10_double_free.py`](challenges/pwn/scripts/lab/solves/s10_double_free.py) |
+| 11 | [Tcache poisoning (arbitrary allocation)](challenges/pwn/challenge-types/tcache-poisoning/README.md) | Heap | Intermediate → Advanced | [`s11_tcache_poisoning.py`](challenges/pwn/scripts/lab/solves/s11_tcache_poisoning.py) |
+| 12 | [Heap overflow (adjacent chunk corruption)](challenges/pwn/challenge-types/heap-overflow/README.md) | Heap | Beginner → Intermediate | [`s12_heap_overflow.py`](challenges/pwn/scripts/lab/solves/s12_heap_overflow.py) |
+| 13 | [Defeating PIE with a leak](challenges/pwn/challenge-types/pie-leak/README.md) | Mitigations | Intermediate | [`s13_pie_leak.py`](challenges/pwn/scripts/lab/solves/s13_pie_leak.py) |
+| 14 | [Partial overwrite (PIE without a leak)](challenges/pwn/challenge-types/partial-overwrite/README.md) | Mitigations | Intermediate | [`s14_partial_overwrite.py`](challenges/pwn/scripts/lab/solves/s14_partial_overwrite.py) |
+| 15 | [GOT overwrite](challenges/pwn/challenge-types/got-overwrite/README.md) | Format string | Intermediate | [`s15_got_overwrite.py`](challenges/pwn/scripts/lab/solves/s15_got_overwrite.py) |
+| 16 | [Stack pivot (leave; ret)](challenges/pwn/challenge-types/stack-pivot/README.md) | ROP | Intermediate → Advanced | [`s16_stack_pivot.py`](challenges/pwn/scripts/lab/solves/s16_stack_pivot.py) |
+| 17 | [Off-by-one errors](challenges/pwn/challenge-types/off-by-one/README.md) | Memory errors | Beginner | [`s17_off_by_one.py`](challenges/pwn/scripts/lab/solves/s17_off_by_one.py) |
+| 18 | [seccomp sandboxes and ORW shellcode](challenges/pwn/challenge-types/seccomp-orw/README.md) | Shellcode | Intermediate | [`s18_seccomp_orw.py`](challenges/pwn/scripts/lab/solves/s18_seccomp_orw.py) |
+| 19 | [Sigreturn-oriented programming (SROP)](challenges/pwn/challenge-types/srop/README.md) | ROP | Intermediate → Advanced | [`s19_srop.py`](challenges/pwn/scripts/lab/solves/s19_srop.py) |
+| 20 | [ret2dlresolve](challenges/pwn/challenge-types/ret2dlresolve/README.md) | ROP | Advanced | [`s20_ret2dlresolve.py`](challenges/pwn/scripts/lab/solves/s20_ret2dlresolve.py) |
+| 21 | [Race conditions (TOCTOU)](challenges/pwn/challenge-types/race-condition-toctou/README.md) | Logic | Intermediate | [`s21_toctou_race.py`](challenges/pwn/scripts/lab/solves/s21_toctou_race.py) |
+| – | [Linux kernel exploitation basics](challenges/pwn/challenge-types/kernel-exploitation-basics/README.md) | Kernel | Advanced | illustrative |
 ### Reverse engineering (8)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
@@ -168,7 +182,6 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 ## Planned types (not written yet)
 Type folders are created only when their guide is written (no empty folders).
 
-- **pwn:** heap (use-after-free, double free, tcache poisoning, heap overflow), PIE leaks and partial overwrites, GOT overwrite, stack pivot, off-by-one, seccomp + ORW, SROP, ret2csu/ret2dlresolve, race conditions/TOCTOU, kernel basics.
 - **reverse-engineering:** Go/Rust binaries, Java/Android (jadx), .NET, JavaScript/WASM, custom VMs and bytecode, symbolic execution (angr), anti-VM, self-modifying code, network protocols, firmware, game/save files, malware-style samples.
 - **digital-forensics:** memory images (Volatility), disk images and deleted files (Sleuth Kit), Windows registry and event logs, email (EML/MBOX headers), audio steganography and spectrograms, PDF/Office internals, cloud and application logs, timelines.
 - **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.

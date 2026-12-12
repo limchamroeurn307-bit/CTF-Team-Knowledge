@@ -1,0 +1,3 @@
+[*] win = 0x000000000040141a
+> FLAG{freed_but_not_forgotten}
+[+] FLAG: FLAG{freed_but_not_forgotten}

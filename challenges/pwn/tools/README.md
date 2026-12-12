@@ -24,8 +24,17 @@ Owner: P3. Type guides: [`../challenge-types/`](../challenge-types/). Tested tea
 | Static binary, NX on | [ROP chains](../challenge-types/rop-chains/README.md) |
 | Length/quantity prompt, negative numbers accepted | [Integer overflow](../challenge-types/integer-overflow/README.md) |
 | `stack smashing detected` | [Stack canary bypass](../challenge-types/stack-canary-bypass/README.md) |
-| PIE on | Leak a code address first (format string / partial overwrite), then base = leak − offset |
-| `malloc`/`free` menu (add/delete/show/edit) | Heap types: guides planned (UAF, double free, tcache poisoning) |
+| PIE on, something prints values/indices | [PIE leak](../challenge-types/pie-leak/README.md) |
+| PIE on, no leak, overflow reaches only 1–2 bytes of the return address | [Partial overwrite](../challenge-types/partial-overwrite/README.md) |
+| Partial RELRO + a write primitive | [GOT overwrite](../challenge-types/got-overwrite/README.md) |
+| Overflow reaches only saved rbp + return address | [Stack pivot](../challenge-types/stack-pivot/README.md) |
+| `<=` loop / terminator one past a buffer | [Off-by-one](../challenge-types/off-by-one/README.md) |
+| `Bad system call` (exit 159) when you try a shell | [seccomp + ORW](../challenge-types/seccomp-orw/README.md) |
+| Only `syscall` and `pop rax` gadgets | [SROP](../challenge-types/srop/README.md) |
+| Only `read()` imported, no way to leak libc | [ret2dlresolve](../challenge-types/ret2dlresolve/README.md) |
+| `malloc`/`free` menu: use after delete · free twice · edit after free · long read into a chunk | [UAF](../challenge-types/heap-use-after-free/README.md) · [Double free](../challenge-types/heap-double-free/README.md) · [Tcache poisoning](../challenge-types/tcache-poisoning/README.md) · [Heap overflow](../challenge-types/heap-overflow/README.md) |
+| `stat`/`access` check, then `open` of the same path | [TOCTOU race](../challenge-types/race-condition-toctou/README.md) |
+| `bzImage` + `rootfs.cpio` + `.ko` module | [Kernel basics](../challenge-types/kernel-exploitation-basics/README.md) (illustrative) |
 
 ## Tool notes
 | Tool | Use it for | Install / key command | Pitfalls |
@@ -38,4 +47,7 @@ Owner: P3. Type guides: [`../challenge-types/`](../challenge-types/). Tested tea
 | ROPgadget / ropper | Gadget search | `ROPgadget --binary ./chall --only "pop\|ret"` | Gadgets with side effects (extra pops) need padding |
 | one_gadget | Single-address shells in libc | `gem install one_gadget; one_gadget libc.so.6` | Constraints (rsp alignment, NULL registers) must hold |
 | pwninit / patchelf | Run with the challenge's libc + loader | `pwninit` in the challenge folder | Always test with the provided libc |
+| pwndbg `heap`, `bins`, `vis_heap_chunks` | Heap layout and free lists | inside gdb | glibc version matters: tcache (2.26+), key check (2.29+), safe-linking (2.32+), no hooks (2.34+) |
+| seccomp-tools | Dump a seccomp filter | `gem install seccomp-tools; seccomp-tools dump ./chall` | Not run in this lab (Ruby gems unavailable here) |
+| shellcraft (pwntools CLI) | Raw shellcode from the shell | `shellcraft -f raw amd64.linux.cat flag.txt </dev/null` | Without `</dev/null` it waits on stdin inside scripts |
 | libc.rip / libc-database | Identify unknown libc from leaks | web / `./find puts 0x...` | Needs the last 3 hex digits of 2+ functions |

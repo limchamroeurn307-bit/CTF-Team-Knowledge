@@ -1,0 +1,6 @@
+[*] Direct request for the flag is denied
+    flag.txt: b'denied: only regular files, and not the flag'
+[*] Start with a regular file; after 'checked', swap it for a symlink to ../flag.txt
+    program: b'checked, opening...'
+    output: b'FLAG{checked_then_swapped}\n'
+[+] FLAG: FLAG{checked_then_swapped}

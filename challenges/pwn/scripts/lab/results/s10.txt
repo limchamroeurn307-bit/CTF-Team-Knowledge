@@ -1,0 +1,7 @@
+[*] Free again right away: glibc notices (tcache key still set) and aborts
+    plain double free: b'free(): double free detected in tcache 2'
+[*] Edit the freed note: overwrite next pointer and key (bytes 0-15) with zeros, then free again
+    second free: b'freed'
+[*] Two allocations now return the same chunk: profile first, then note 1
+    check role: b'FLAG{erase_the_key_free_it_twice}\n\n1) new note  2) free note  3) edit note  4) new profile  5) check role  6) quit\n> '
+[+] FLAG: FLAG{erase_the_key_free_it_twice}

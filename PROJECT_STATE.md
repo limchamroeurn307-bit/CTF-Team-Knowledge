@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-_Last updated: 2026-12-12 (session 6: cryptography completed: 44 type guides, 44/44 Python and Kali solves)_
+_Last updated: 2026-12-12 (session 7, in progress: filling every category's planned types; PWN done)_
 
 New session: read [README.md](README.md), this file and [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) first, then do the **next action** below.
 
@@ -11,7 +11,7 @@ Every category now has the same layout: `challenge-types/<type>/README.md` guide
 |---|---|---|---|---|
 | web | 42 | 7 | 42/42 PASS | 0 |
 | cryptography | 44 (classical, encodings, XOR, symmetric, hashes, public key, RSA attacks, discrete log, randomness, oracles) | 2: `classic_solver.py`, `xor_breaker.py` | 44/44 PASS | 0 |
-| pwn | 8 (ret2win … canary bypass) | 3: `pwn_triage.py`, `find_offset.py`, `exploit_template.py` | 8/8 PASS | 0 |
+| pwn | 22 (stack, format string, ROP, heap, PIE/RELRO bypasses, seccomp, SROP, ret2dlresolve, TOCTOU; kernel illustrative) | 3: `pwn_triage.py`, `find_offset.py`, `exploit_template.py` | 21/21 PASS | 0 |
 | reverse-engineering | 8 (strings … dynamic analysis) | 3: `re_triage.py`, `gdb_peek.py`, `pyc_dump.py` | 8/8 PASS | 0 |
 | digital-forensics | 10 (signatures … git history) | 3: `stego_check.py`, `carve.py`, `pcap_summary.py` | 10/10 PASS | 0 |
 | osint | 7 (2 verified offline, 5 illustrative: need live services) | 3: `exif_gps.py`, `username_variants.py`, `evidence_logger.py` | 2/2 PASS | 0 |
@@ -19,6 +19,12 @@ Every category now has the same layout: `challenge-types/<type>/README.md` guide
 | shared | fundamentals | 5 shared scripts + lab runner, tests, maintenance | — | — |
 
 Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not recorded*; they need the team's notes/files.
+
+## Session 7 changes (in progress)
+Owner decision: fill every category's planned types before anything else (order: PWN → RE → forensics → misc → OSINT).
+- PWN 09–21 added to the lab (`src/09_use_after_free.c` … `21_toctou_race.c`, built by `build.py`) with Python and Kali solves, all verified (21/21 + 21/21): use-after-free, double free (tcache key bypass), tcache poisoning with safe-linking, heap overflow, PIE leak, partial overwrite (4-bit brute force), GOT overwrite via format string, stack pivot, off-by-one, seccomp ORW, SROP, ret2dlresolve, TOCTOU symlink race. Guide 22 (kernel basics) is illustrative: no QEMU/kernel lab.
+- Heap labs depend on the machine's glibc (verified on 2.39: tcache key check, safe-linking).
+- Not run here: seccomp-tools (Ruby gem), one_gadget.
 
 ## Session 6 changes
 - Cryptography lab types 16–44: Python solves `solves/s16_*.py` … `s44_*.py` and Kali terminal solves `s16_*.sh` … `s44_*.sh`, all verified (44/44 + 44/44). Kali solves use openssl (AES/DES/raw RSA via a rebuilt PEM), hashcat (`-m 1400` hybrid with rules, `-m 10000` Django PBKDF2), ncat coprocesses, `factor`, `bc`, `jq`, `xortool-xor`, `date`, bash `$EPOCHREALTIME`; python3 heredocs or pwntools where no stock CLI exists (continued fractions, Berlekamp-Massey, MT untempering, padding oracle, SHA-256 length extension).
@@ -39,13 +45,13 @@ Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not 
 - Shared: `lab_runner.py` + `labkit.py` (common lab runner/helpers); `repo-maintenance/` moved to `shared/scripts/maintenance/`; `run_tests.py` now also tests all category scripts on freshly built lab files; `sync_demos.py` handles every category lab and C sources.
 - Root `requirements.txt` for all scripts and labs; README setup updated; KNOWLEDGE_INDEX rebuilt (category table, per-category type tables, remaining planned types).
 
-## Tests (2026-12-12, session 6)
+## Tests (2026-12-12, session 7)
 | Check | Result |
 |---|---|
-| Labs `run_all.py` (Python solves; web · crypto · pwn · RE · forensics · osint · misc) | 42/42 · 44/44 · 8/8 · 8/8 · 10/10 · 2/2 · 6/6 PASS |
-| Labs `run_all.py` (Kali terminal solves) | 42/42 · 44/44 · 8/8 · 8/8 · 10/10 · 2/2 · 6/6 PASS |
+| Labs `run_all.py` (Python solves; web · crypto · pwn · RE · forensics · osint · misc) | 42/42 · 44/44 · 21/21 · 8/8 · 10/10 · 2/2 · 6/6 PASS |
+| Labs `run_all.py` (Kali terminal solves) | 42/42 · 44/44 · 21/21 · 8/8 · 10/10 · 2/2 · 6/6 PASS |
 | `run_tests.py --lab challenges/web/scripts/lab` (all team scripts) | **57/57 PASS** |
-| `qa_check.py` | **OK**: 164 Markdown files, 1517 links, 182 Python blocks compile, 125 type guides with all sections in order, worked examples (Python + Kali) in sync |
+| `qa_check.py` | **OK**: 178 Markdown files, 1674 links, 195 Python blocks compile, 139 type guides with all sections in order, worked examples (Python + Kali) in sync |
 
 ## Sync status
 - **GitHub** `limchamroeurn307-bit/CTF-Team-Knowledge` (**public**: owner decision 2026-12-12, keep it public; was private in session 4), `main`: session 6 content commit `4b04e28`; session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
@@ -59,4 +65,4 @@ _(only verified operations)_
 - 2026-12-12 session 4: GitHub `0ba25dd` pushed and verified (`gh api .../commits/main` = `0ba25dd967942876e8a5e7f43be3741042b3dccc`; repo private).
 
 ## Next action
-**PWN: add the planned types (heap use-after-free, double free / tcache poisoning, GOT overwrite, PIE leak + partial overwrite, stack pivot, off-by-one, seccomp ORW, SROP) to `challenges/pwn/scripts/lab/` with Python + Kali solves, then their type guides, same format as the existing 8.** (Planned types for every category: KNOWLEDGE_INDEX → *Planned types*.)
+**Reverse engineering: add the planned types (KNOWLEDGE_INDEX → *Planned types*) to `challenges/reverse-engineering/scripts/lab/` with Python + Kali solves, then guides; then forensics, misc, OSINT.**

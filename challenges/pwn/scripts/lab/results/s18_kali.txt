@@ -1,0 +1,9 @@
+[*] /bin/sh shellcode: exit code 159
+[*] cat + exit shellcode: 51 bytes
+Sandboxed runner: allowed syscalls are open, openat, read, write, sendfile, fstat, exit.
+Shellcode (max 4096 bytes): FLAG{open_read_write_no_shell_needed}
+
+[+] FLAG: FLAG{open_read_write_no_shell_needed}
+
+[stderr]
+s18_seccomp_orw.sh: line 7:  2593 Bad system call         ./chall < /tmp/sh.bin > /dev/null 2>&1

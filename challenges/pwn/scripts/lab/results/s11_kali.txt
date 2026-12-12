@@ -1,0 +1,4 @@
+[*] &target = 0x00000000004040a0
+[*] leaked key 0x00000000000083de
+FLAG{poisoned_tcache_points_anywhere}
+[+] FLAG: FLAG{poisoned_tcache_points_anywhere}

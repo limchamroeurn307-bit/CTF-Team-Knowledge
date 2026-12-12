@@ -22,6 +22,6 @@ Typical order: `pwn_triage.py` → `find_offset.py` → `exploit_template.py` �
 | [`exploit_template.py`](exploit_template.py) | pwntools skeleton with LOCAL/GDB/REMOTE switch and send/receive helpers | Payload is yours to write |
 
 ## Local lab
-[`lab/`](lab/): 8 vulnerable C programs (`src/`), compiled by `build.py` with the right protections, exploited by `solves/` (verified: [lab/RESULTS.md](lab/RESULTS.md)). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+[`lab/`](lab/): 21 vulnerable C programs (`src/`: stack, format string, ROP, heap, mitigation bypasses, seccomp, SROP, ret2dlresolve, race), compiled by `build.py` with the right protections, exploited by `solves/` (verified: [lab/RESULTS.md](lab/RESULTS.md)). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
 
 **Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

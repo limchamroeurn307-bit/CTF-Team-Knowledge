@@ -1,0 +1,5 @@
+[*] profile 0x0000000000404080, fake stack 0x404f80, leave;ret 0x0000000000401366, win 0x0000000000401368
+Profile: Short bio: FLAG{leave_ret_moves_the_stack}
+
+
+[+] FLAG: FLAG{leave_ret_moves_the_stack}

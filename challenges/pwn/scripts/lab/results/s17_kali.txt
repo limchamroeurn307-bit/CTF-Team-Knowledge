@@ -1,0 +1,8 @@
+    RELRO:      Full RELRO
+    Stack:      Canary found
+    PIE:        PIE enabled
+Username (max 32): Welcome, regular user.
+
+Username (max 32): FLAG{less_than_or_equal_is_one_too_many}
+
+[+] FLAG: FLAG{less_than_or_equal_is_one_too_many}

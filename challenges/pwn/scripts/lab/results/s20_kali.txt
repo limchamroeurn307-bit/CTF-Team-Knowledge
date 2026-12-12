@@ -1,0 +1,6 @@
+ 0x0000000000000005 (STRTAB)             0x400430
+ 0x0000000000000006 (SYMTAB)             0x4003d0
+ 0x0000000000000017 (JMPREL)             0x4004e0
+[*] imported functions: __libc_start_main@GLIBC_2.34 read@GLIBC_2.2.5 
+FLAG{the_linker_resolves_system_for_us}
+[+] FLAG: FLAG{the_linker_resolves_system_for_us}

