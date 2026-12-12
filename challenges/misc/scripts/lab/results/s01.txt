@@ -1,0 +1,12 @@
+    start: b'GMZWENZTGM3DMNZTGY3TANZRGM2TGZRWMM2DENJWGQ3TOMJSGMZDSNDCGZRD'
+[*] Layer 1: only A-Z2-7 and '=' -> base32
+    after base32: b'33b733667367071353f6c4256477123294b6b34412b7e435645776570664'
+[*] Layer 2: only hex digits, but decoding gives junk; reversed it starts with a sensible byte -> reverse, then hex
+    after reverse+hex: b'c-jk&^b4s@E-I>wPf9F`uguFSN{!D;kI#!wFRLo51pv7f3{3'
+[*] Layer 3: many punctuation characters -> base85
+    after base85 (first bytes): 78da0b8ef40ba94e2e2aaa8c
+[*] Layer 4: starts with 78 da -> zlib
+    after zlib: b'SYNT{crry_bar_ynlre_ng_n_gvzr}'
+[*] Layer 5: braces in place, letters shifted by 13 -> ROT13
+    result: FLAG{peel_one_layer_at_a_time}
+[+] FLAG: FLAG{peel_one_layer_at_a_time}

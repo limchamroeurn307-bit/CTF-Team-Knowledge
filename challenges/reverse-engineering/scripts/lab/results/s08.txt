@@ -1,0 +1,8 @@
+[*] Stripped: no main symbol. strings shows nothing useful; the import list shows memcmp
+    dynamic symbols: ['fgets', 'memcmp', 'printf', 'puts', 'strlen']
+[*] Input must have the right length to reach memcmp: find the `cmp rax, N` after strlen
+    required length: 32
+[*] gdb: break on the program's call to memcmp (a plain `break memcmp` also stops inside the loader), print rsi
+    call memcmp@plt at offset 0x1306 -> breakpoint *0x555555555306
+    gdb: 0x7fffffff9910:	"FLAG{breakpoints_see_everything}"
+[+] FLAG: FLAG{breakpoints_see_everything}

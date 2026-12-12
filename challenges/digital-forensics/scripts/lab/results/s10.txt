@@ -1,0 +1,13 @@
+[*] Current files show only a placeholder
+    config.env: DB_USER=app
+DB_PASS=${DB_PASS}
+[*] Full history with patches, all branches (git log -p --all)
+    1d41dd5 docs
+    cb4fad4 remove hard-coded password
+    43a5de6 add config
+    338c6d1 initial app
+    -DB_PASS=FLAG{git_never_forgets}
+    +DB_PASS=${DB_PASS}
+    +DB_PASS=FLAG{git_never_forgets}
+[*] Also worth checking: git reflog, git stash list, git fsck --lost-found (dangling objects)
+[+] FLAG: FLAG{git_never_forgets}

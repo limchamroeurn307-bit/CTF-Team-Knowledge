@@ -1,0 +1,8 @@
+[*] exiftool shows all metadata groups (-a duplicates, -G group names)
+    [IFD0]          Image Description               : Harbour survey photo 17
+    [IFD0]          Make                            : LabCam
+    [IFD0]          Camera Model Name               : LC-2026
+    [IFD0]          Modify Date                     : 2026:03:14 09:26:53
+    [IFD0]          Artist                          : Field team
+    [IFD0]          User Comment                    : FLAG{exif_remembers_everything}
+[+] FLAG: FLAG{exif_remembers_everything}

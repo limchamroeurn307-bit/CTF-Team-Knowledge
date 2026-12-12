@@ -1,0 +1,15 @@
+[*] Conversation overview: who talked to whom
+    10.0.0.66:40002            <-> 10.0.0.5:80                      4 1597 bytes       4 252 bytes       8 1849 bytes     0.700000000         0.3500
+    10.0.0.23:40000            <-> 10.0.0.5:80                      3 260 bytes       4 220 bytes       7 480 bytes     0.000000000         0.3000
+    10.0.0.23:40001            <-> 10.0.0.5:80                      3 243 bytes       4 235 bytes       7 478 bytes     0.350000000         0.3000
+    ================================================================================
+[*] HTTP requests (host, URI, user agent)
+    10.0.0.23	intranet.lab	/	curl/8.5
+    10.0.0.23	intranet.lab	/reports/q1.html	curl/8.5
+    10.0.0.66	intranet.lab	/backup/secret.txt.gz	python-requests/2.32
+[*] Export HTTP objects (Wireshark: File > Export Objects > HTTP)
+    exported: ['%2f', 'q1.html', 'secret.txt.gz']
+    file type: gzip compressed data, max compression, original size modulo 2^32 4598
+    decompressed (first lines): CONFIDENTIAL backup
+FLAG{http_objects_export_nicely}
+[+] FLAG: FLAG{http_objects_export_nicely}

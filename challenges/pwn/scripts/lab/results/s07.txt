@@ -1,0 +1,5 @@
+    protections: arch=amd64 RELRO=Partial canary=False NX=True PIE=False
+    disassembly: 4014b3:	lea    rax,[rbp-0x40]  ->  buffer at rbp-0x40
+[*] Send length -1: signed check (-1 <= 64) passes; read() receives (size_t)-1
+    program output: b'Length checks are hard.\nFLAG{minus_one_is_very_large}\n\n'
+[+] FLAG: FLAG{minus_one_is_very_large}

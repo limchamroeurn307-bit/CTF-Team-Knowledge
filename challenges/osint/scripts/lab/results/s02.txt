@@ -1,0 +1,10 @@
+[*] All authors and committers in the history (GitHub shows the same data in the commit .patch view)
+    be450f6|nightowl|nightowl@users.noreply.example|2026-01-05 08:15:00 +0700|cleanup
+    933d693|Dara Keo|dara.keo.dev@mail.example|2026-01-05 08:02:00 +0700|fix typo
+    5c0f049|nightowl|nightowl@users.noreply.example|2026-01-04 23:40:00 +0700|add ports
+    7b9559d|nightowl|nightowl@users.noreply.example|2026-01-03 22:10:00 +0700|initial scanner
+    identities: {('nightowl', 'nightowl@users.noreply.example'): 3, ('Dara Keo', 'dara.keo.dev@mail.example'): 1}
+[*] One commit, between two 'nightowl' commits on the same files and minutes apart, used a real name:
+    leak: ['933d693|Dara Keo|dara.keo.dev@mail.example|2026-01-05 08:02:00 +0700|fix typo']
+    corroboration: same repository, same files, 13 minutes before the next 'nightowl' commit
+[+] FLAG: FLAG{dara_keo}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test every toolkit script against real inputs.
 
-    python3 challenges/shared/scripts/tests/run_tests.py         # shared tools only (no network)
+    python3 challenges/shared/scripts/tests/run_tests.py         # shared + category scripts (builds lab files in a temp dir)
     python3 challenges/shared/scripts/tests/run_tests.py --lab challenges/web/scripts/lab   # also web tools against the local lab
 
 Each test runs the script as a user would (subprocess, real CLI arguments) and checks
@@ -158,6 +158,86 @@ def web_tests(lab: Path, tmp: Path):
             p.terminate()
 
 
+def build_lab(cat, tmp):
+    """Build a category lab's challenge files into a temp folder (needs that lab's tools, e.g. gcc)."""
+    import importlib.util
+    lab = CHALLENGES / cat / "scripts" / "lab"
+    sys.path.insert(0, str(lab))
+    for mod in ("flags", "build"):
+        sys.modules.pop(mod, None)
+    for mod in ("gen_classical", "gen_modern", "gen_attacks", "lablib"):
+        sys.modules.pop(mod, None)
+    flags = importlib.import_module("flags").FLAGS
+    if (lab / "build.py").exists():
+        gens = importlib.import_module("build").GENERATORS
+    else:                                    # crypto lab: generators split over three modules
+        gens = {}
+        for m in ("gen_classical", "gen_modern", "gen_attacks"):
+            gens.update(importlib.import_module(m).GENERATORS)
+    sys.path.remove(str(lab))
+    out = tmp / cat
+    for nn, fn in gens.items():
+        (out / nn).mkdir(parents=True, exist_ok=True)
+        fn(flags[nn], out / nn)
+    return out, flags
+
+
+def category_tests(tmp: Path):
+    """Category scripts, tested against freshly built lab files."""
+    P, _ = build_lab("cryptography", tmp)
+    check("Caesar ranked by chi-squared", "cryptography/classic_solver.py", "FLAG{rotate_and_read}", "caesar", P / "01" / "ciphertext.txt")
+    check("Vigenere key + plaintext", "cryptography/classic_solver.py", ["key length 7", "FLAG{kasiski_found_the_period}"], "vigenere", P / "02" / "ciphertext.txt")
+    check("affine brute force", "cryptography/classic_solver.py", "FLAG{two_letters_fix_the_line}", "affine", P / "03" / "ciphertext.txt")
+    check("cipher family guess (transposition)", "cryptography/classic_solver.py", "TRANSPOSITION", "analyze", P / "05" / "ciphertext.txt")
+    check("single-byte XOR", "cryptography/xor_breaker.py", "FLAG: FLAG{one_byte_two_hundred_fifty_six_tries}", "single", P / "13" / "ciphertext.hex")
+    check("repeating-key XOR (shortest size)", "cryptography/xor_breaker.py", ["chosen key size 8", "FLAG{hamming_distance_finds_keysize}"], "repeat", P / "14" / "ciphertext.b64")
+    check("known-plaintext PNG header", "cryptography/xor_breaker.py", "key (hex):  d39f5c76d4c44ae45a2567f0", "known", P / "07" / "secret.png.enc", "--png")
+
+    P, _ = build_lab("pwn", tmp)
+    check("triage: win() + ret2win tip", "pwn/pwn_triage.py", ["win@0x", "ret2win/"], P / "01" / "chall")
+    check("triage: static -> rop-chains", "pwn/pwn_triage.py", "rop-chains/", P / "06" / "chall")
+    check("static offset (lea rbp-0x40 -> 72)", "pwn/find_offset.py", "offset to return address: 72", P / "01" / "chall")
+    _, tpl = run("pwn/exploit_template.py", P / "01" / "chall")
+    (tmp / "exploit.py").write_text(tpl)
+    ok = subprocess.run([PY, "-m", "py_compile", str(tmp / "exploit.py")]).returncode == 0
+    RESULTS.append(("pwn/exploit_template.py", "generated exploit compiles", ok, "py_compile"))
+    print(f"{'PASS' if ok else 'FAIL'}  {'pwn/exploit_template.py':38} generated exploit compiles")
+
+    P, _ = build_lab("reverse-engineering", tmp)
+    check("triage: password string + strcmp", "reverse-engineering/re_triage.py", ["hunter2_is_not_secure", "strcmp"], P / "01" / "crackme")
+    check("triage: UPX detected", "reverse-engineering/re_triage.py", ["UPX markers", "packed-binaries/"], P / "07" / "crackme")
+    check("triage: ptrace anti-debug", "reverse-engineering/re_triage.py", "anti-debugging/", P / "06" / "crackme")
+    check("pyc constants + version", "reverse-engineering/pyc_dump.py", ["Python 3.13", "(7, 13, 21, 3, 9)"], P / "05" / "checker.pyc")
+    check("gdb reads memcmp argument", "reverse-engineering/gdb_peek.py", "FLAG{breakpoints_see_everything}", P / "08" / "crackme",
+          "--call", "memcmp", "--input", "A" * 32)
+
+    P, _ = build_lab("digital-forensics", tmp)
+    check("LSB text in red channel", "digital-forensics/stego_check.py", "FLAG{least_significant_but_most_important}", P / "03" / "holiday.png")
+    check("EXIF comment flag", "digital-forensics/stego_check.py", "FLAG{exif_remembers_everything}", P / "02" / "photo.jpg")
+    check("appended ZIP detected", "digital-forensics/stego_check.py", "bytes after the end marker", P / "04" / "cat.jpg")
+    check("carve: ZIP at offset", "digital-forensics/carve.py", "ZIP local file header", P / "04" / "cat.jpg", "-x", tmp / "carved")
+    check("pcap: HTTP request list", "digital-forensics/pcap_summary.py", "/backup/secret.txt.gz", P / "05" / "traffic.pcap")
+    check("pcap: DNS exfil labels flagged", "digital-forensics/pcap_summary.py", "names with long/hex labels", P / "06" / "dns.pcap")
+
+    P, _ = build_lab("misc", tmp)
+    check("QR inverted then decoded", "misc/qr_decode.py", "FLAG{invert_then_scan}", P / "02" / "badge.png")
+    check("Brainfuck run", "misc/esolang.py", "FLAG{plus_minus_brackets_and_dots}", P / "03" / "program.txt")
+    check("zero-width bits decoded", "misc/zero_width.py", "FLAG: FLAG{invisible_ink_in_unicode}", P / "05" / "note.txt")
+    _, tpl = run("misc/nc_solver_template.py", "127.0.0.1", "61004")
+    (tmp / "nc.py").write_text(tpl)
+    ok = subprocess.run([PY, "-m", "py_compile", str(tmp / "nc.py")]).returncode == 0
+    RESULTS.append(("misc/nc_solver_template.py", "generated solver compiles", ok, "py_compile"))
+    print(f"{'PASS' if ok else 'FAIL'}  {'misc/nc_solver_template.py':38} generated solver compiles")
+
+    P, _ = build_lab("osint", tmp)
+    check("GPS decimal + nearest place", "osint/exif_gps.py", ["13.441350, 103.859119", "Bayon Temple"], P / "01" / "temple_trip.jpg",
+          "--csv", P / "01" / "gazetteer.csv")
+    check("username variants", "osint/username_variants.py", ["dara.keo", "dkeo", "https://github.com/darakeo"], "Dara Keo", "--urls")
+    log = tmp / "ev.csv"
+    run("osint/evidence_logger.py", "--log", log, "add", "https://example.org/x", "handle in footer", "--file", P / "01" / "gazetteer.csv")
+    check("evidence log with sha256", "osint/evidence_logger.py", ["handle in footer", "gazetteer.csv `"], "--log", log, "md")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lab", help="path to challenges/web/scripts/lab to also test web tools")
@@ -165,6 +245,7 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         shared_tests(tmp)
+        category_tests(tmp)
         if a.lab:
             web_tests(Path(a.lab).resolve(), tmp)
     passed = sum(r[2] for r in RESULTS)

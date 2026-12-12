@@ -1,0 +1,11 @@
+[*] Look at printable strings near the prompts (strings -n 6)
+    candidate strings: ['/lib64/ld-linux-x86-64.so.2', 'putchar', 'strcspn', 'printf', 'strcmp', 'libc.so.6', 'hunter2_is_not_secure', 'Scrt1.o', 'crtstuff.c', 'deregister_tm_clones', 'completed.0', 'frame_dummy', '01_password.c', 'putchar@GLIBC_2.2.5', 'puts@GLIBC_2.2.5']
+[*] Disassembly: the string compared by strcmp is the password
+    127a:	lea    rax,[rbp-0x50]
+        127e:	lea    rdx,[rip+0xdb7]        # 203c <enc+0x2c>
+        1285:	mov    rsi,rdx
+        1288:	mov    rdi,rax
+        128b:	call   1110 <strcmp@plt>
+    password: hunter2_is_not_secure
+    program output: Password: FLAG{strings_tell_the_password}
+[+] FLAG: FLAG{strings_tell_the_password}

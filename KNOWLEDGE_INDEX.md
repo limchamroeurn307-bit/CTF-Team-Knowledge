@@ -1,25 +1,25 @@
 # Knowledge Index
 
-Layout: `challenges/<category>/challenge-types/<type>/README.md` (type guide) and `.../<type>/<challenge-name-event-year>/writeup.md` (real challenge). Category tool notes: `challenges/<category>/tools/README.md`; category scripts: `challenges/<category>/scripts/`. Shared workflow, competition and training guidance: [challenges/shared/README.md](challenges/shared/README.md).
+Layout (same for every category): `challenges/<category>/challenge-types/<type>/README.md` (type guide) and `.../<type>/<challenge-name-event-year>/writeup.md` (real challenge); `challenges/<category>/tools/README.md` (triage + tool notes); `challenges/<category>/scripts/` (tested scripts + `lab/` with `EXERCISES.md`). Shared workflow, competition and training guidance: [challenges/shared/README.md](challenges/shared/README.md). **Which script for which task:** see each category's `scripts/README.md` ("Pick the right script") and the summary in the [README](README.md#which-script-for-which-task).
 
 ## Categories
-| Category | Owner | Type guides | Tools | Scripts | Status |
+| Category | Owner | Type guides | Tools | Scripts | Lab / practice |
 |---|---|---|---|---|---|
-| web | P4 | 42 | [tools](challenges/web/tools/README.md) | [scripts](challenges/web/scripts/README.md) (7 tested) + [lab](challenges/web/scripts/lab/) | ✅ complete: 42/42 worked examples verified; [exercises](challenges/web/scripts/lab/EXERCISES.md) |
-| cryptography | P2 | 0 | — | [lab](challenges/cryptography/scripts/lab/) (WIP) | 🔄 lab in progress: 15/44 worked examples pass |
-| pwn | P3 | 0 | — | — | ⏳ planned |
-| reverse-engineering | P1 | 0 | — | — | ⏳ planned |
-| digital-forensics | P1 | 0 | — | — | ⏳ planned |
-| osint | all | 0 | — | — | ⏳ planned |
-| misc | all | 0 | — | — | ⏳ planned |
-| shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) (5 tested) | ✅ |
+| web | P4 | 42 | [tools](challenges/web/tools/README.md) | [7 scripts](challenges/web/scripts/README.md) | [lab](challenges/web/scripts/lab/) 42/42 PASS · [exercises](challenges/web/scripts/lab/EXERCISES.md) |
+| cryptography | P2 | 15 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 15/15 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
+| pwn | P3 | 8 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 8/8 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
+| reverse-engineering | P1 | 8 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 8/8 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
+| digital-forensics | P1 | 10 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 10/10 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
+| osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
+| misc | all | 6 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 6/6 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
+| shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) | — |
 
-Folders are created only when a type guide or the first challenge is added (no empty folders).
+Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. scripts) · Solving workflow · Worked example · Troubleshooting and advanced approaches · Quick reference. "Worked example" links to the lab solve whose code and output are copied into the guide from a verified run; *illustrative* means the method needs live internet services and was not executed.
 
-## Web type guides
-Every guide has: Overview · Recognition · Prerequisites · Tools (incl. scripts) · Solving workflow · Worked example (code and output copied from the verified lab run) · Troubleshooting and advanced approaches · Quick reference. Triage tables (first 15 minutes, symptom → type) are in [web tools](challenges/web/tools/README.md).
+## Type guides
 
-| # | Type guide | Group | Difficulty | Verified lab solve |
+### Web (42)
+| # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [Website Structure Discovery](challenges/web/challenge-types/website-structure-discovery/README.md) | Recon | Beginner | [`s01_structure.py`](challenges/web/scripts/lab/solves/s01_structure.py) |
 | 02 | [Directory and File Discovery](challenges/web/challenge-types/directory-and-file-discovery/README.md) | Recon | Beginner | [`s02_dirs.py`](challenges/web/scripts/lab/solves/s02_dirs.py) |
@@ -63,14 +63,88 @@ Every guide has: Overview · Recognition · Prerequisites · Tools (incl. script
 | 40 | [Source Code Review (White-Box Web)](challenges/web/challenge-types/source-code-review/README.md) | Advanced | Intermediate → Advanced | [`s40_review.py`](challenges/web/scripts/lab/solves/s40_review.py) |
 | 41 | [Container and Deployment Misconfiguration](challenges/web/challenge-types/container-and-deployment-misconfiguration/README.md) | Advanced | Beginner → Intermediate | [`s41_git.py`](challenges/web/scripts/lab/solves/s41_git.py) |
 | 42 | [Web Cryptography Mistakes](challenges/web/challenge-types/web-cryptography-mistakes/README.md) | Advanced | Intermediate → Advanced | [`s42_cbc.py`](challenges/web/scripts/lab/solves/s42_cbc.py) |
+### Cryptography (15)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [Caesar / ROT cipher](challenges/cryptography/challenge-types/caesar-cipher/README.md) | Classical | Beginner | [`s01_caesar.py`](challenges/cryptography/scripts/lab/solves/s01_caesar.py) |
+| 02 | [Vigenère cipher](challenges/cryptography/challenge-types/vigenere-cipher/README.md) | Classical | Beginner → Intermediate | [`s02_vigenere.py`](challenges/cryptography/scripts/lab/solves/s02_vigenere.py) |
+| 03 | [Affine cipher](challenges/cryptography/challenge-types/affine-cipher/README.md) | Classical | Beginner | [`s03_affine.py`](challenges/cryptography/scripts/lab/solves/s03_affine.py) |
+| 04 | [Monoalphabetic substitution](challenges/cryptography/challenge-types/substitution-cipher/README.md) | Classical | Intermediate | [`s04_substitution.py`](challenges/cryptography/scripts/lab/solves/s04_substitution.py) |
+| 05 | [Transposition (columnar)](challenges/cryptography/challenge-types/transposition-cipher/README.md) | Classical | Intermediate | [`s05_transposition.py`](challenges/cryptography/scripts/lab/solves/s05_transposition.py) |
+| 06 | [Frequency analysis and cipher identification](challenges/cryptography/challenge-types/frequency-analysis/README.md) | Classical | Beginner → Intermediate | [`s06_frequency.py`](challenges/cryptography/scripts/lab/solves/s06_frequency.py) |
+| 07 | [Known-plaintext attack (XOR with file headers)](challenges/cryptography/challenge-types/known-plaintext-attack/README.md) | Encoding / XOR | Beginner → Intermediate | [`s07_known_plaintext.py`](challenges/cryptography/scripts/lab/solves/s07_known_plaintext.py) |
+| 08 | [Base64 (and nested encodings)](challenges/cryptography/challenge-types/base64-encoding/README.md) | Encoding | Beginner | [`s08_base64.py`](challenges/cryptography/scripts/lab/solves/s08_base64.py) |
+| 09 | [Hexadecimal and byte order](challenges/cryptography/challenge-types/hex-encoding/README.md) | Encoding | Beginner | [`s09_hex.py`](challenges/cryptography/scripts/lab/solves/s09_hex.py) |
+| 10 | [Binary (bit strings)](challenges/cryptography/challenge-types/binary-encoding/README.md) | Encoding | Beginner | [`s10_binary.py`](challenges/cryptography/scripts/lab/solves/s10_binary.py) |
+| 11 | [ASCII and Unicode representations](challenges/cryptography/challenge-types/unicode-encoding/README.md) | Encoding | Beginner | [`s11_unicode.py`](challenges/cryptography/scripts/lab/solves/s11_unicode.py) |
+| 12 | [Custom encodings (shuffled alphabets)](challenges/cryptography/challenge-types/custom-encoding/README.md) | Encoding | Beginner → Intermediate | [`s12_custom_encoding.py`](challenges/cryptography/scripts/lab/solves/s12_custom_encoding.py) |
+| 13 | [Single-byte XOR](challenges/cryptography/challenge-types/single-byte-xor/README.md) | XOR | Beginner | [`s13_single_xor.py`](challenges/cryptography/scripts/lab/solves/s13_single_xor.py) |
+| 14 | [Repeating-key XOR](challenges/cryptography/challenge-types/repeating-key-xor/README.md) | XOR | Intermediate | [`s14_repeating_xor.py`](challenges/cryptography/scripts/lab/solves/s14_repeating_xor.py) |
+| 15 | [Bitwise transformation chains](challenges/cryptography/challenge-types/bitwise-transforms/README.md) | XOR | Beginner → Intermediate | [`s15_bitwise.py`](challenges/cryptography/scripts/lab/solves/s15_bitwise.py) |
+### PWN (8)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [ret2win (stack overflow to a win function)](challenges/pwn/challenge-types/ret2win/README.md) | Stack | Beginner | [`s01_ret2win.py`](challenges/pwn/scripts/lab/solves/s01_ret2win.py) |
+| 02 | [Stack variable overwrite](challenges/pwn/challenge-types/stack-variable-overwrite/README.md) | Stack | Beginner | [`s02_variable_overwrite.py`](challenges/pwn/scripts/lab/solves/s02_variable_overwrite.py) |
+| 03 | [Shellcode injection](challenges/pwn/challenge-types/shellcode-injection/README.md) | Stack | Beginner → Intermediate | [`s03_shellcode.py`](challenges/pwn/scripts/lab/solves/s03_shellcode.py) |
+| 04 | [Format string vulnerabilities](challenges/pwn/challenge-types/format-string/README.md) | Format string | Beginner → Advanced | [`s04_format_string.py`](challenges/pwn/scripts/lab/solves/s04_format_string.py) |
+| 05 | [ret2libc (leak libc, return to system)](challenges/pwn/challenge-types/ret2libc/README.md) | ROP | Intermediate | [`s05_ret2libc.py`](challenges/pwn/scripts/lab/solves/s05_ret2libc.py) |
+| 06 | [ROP chains (ret2syscall)](challenges/pwn/challenge-types/rop-chains/README.md) | ROP | Intermediate | [`s06_rop_chain.py`](challenges/pwn/scripts/lab/solves/s06_rop_chain.py) |
+| 07 | [Integer overflow and signedness bugs](challenges/pwn/challenge-types/integer-overflow/README.md) | Memory errors | Beginner → Intermediate | [`s07_integer_overflow.py`](challenges/pwn/scripts/lab/solves/s07_integer_overflow.py) |
+| 08 | [Stack canary bypass](challenges/pwn/challenge-types/stack-canary-bypass/README.md) | Mitigations | Intermediate | [`s08_canary_bypass.py`](challenges/pwn/scripts/lab/solves/s08_canary_bypass.py) |
+### Reverse engineering (8)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [Static string analysis (hard-coded passwords)](challenges/reverse-engineering/challenge-types/static-string-analysis/README.md) | Static analysis | Beginner | [`s01_password.py`](challenges/reverse-engineering/scripts/lab/solves/s01_password.py) |
+| 02 | [XOR-encoded checks](challenges/reverse-engineering/challenge-types/xor-encoded-check/README.md) | Static analysis | Beginner | [`s02_xor_check.py`](challenges/reverse-engineering/scripts/lab/solves/s02_xor_check.py) |
+| 03 | [Algorithm reversing (invertible transforms)](challenges/reverse-engineering/challenge-types/algorithm-reversing/README.md) | Static analysis | Beginner → Intermediate | [`s03_algorithm.py`](challenges/reverse-engineering/scripts/lab/solves/s03_algorithm.py) |
+| 04 | [Constraint solving with z3](challenges/reverse-engineering/challenge-types/constraint-solving-z3/README.md) | Static analysis | Intermediate | [`s04_constraints.py`](challenges/reverse-engineering/scripts/lab/solves/s04_constraints.py) |
+| 05 | [Python bytecode (.pyc) reversing](challenges/reverse-engineering/challenge-types/python-bytecode/README.md) | Language-specific | Beginner → Intermediate | [`s05_bytecode.py`](challenges/reverse-engineering/scripts/lab/solves/s05_bytecode.py) |
+| 06 | [Anti-debugging](challenges/reverse-engineering/challenge-types/anti-debugging/README.md) | Dynamic analysis | Intermediate | [`s06_antidebug.py`](challenges/reverse-engineering/scripts/lab/solves/s06_antidebug.py) |
+| 07 | [Packed binaries (UPX and friends)](challenges/reverse-engineering/challenge-types/packed-binaries/README.md) | Obfuscation | Beginner → Advanced | [`s07_packed.py`](challenges/reverse-engineering/scripts/lab/solves/s07_packed.py) |
+| 08 | [Dynamic analysis with gdb](challenges/reverse-engineering/challenge-types/dynamic-analysis-gdb/README.md) | Dynamic analysis | Beginner → Intermediate | [`s08_runtime.py`](challenges/reverse-engineering/scripts/lab/solves/s08_runtime.py) |
+### Digital forensics (10)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [File signatures and repairing headers](challenges/digital-forensics/challenge-types/file-signatures/README.md) | Files | Beginner | [`s01_file_signatures.py`](challenges/digital-forensics/scripts/lab/solves/s01_file_signatures.py) |
+| 02 | [Metadata analysis (EXIF and document properties)](challenges/digital-forensics/challenge-types/metadata-analysis/README.md) | Files | Beginner | [`s02_metadata.py`](challenges/digital-forensics/scripts/lab/solves/s02_metadata.py) |
+| 03 | [LSB steganography in images](challenges/digital-forensics/challenge-types/lsb-steganography/README.md) | Steganography | Beginner → Intermediate | [`s03_lsb.py`](challenges/digital-forensics/scripts/lab/solves/s03_lsb.py) |
+| 04 | [Embedded and appended files (carving)](challenges/digital-forensics/challenge-types/embedded-files/README.md) | Files | Beginner | [`s04_embedded.py`](challenges/digital-forensics/scripts/lab/solves/s04_embedded.py) |
+| 05 | [PCAP analysis: HTTP traffic](challenges/digital-forensics/challenge-types/pcap-http-analysis/README.md) | Network | Beginner → Intermediate | [`s05_pcap_http.py`](challenges/digital-forensics/scripts/lab/solves/s05_pcap_http.py) |
+| 06 | [DNS exfiltration and covert channels](challenges/digital-forensics/challenge-types/dns-exfiltration/README.md) | Network | Intermediate | [`s06_dns_exfil.py`](challenges/digital-forensics/scripts/lab/solves/s06_dns_exfil.py) |
+| 07 | [Password-protected archives](challenges/digital-forensics/challenge-types/archive-password-cracking/README.md) | Files | Beginner | [`s07_zip_password.py`](challenges/digital-forensics/scripts/lab/solves/s07_zip_password.py) |
+| 08 | [Browser artifacts (SQLite history)](challenges/digital-forensics/challenge-types/browser-artifacts/README.md) | System artifacts | Beginner → Intermediate | [`s08_sqlite_history.py`](challenges/digital-forensics/scripts/lab/solves/s08_sqlite_history.py) |
+| 09 | [Log analysis (authentication logs)](challenges/digital-forensics/challenge-types/log-analysis/README.md) | System artifacts | Beginner | [`s09_log_analysis.py`](challenges/digital-forensics/scripts/lab/solves/s09_log_analysis.py) |
+| 10 | [Git history forensics](challenges/digital-forensics/challenge-types/git-history-forensics/README.md) | System artifacts | Beginner | [`s10_git_history.py`](challenges/digital-forensics/scripts/lab/solves/s10_git_history.py) |
+### OSINT (7)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [Photo geolocation from metadata (EXIF GPS)](challenges/osint/challenge-types/image-geolocation-exif/README.md) | Geolocation | Beginner | [`s01_exif_geolocation.py`](challenges/osint/scripts/lab/solves/s01_exif_geolocation.py) |
+| 02 | [Code repository OSINT (commit metadata)](challenges/osint/challenge-types/code-repository-osint/README.md) | Identity | Beginner | [`s02_git_identity.py`](challenges/osint/scripts/lab/solves/s02_git_identity.py) |
+| – | [Certificate transparency](challenges/osint/challenge-types/certificate-transparency/README.md) | Infrastructure | Beginner | illustrative |
+| – | [Domain, DNS and WHOIS reconnaissance](challenges/osint/challenge-types/domain-dns-whois/README.md) | Infrastructure | Beginner | illustrative |
+| – | [Username enumeration across platforms](challenges/osint/challenge-types/username-enumeration/README.md) | Identity | Beginner | illustrative |
+| – | [Visual geolocation](challenges/osint/challenge-types/visual-geolocation/README.md) | Geolocation | Intermediate → Advanced | illustrative |
+| – | [Web archives (Wayback Machine)](challenges/osint/challenge-types/web-archives/README.md) | History | Beginner | illustrative |
+### Misc (6)
+| # | Type guide | Group | Difficulty | Worked example |
+|---|---|---|---|---|
+| 01 | [Encoding chains (data transformation)](challenges/misc/challenge-types/encoding-chains/README.md) | Data | Beginner → Intermediate | [`s01_encoding_chain.py`](challenges/misc/scripts/lab/solves/s01_encoding_chain.py) |
+| 02 | [QR codes and barcodes](challenges/misc/challenge-types/qr-and-barcodes/README.md) | Images | Beginner | [`s02_qr.py`](challenges/misc/scripts/lab/solves/s02_qr.py) |
+| 03 | [Esoteric programming languages](challenges/misc/challenge-types/esoteric-languages/README.md) | Code | Beginner | [`s03_brainfuck.py`](challenges/misc/scripts/lab/solves/s03_brainfuck.py) |
+| 04 | [Programming challenges (scripted interaction)](challenges/misc/challenge-types/programming-challenges/README.md) | Code | Beginner → Intermediate | [`s04_fast_math.py`](challenges/misc/scripts/lab/solves/s04_fast_math.py) |
+| 05 | [Unicode tricks and zero-width steganography](challenges/misc/challenge-types/unicode-steganography/README.md) | Data | Beginner → Intermediate | [`s05_zero_width.py`](challenges/misc/scripts/lab/solves/s05_zero_width.py) |
+| 06 | [Python jails (pyjail escapes)](challenges/misc/challenge-types/python-jail/README.md) | Code | Intermediate → Advanced | [`s06_pyjail.py`](challenges/misc/scripts/lab/solves/s06_pyjail.py) |
 
-## Planned types (other categories)
-- **cryptography:** Caesar, Vigenère, affine, substitution, transposition, frequency analysis, known plaintext · base64, hex, binary, ASCII/Unicode, custom encodings, XOR, repeating-key XOR, bitwise transforms · AES, ECB/CBC/CTR/GCM, DES/3DES, ChaCha20, RSA, Diffie-Hellman, ECC, hashes, HMAC, signatures, password hashing, padding · weak RSA parameters, shared primes, small exponent, common modulus, Wiener, Håstad broadcast, factoring, discrete logs, weak RNG, PRNG prediction, LFSR, timing/side channels, nonce reuse, padding oracle, length extension, collisions, chosen plaintext/ciphertext.
-- **pwn:** ELF/registers/calling conventions/stack & heap/memory layout · stack overflow, ret2win, ret2libc, ROP, format strings, integer/signedness, OOB read/write, UAF, double free, heap overflow, arbitrary read/write, races/TOCTOU, stack pivot, off-by-one, canary leaks, partial overwrites, seccomp, shellcode · NX, PIE, RELRO, canaries, ASLR, ret2csu, SROP, ORW, heap techniques, glibc specifics, GOT/PLT, kernel basics.
-- **reverse-engineering:** password/key checks, custom encodings, XOR, algorithm reversing, control flow, obfuscation, packing, anti-debugging, static vs dynamic, crypto reversing, malware, Android, firmware · C/C++, Rust, Go, Java, .NET, Python, JavaScript · symbolic execution, Z3, VM obfuscation, bytecode, anti-VM, self-modifying code, protocols, licence checks, game/save files, multi-stage, unpacking, hardware, WASM.
-- **digital-forensics:** file signatures, metadata/EXIF, steganography, image/audio/video, documents, archives, carving, deleted files, disk images, memory, PCAP, DNS, HTTP(S), browser artifacts, Windows/Linux/auth logs, timelines, email, registry, malware traces, SQLite, cloud/app logs, Git history, unusual formats.
-- **osint:** usernames, emails, domains, DNS, IPs, reverse image search, geolocation, landmarks, maps/satellite, social media, archives, WHOIS, certificate transparency, search operators, public documents, metadata, GitHub/code, lawful breach-data puzzles, organisations, timelines, identity correlation, source verification.
-- **misc:** programming, algorithms, maths/number theory/combinatorics/probability, QR/barcodes, Unicode tricks, esoteric languages, image/audio/video puzzles, file-format puzzles, blockchain, Docker, Git history, network configuration, data transformation, multi-stage puzzles, locked archives, hidden text, stego puzzles, unfamiliar challenges.
+## Planned types (not written yet)
+Type folders are created only when their guide is written (no empty folders).
+
+- **cryptography:** (lab types 16–44, solves in progress) PIN-derived keys, AES modes (ECB/CBC/CTR/GCM), DES/2DES meet-in-the-middle, ChaCha20 nonce reuse, RSA basics, Diffie-Hellman, ECC (singular curves), hashes/HMAC/signatures (ECDSA nonce reuse), password hashing, padding · Fermat factoring, shared primes, small e, common modulus, Wiener, Håstad, Pohlig-Hellman/smooth p−1, weak RNG seeds, MT19937 prediction, LFSR, timing side channel, padding oracle, length extension, hash collisions, chosen plaintext/ciphertext (ECB byte-at-a-time).
+- **pwn:** heap (use-after-free, double free, tcache poisoning, heap overflow), PIE leaks and partial overwrites, GOT overwrite, stack pivot, off-by-one, seccomp + ORW, SROP, ret2csu/ret2dlresolve, race conditions/TOCTOU, kernel basics.
+- **reverse-engineering:** Go/Rust binaries, Java/Android (jadx), .NET, JavaScript/WASM, custom VMs and bytecode, symbolic execution (angr), anti-VM, self-modifying code, network protocols, firmware, game/save files, malware-style samples.
+- **digital-forensics:** memory images (Volatility), disk images and deleted files (Sleuth Kit), Windows registry and event logs, email (EML/MBOX headers), audio steganography and spectrograms, PDF/Office internals, cloud and application logs, timelines.
+- **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.
+- **misc:** audio puzzles (Morse, DTMF, SSTV), blockchain/smart contracts, Docker image layers, algorithmic programming, maths/number theory, network configuration, multi-stage puzzles.
 
 ## Challenge archive
 Records live at `challenges/<category>/challenge-types/<type>/<challenge-name-event-year>/writeup.md` (template: [CHALLENGE_TEMPLATE.md](CHALLENGE_TEMPLATE.md)). Before adding one, search this table and the folder, and update an existing record instead of duplicating it.

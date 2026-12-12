@@ -1,0 +1,7 @@
+[*] Symbols `expected` and `key` are in .rodata (decompiler: in[i] ^ key[i % 4] == expected[i])
+    expected @: 0x2010
+    key @: 0x202c
+    key bytes: b'K3y!'
+[*] in[i] = expected[i] ^ key[i % 4]; stop at the closing brace
+    decoded: FLAG{xor_is_its_own_inverse}
+[+] FLAG: FLAG{xor_is_its_own_inverse}

@@ -1,0 +1,6 @@
+[*] Visible length vs real length, and which non-printing characters appear
+    lengths: 330 characters, 88 printable
+    format characters: ['U+200B ZERO WIDTH SPACE', 'U+200C ZERO WIDTH NON-JOINER']
+[*] Two different zero-width characters -> bits (U+200B = 0, U+200C = 1), 8 per byte
+    decoded: b'FLAG{invisible_ink_in_unicode}'
+[+] FLAG: FLAG{invisible_ink_in_unicode}

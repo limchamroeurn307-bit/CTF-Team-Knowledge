@@ -1,0 +1,13 @@
+[*] The JPEG ends at FF D9, but the file continues
+    file size: 8116
+    JPEG end marker at: 7950
+[*] Signature scan (what binwalk does): look for known magic bytes after the image
+    ZIP local header: at offset 7950
+[*] Carve with foremost (or simply unzip: it finds the ZIP from its end)
+    foremost carved: []
+    Archive:  cat.jpg
+      inflating: secret/flag.txt         
+    warning [cat.jpg]:  7950 extra bytes at beginning or within zipfile
+      (attempting to process anyway)
+    secret/flag.txt: FLAG{there_is_a_zip_after_the_jpeg}
+[+] FLAG: FLAG{there_is_a_zip_after_the_jpeg}

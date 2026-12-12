@@ -1,0 +1,7 @@
+[*] From the decompiler: x = (c + 3i); x ^= 0x5A; x = rol(x, 1); then the whole array is reversed
+[*] Length check in main(): n != 31 -> take the first 31 bytes of target
+    length: 33
+    recovered: FLAG{run_the_algorithm_backwards}
+[*] Confirm with the binary
+    crackme says: Flag: Correct!
+[+] FLAG: FLAG{run_the_algorithm_backwards}

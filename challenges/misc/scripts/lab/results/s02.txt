@@ -1,0 +1,6 @@
+    image: (264, 264) mode L
+[*] Try to decode as is
+    results: []
+[*] Colours are inverted (white modules on black). Invert and decode again
+    decoded: FLAG{invert_then_scan}
+[+] FLAG: FLAG{invert_then_scan}

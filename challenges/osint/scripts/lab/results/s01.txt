@@ -1,0 +1,9 @@
+[*] GPS IFD: tags 1-4 = latitude ref, latitude (d, m, s), longitude ref, longitude
+    raw: {1: 'N', 2: (13.0, 26.0, 28.86), 3: 'E', 4: (103.0, 51.0, 32.83)}
+    decimal: 13.44135, 103.85912
+    map link: https://www.openstreetmap.org/?mlat=13.44135&mlon=103.85912#map=18/13.44135/103.85912
+[*] Offline lab: nearest place in the gazetteer (in a real challenge: open the map link)
+          21 m  Bayon Temple
+        1959 m  Phnom Bakheng
+        3308 m  Ta Prohm
+[+] FLAG: FLAG{bayon_temple}

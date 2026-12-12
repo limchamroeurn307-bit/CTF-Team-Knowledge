@@ -1,0 +1,10 @@
+[*] Signs of packing: few readable strings, high entropy, packer marker
+    strings mentioning UPX: ['vUPX!', '$Info: This file is packed with the UPX executable packer http://upx.sf.net $', '$Id: UPX 4.22 Copyright (C) 1996-2024 the UPX Team. All Rights Reserved. $']
+    useful strings in the packed file: [' %<Password: ']
+[*] Unpack with the packer itself (upx -d) into a copy
+    Unpacked 1 file.
+[*] Now the strcmp argument (the password) is visible, as in type 01
+    lea before strcmp: 
+    password: upx_is_not_encryption
+    program output: Password: FLAG{unpack_before_you_read}
+[+] FLAG: FLAG{unpack_before_you_read}

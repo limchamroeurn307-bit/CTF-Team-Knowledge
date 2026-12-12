@@ -1,0 +1,6 @@
+    constraints: 52
+    first one: 6 * s[5] + 4 * s[9] - 9 * s[13] == 137
+[*] Solve
+    solution: FLAG{let_z3_do_the_algebra}
+    crackme says: Flag: Correct!
+[+] FLAG: FLAG{let_z3_do_the_algebra}

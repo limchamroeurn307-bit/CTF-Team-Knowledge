@@ -1,0 +1,11 @@
+[*] Under gdb the program refuses to run:
+    Debugger detected. Bye.
+[*] Find the check: call ptrace, compare the result with -1, jump
+    1260:	call   1130 <ptrace@plt>
+    1265:	cmp    rax,0xffffffffffffffff
+    1269:	jne    1284 <main+0x5b>
+[*] Patch the conditional jump at 0x1269 into an unconditional one (jne -> jmp): always take the 'not traced' path
+[*] Run the patched copy in gdb, break on strcmp, print its second argument (rsi = the decoded flag)
+    call strcmp@plt at offset 0x133b -> breakpoint *0x55555555533b
+    gdb: 0x7fffffff9900:	"FLAG{ptrace_says_nobody_is_watching}"
+[+] FLAG: FLAG{ptrace_says_nobody_is_watching}

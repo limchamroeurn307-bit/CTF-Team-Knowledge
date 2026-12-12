@@ -1,0 +1,5 @@
+    member: flag.txt (encrypted: True, method 0)
+[*] Dictionary attack with 20 words (ZipCrypto: a wrong password usually fails the CRC check)
+    password: angkorwat (attempt 16)
+    content: FLAG{weak_zip_passwords_fall_fast}
+[+] FLAG: FLAG{weak_zip_passwords_fall_fast}

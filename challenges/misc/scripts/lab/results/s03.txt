@@ -1,0 +1,4 @@
+    characters used: ['+', '-', '.']
+[*] Interpret: 30000 cells, pointer, loops matched with a stack
+    output: FLAG{plus_minus_brackets_and_dots}
+[+] FLAG: FLAG{plus_minus_brackets_and_dots}
