@@ -1,0 +1,15 @@
+     40 4625
+     26 4624
+      1 7045
+      1 4732
+      1 4720
+      1 4104
+      1 1102
+     40 198.51.100.23
+2026-03-14T02:02:24.0000000Z <Data Name="TargetUserName">svc_backup <Data Name="SubjectUserName">Administrator 
+2026-03-14T02:02:29.0000000Z <Data Name="MemberName">svc_backup <Data Name="TargetUserName">Administrators 
+2026-03-14T02:03:24.0000000Z <Data Name="ServiceName">WinUpdateHelper <Data Name="ImagePath">C:\Users\Public\svch0st.exe <Data Name="StartType">auto start 
+2026-03-14T02:05:24.0000000Z <Data Name="SubjectUserName">Administrator 
+[*] powershell.exe -nop -w hidden -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAEYATABBAEcAewB
+Write-Output 'FLAG{scriptblock_logging_sees_all}' | Out-File C:\Users\Public\x.txt
+[+] FLAG: FLAG{scriptblock_logging_sees_all}

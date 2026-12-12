@@ -1,0 +1,17 @@
+[*] Received headers, oldest (bottom) first
+    hop 1: from [192.168.56.10] (helo=attacker-pc) by mailer.micros0ft-security.example; Sat, 14 Mar 2026 07:11:58 +0000
+    hop 2: from mailer.micros0ft-security.example (unknown [203.0.113.66]) by mx2.corp.lab with SMTP; Sat, 14 Mar 2026 07:12:01 +0000
+    hop 3: from mx2.corp.lab (mx2.corp.lab [10.0.0.25]) by mail.corp.lab with ESMTPS; Sat, 14 Mar 2026 07:12:03 +0000
+    From: Microsoft Account Team <security@micros0ft-security.example>
+    Reply-To: billing-desk@freemail.example
+    Return-Path: <bounce-7731@mailer.micros0ft-security.example>
+    Authentication-Results: mx2.corp.lab; spf=fail (sender IP is 203.0.113.66) smtp.mailfrom=micros0ft-security.example; dkim=none; dmarc=fail
+    X-Mailer: PHPMailer 6.1.4
+    Message-ID: <20260314071158.7731@attacker-pc>
+    origin IP of the first hop: 192.168.56.10
+[*] MIME parts
+    multipart/mixed                 
+    text/plain                      quoted-printable
+    application/zip                invoice_0314.zip base64
+      invoice_0314.txt (read from the zip in memory): Payment reference: FLAG{headers_tell_the_real_story}
+[+] FLAG: FLAG{headers_tell_the_real_story}

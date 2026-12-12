@@ -138,9 +138,9 @@ Total HTTP Packets      6                                                       
 %2f
 q1.html
 secret.txt.gz
-/tmp/tmp.3LQtQYyOQq/obj/%2f:           HTML document, ASCII text, with no line terminators
-/tmp/tmp.3LQtQYyOQq/obj/q1.html:       HTML document, ASCII text, with no line terminators
-/tmp/tmp.3LQtQYyOQq/obj/secret.txt.gz: gzip compressed data, max compression, original size modulo 2^32 4598
+/tmp/tmp.0HHNgjw0G5/obj/%2f:           HTML document, ASCII text, with no line terminators
+/tmp/tmp.0HHNgjw0G5/obj/q1.html:       HTML document, ASCII text, with no line terminators
+/tmp/tmp.0HHNgjw0G5/obj/secret.txt.gz: gzip compressed data, max compression, original size modulo 2^32 4598
 CONFIDENTIAL backup
 FLAG{http_objects_export_nicely}
 [+] FLAG: FLAG{http_objects_export_nicely}

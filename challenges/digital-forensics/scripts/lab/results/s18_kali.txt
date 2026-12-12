@@ -1,0 +1,24 @@
+Archive:  ../public/18/quarterly.xlsx
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      205  2026-03-14 02:17   docProps/app.xml
+      606  2026-03-14 02:17   docProps/core.xml
+    10140  2026-03-14 02:17   xl/theme/theme1.xml
+      949  2026-03-14 02:17   xl/worksheets/sheet1.xml
+      625  2026-03-14 02:17   xl/worksheets/sheet2.xml
+     2680  2026-03-14 02:17   xl/styles.xml
+      531  2026-03-14 02:17   _rels/.rels
+      688  2026-03-14 02:17   xl/workbook.xml
+      649  2026-03-14 02:17   xl/_rels/workbook.xml.rels
+     1111  2026-03-14 02:17   [Content_Types].xml
+---------                     -------
+    18184                     10 files
+<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="Summary" sheetId="1" state="visible" r:id="rId1"/>
+<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="cfg" sheetId="2" state="veryHidden" r:id="rId2"/>
+<dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">a.kowalski
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-12T16:36:37Z
+<cp:lastModifiedBy>x_operator
+<c r="A1" t="inlineStr"><is><t>export_token</t></is></c>
+<c r="B1" t="inlineStr"><is><t>RkxBR3t2ZXJ5X2hpZGRlbl9pc19ub3RfaW52aXNpYmxlfQ==</t></is></c>
+FLAG{very_hidden_is_not_invisible}
+[+] FLAG: FLAG{very_hidden_is_not_invisible}

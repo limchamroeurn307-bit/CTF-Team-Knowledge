@@ -140,7 +140,7 @@ done(find_flag(r.text))
 $ python3 solves/s06_http.py
 [*] GET -> 403
     body: Access restricted to the internal network (10.0.0.0/8).
-    headers: {'Server': 'Werkzeug/3.1.9 Python/3.13.18', 'Date': 'Sat, 12 Dec 2026 06:09:28 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '56', 'Vary': 'X-Forwarded-For', 'Connection': 'close'}
+    headers: {'Server': 'Werkzeug/3.1.9 Python/3.13.18', 'Date': 'Sat, 12 Dec 2026 16:21:35 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '56', 'Vary': 'X-Forwarded-For', 'Connection': 'close'}
 [*] 'Vary: X-Forwarded-For' + message about 10.0.0.0/8 -> the app trusts XFF
 [*] GET with XFF -> 200
     body: Internal client recognised. Nothing to show for this method.

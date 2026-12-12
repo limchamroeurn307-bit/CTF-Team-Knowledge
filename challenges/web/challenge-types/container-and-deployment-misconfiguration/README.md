@@ -153,10 +153,10 @@ $ python3 solves/s41_git.py
     packed-refs          -> 200
     refs/heads/main      -> 404
     objects/info/packs   -> 200
-    packs listed: ['pack-ed7946d7bde881b200ff76cd5f522703fdd71459.pack']
+    packs listed: ['pack-67d7245e5b08ff295dc9a1d29ebbb54f0799bbf6.pack']
 [*] Repository rebuilt. Read the history
-    git log: a2db822 move API key to environment
-7f5606e initial deploy
+    git log: fa2db34 move API key to environment
+022a5b7 initial deploy
     settings.py history: --- a/settings.py
 +++ b/settings.py
 -API_KEY = 'FLAG{git_history_never_forgets}'
@@ -207,8 +207,8 @@ Output of the verified run:
 ```text
 $ bash solves/s41_git.sh
 ref: refs/heads/main
-a2db822 move API key to environment
-7f5606e initial deploy
+fa2db34 move API key to environment
+022a5b7 initial deploy
 -API_KEY = 'FLAG{git_history_never_forgets}'
 +API_KEY = os.environ['API_KEY']
 +DEBUG = False

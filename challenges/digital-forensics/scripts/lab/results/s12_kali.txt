@@ -1,0 +1,20 @@
+File System Type: Ext2
+Volume Name: evidence
+d/d 12:	home
++ d/d 13:	maria
+++ d/d 14:	projects
++++ r/r 18:	todo.md
+++ d/d 15:	secret
++++ r/r * 19:	plan.txt
+++ r/r 16:	notes.txt
+++ r/r 17:	.bash_history
+d/d 11:	lost+found
+V/V 2049:	$OrphanFiles
+r/r * 19:	home/maria/secret/plan.txt
+Not Allocated
+size: 71
+File Modified:	2026-03-14 16:10:00 (+07)
+Inode Modified:	2026-03-14 16:10:00 (+07)
+Meeting point: old harbour, 23:00
+Code word: FLAG{deleted_is_not_gone}
+[+] FLAG: FLAG{deleted_is_not_gone}

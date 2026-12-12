@@ -1,7 +1,7 @@
     protections: arch=amd64 RELRO=Partial canary=False NX=None PIE=False
     disassembly: 401218:	lea    rax,[rbp-0x80]  ->  buffer at rbp-0x80
     offset to return address: 136
-    leaked buffer address: 0x7ffd79898cf0
+    leaked buffer address: 0x7ffd85c6bac0
 [*] Shellcode: open/read/write flag.txt to stdout (no shell needed), then exit
     shellcode length: 51
     program output: b'FLAG{your_code_on_their_stack}\n'

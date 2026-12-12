@@ -3,8 +3,8 @@
     NX:         NX enabled
     PIE:        No PIE (0x400000)
 [*] buffer at rbp-0x50, canary at rbp-0x8 -> 72 bytes of padding before the canary
-    leak: Name: Hi 0x7f1579609000 0x40128d 0x3fd5c028372c2300 0x4014e1 0x3fd5c028372c2300
-[*] canary = 0x3fd5c028372c2300 (random, lowest byte 00)
+    leak: Name: Hi 0x7f0be8f73000 0x40128d 0x9bd08d6188271200 0x4014e1 0x9bd08d6188271200
+[*] canary = 0x9bd08d6188271200 (random, lowest byte 00)
 Now your message: Canary preserved.
 FLAG{leak_the_canary_keep_it_alive}
 

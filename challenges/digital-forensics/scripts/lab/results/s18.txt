@@ -1,0 +1,10 @@
+    parts: ['docProps/app.xml', 'docProps/core.xml', 'xl/theme/theme1.xml', 'xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml', 'xl/styles.xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', '[Content_Types].xml']
+    sheets in workbook.xml: ['<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="Summary" sheetId="1" state="visible" r:id="rId1"/>', '<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="cfg" sheetId="2" state="veryHidden" r:id="rId2"/>']
+    creator / lastModifiedBy / modified: ['a.kowalski', '2026-12-12T16:36:37Z', 'x_operator']
+[*] Every sheet with its state; every cell of non-visible sheets
+    Summary: visible
+    cfg: veryHidden
+      A1 = export_token
+      B1 = RkxBR3t2ZXJ5X2hpZGRlbl9pc19ub3RfaW52aXNpYmxlfQ==
+    white-font cells on Summary: ['D10']
+[+] FLAG: FLAG{very_hidden_is_not_invisible}

@@ -1,6 +1,6 @@
 # Misc Lab Verification Results
 
-- Run: 2026-12-12 06:11 UTC
+- Run: 2026-12-12 16:23 UTC
 - Python 3.13.18 on Linux x86_64
 - Result: **6/6 demos recovered their expected flag**
 
@@ -22,6 +22,6 @@
 | 01 | `solves/s01_encoding_chain.sh` | PASS | 0.0 | [results/s01_kali.txt](results/s01_kali.txt) |
 | 02 | `solves/s02_qr.sh` | PASS | 0.0 | [results/s02_kali.txt](results/s02_kali.txt) |
 | 03 | `solves/s03_brainfuck.sh` | PASS | 0.0 | [results/s03_kali.txt](results/s03_kali.txt) |
-| 04 | `solves/s04_fast_math.sh` | PASS | 0.1 | [results/s04_kali.txt](results/s04_kali.txt) |
+| 04 | `solves/s04_fast_math.sh` | PASS | 0.0 | [results/s04_kali.txt](results/s04_kali.txt) |
 | 05 | `solves/s05_zero_width.sh` | PASS | 0.0 | [results/s05_kali.txt](results/s05_kali.txt) |
 | 06 | `solves/s06_pyjail.sh` | PASS | 0.2 | [results/s06_kali.txt](results/s06_kali.txt) |

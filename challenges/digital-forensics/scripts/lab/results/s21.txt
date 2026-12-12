@@ -1,0 +1,9 @@
+    bodyfile lines: 56
+[*] mactime -d (CSV), UTC, only 2026-03-14 02:10 - 02:20
+    2026-03-14T02:11:13Z  inode 61   /var/lib/.6b01a1         'FLAG{m'
+    2026-03-14T02:11:53Z  inode 64   /var/run/.7aa654         'actime'
+    2026-03-14T02:12:50Z  inode 63   /var/log/.cecf8a         '_puts_'
+    2026-03-14T02:13:37Z  inode 62   /var/lib/.814d31         'it_in_'
+    2026-03-14T02:14:08Z  inode 65   /var/spool/.c9d4d0       'order}'
+    joined in time order: FLAG{mactime_puts_it_in_order}
+[+] FLAG: FLAG{mactime_puts_it_in_order}

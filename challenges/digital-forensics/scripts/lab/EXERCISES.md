@@ -22,6 +22,17 @@ python3 run_all.py NN          # afterwards: check the reference solution passes
 | F08 | [The browser keeps a diary](#f08-the-browser-keeps-a-diary) | [Browser artifacts (SQLite history)](../../challenge-types/browser-artifacts/README.md) | Beginner → Intermediate |
 | F09 | [The logs saw the attacker](#f09-the-logs-saw-the-attacker) | [Log analysis (authentication logs)](../../challenge-types/log-analysis/README.md) | Beginner |
 | F10 | [Git never forgets](#f10-git-never-forgets) | [Git history forensics](../../challenge-types/git-history-forensics/README.md) | Beginner |
+| F11 | [Wide strings](#f11-wide-strings) | [Memory forensics](../../challenge-types/memory-forensics/README.md) | Beginner → Advanced |
+| F12 | [Deleted is not gone](#f12-deleted-is-not-gone) | [Disk images and deleted files](../../challenge-types/disk-image-deleted-files/README.md) | Beginner → Intermediate |
+| F13 | [ROT13 in the registry](#f13-rot13-in-the-registry) | [Windows registry artifacts](../../challenge-types/windows-registry/README.md) | Beginner → Intermediate |
+| F14 | [Script blocks](#f14-script-blocks) | [Windows event logs](../../challenge-types/windows-event-logs/README.md) | Beginner → Intermediate |
+| F15 | [Read the headers](#f15-read-the-headers) | [Email analysis (headers and attachments)](../../challenge-types/email-analysis/README.md) | Beginner |
+| F16 | [Look and listen](#f16-look-and-listen) | [Audio steganography and spectrograms](../../challenge-types/audio-steganography/README.md) | Beginner → Intermediate |
+| F17 | [Older revisions](#f17-older-revisions) | [PDF forensics](../../challenge-types/pdf-forensics/README.md) | Beginner → Intermediate |
+| F18 | [Very hidden](#f18-very-hidden) | [Office documents (OOXML and macros)](../../challenge-types/office-documents/README.md) | Beginner → Intermediate |
+| F19 | [Web shell trail](#f19-web-shell-trail) | [Web server access logs](../../challenge-types/web-server-logs/README.md) | Beginner |
+| F20 | [Leaked key](#f20-leaked-key) | [Cloud logs (AWS CloudTrail)](../../challenge-types/cloud-logs/README.md) | Beginner → Intermediate |
+| F21 | [Put it in order](#f21-put-it-in-order) | [Timeline analysis](../../challenge-types/timeline-analysis/README.md) | Intermediate |
 
 ## F01. Magic bytes don't lie
 
@@ -191,4 +202,191 @@ The current file isn't the only version.
 <details><summary>Hint 2</summary>
 
 Show every change on every branch.
+</details>
+
+## F11. Wide strings
+
+- **Objective:** Find what the user copied to the clipboard.
+- **Category / type:** Digital Forensics / Memory forensics
+- **Files / target:** `public/11/`
+- **Tools:** strings, grep, xxd
+- **Verify:** your flag matches the one `python3 run_all.py 11` prints in `results/s11.txt`.
+
+<details><summary>Hint 1</summary>
+
+Windows keeps most text in memory as 2-byte characters.
+</details>
+<details><summary>Hint 2</summary>
+
+Which `strings` option handles 16-bit little-endian text?
+</details>
+
+## F12. Deleted is not gone
+
+- **Objective:** Recover the deleted plan.
+- **Category / type:** Digital Forensics / Disk images and deleted files
+- **Files / target:** `public/12/`
+- **Tools:** The Sleuth Kit
+- **Verify:** your flag matches the one `python3 run_all.py 12` prints in `results/s12.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which Sleuth Kit tool lists directory entries, deleted ones included?
+</details>
+<details><summary>Hint 2</summary>
+
+Once you know the inode number, how do you read its data?
+</details>
+
+## F13. ROT13 in the registry
+
+- **Objective:** Find which program the victim ran from Downloads.
+- **Category / type:** Digital Forensics / Windows registry artifacts
+- **Files / target:** `public/13/`
+- **Tools:** iconv, grep, tr
+- **Verify:** your flag matches the one `python3 run_all.py 13` prints in `results/s13.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which key records programs started from Explorer?
+</details>
+<details><summary>Hint 2</summary>
+
+Its value names are encoded with a very old cipher.
+</details>
+
+## F14. Script blocks
+
+- **Objective:** Find the command the attacker ran.
+- **Category / type:** Digital Forensics / Windows event logs
+- **Files / target:** `public/14/`
+- **Tools:** grep, xmllint, base64, iconv
+- **Verify:** your flag matches the one `python3 run_all.py 14` prints in `results/s14.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which event ID records PowerShell script blocks?
+</details>
+<details><summary>Hint 2</summary>
+
+What text encoding does PowerShell's -enc use?
+</details>
+
+## F15. Read the headers
+
+- **Objective:** Find the origin IP and the payment reference in the attachment.
+- **Category / type:** Digital Forensics / Email analysis (headers and attachments)
+- **Files / target:** `public/15/`
+- **Tools:** Python email or shell tools
+- **Verify:** your flag matches the one `python3 run_all.py 15` prints in `results/s15.txt`.
+
+<details><summary>Hint 1</summary>
+
+In which order are Received headers added?
+</details>
+<details><summary>Hint 2</summary>
+
+The attachment is base64 inside the message; decode it to a file and identify it.
+</details>
+
+## F16. Look and listen
+
+- **Objective:** Find the key and decode the hidden bits.
+- **Category / type:** Digital Forensics / Audio steganography and spectrograms
+- **Files / target:** `public/16/`
+- **Tools:** Audacity/Sonic Visualiser or sox/ffmpeg, Python
+- **Verify:** your flag matches the one `python3 run_all.py 16` prints in `results/s16.txt`.
+
+<details><summary>Hint 1</summary>
+
+What does the file look like in a spectrogram?
+</details>
+<details><summary>Hint 2</summary>
+
+Which bit of a 16-bit sample can change without anyone hearing it?
+</details>
+
+## F17. Older revisions
+
+- **Objective:** Find what the report said before it was edited.
+- **Category / type:** Digital Forensics / PDF forensics
+- **Files / target:** `public/17/`
+- **Tools:** poppler-utils, qpdf, head
+- **Verify:** your flag matches the one `python3 run_all.py 17` prints in `results/s17.txt`.
+
+<details><summary>Hint 1</summary>
+
+How many times does `%%EOF` appear?
+</details>
+<details><summary>Hint 2</summary>
+
+Is the first part of the file a valid PDF on its own?
+</details>
+
+## F18. Very hidden
+
+- **Objective:** Find the export token in the workbook.
+- **Category / type:** Digital Forensics / Office documents (OOXML and macros)
+- **Files / target:** `public/18/`
+- **Tools:** unzip, grep, base64 (or openpyxl)
+- **Verify:** your flag matches the one `python3 run_all.py 18` prints in `results/s18.txt`.
+
+<details><summary>Hint 1</summary>
+
+What file type is an .xlsx really?
+</details>
+<details><summary>Hint 2</summary>
+
+Which XML part lists the sheets and their state?
+</details>
+
+## F19. Web shell trail
+
+- **Objective:** Find what the attacker wrote with their web shell.
+- **Category / type:** Digital Forensics / Web server access logs
+- **Files / target:** `public/19/`
+- **Tools:** awk, grep, URL decoding
+- **Verify:** your flag matches the one `python3 run_all.py 19` prints in `results/s19.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which client produced the most errors?
+</details>
+<details><summary>Hint 2</summary>
+
+After the upload, which URL did that client call repeatedly?
+</details>
+
+## F20. Leaked key
+
+- **Objective:** Find what the attacker stored in the Lambda function.
+- **Category / type:** Digital Forensics / Cloud logs (AWS CloudTrail)
+- **Files / target:** `public/20/`
+- **Tools:** jq
+- **Verify:** your flag matches the one `python3 run_all.py 20` prints in `results/s20.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which IP addresses appear, and which one is not internal?
+</details>
+<details><summary>Hint 2</summary>
+
+Which fields of a CloudTrail record show the arguments of the call?
+</details>
+
+## F21. Put it in order
+
+- **Objective:** Reassemble what the intruder wrote.
+- **Category / type:** Digital Forensics / Timeline analysis
+- **Files / target:** `public/21/`
+- **Tools:** The Sleuth Kit (fls, mactime, icat)
+- **Verify:** your flag matches the one `python3 run_all.py 21` prints in `results/s21.txt`.
+
+<details><summary>Hint 1</summary>
+
+Which Sleuth Kit pair of tools builds and sorts a timeline?
+</details>
+<details><summary>Hint 2</summary>
+
+Restrict the timeline to the window in the README.
 </details>

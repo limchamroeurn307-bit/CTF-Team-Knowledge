@@ -1,0 +1,12 @@
+    events by ID: {1102: 1, 4104: 1, 4624: 26, 4625: 40, 4720: 1, 4732: 1, 7045: 1}
+    4625 failed logons by source IP: {'198.51.100.23': 40}
+[*] Timeline of the interesting IDs
+    2026-03-14T02:01:29  4624  {'TargetUserName': 'Administrator', 'LogonType': '10', 'IpAddress': '198.51.100.23'}
+    2026-03-14T02:02:24  4720  {'TargetUserName': 'svc_backup', 'SubjectUserName': 'Administrator'}
+    2026-03-14T02:02:29  4732  {'MemberName': 'svc_backup', 'TargetUserName': 'Administrators'}
+    2026-03-14T02:03:24  7045  {'ServiceName': 'WinUpdateHelper', 'ImagePath': 'C:\\Users\\Public\\svch0st.exe', 'StartType': 'auto start'}
+    2026-03-14T02:04:24  4104  {'MessageNumber': '1', 'MessageTotal': '1', 'ScriptBlockText': 'powershell.exe -nop -w hidden -enc VwByAGkAdABlAC0ATwB1AHQAc...'}
+    2026-03-14T02:05:24  1102  {'SubjectUserName': 'Administrator'}
+[*] -enc = base64 of UTF-16LE text
+    decoded command: Write-Output 'FLAG{scriptblock_logging_sees_all}' | Out-File C:\Users\Public\x.txt
+[+] FLAG: FLAG{scriptblock_logging_sees_all}

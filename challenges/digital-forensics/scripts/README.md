@@ -22,6 +22,6 @@ Tested by `python3 challenges/shared/scripts/tests/run_tests.py` against the lab
 | [`pcap_summary.py`](pcap_summary.py) | Protocol hierarchy, top conversations, HTTP requests, DNS names (flags hex/long labels), cleartext credentials, flags in TCP streams, object export | Needs tshark; encrypted traffic shows metadata only |
 
 ## Local lab
-[`lab/`](lab/): `build.py` generates 10 evidence files (ZIP with wiped magic, EXIF photo, LSB PNG, JPEG+ZIP, HTTP and DNS PCAPs, encrypted ZIP + wordlist, Chrome History DB, auth.log, git repo); reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+[`lab/`](lab/): `build.py` generates 21 evidence files (ZIP with wiped magic, EXIF photo, LSB PNG, JPEG+ZIP, HTTP and DNS PCAPs, encrypted ZIP + wordlist, Chrome History DB, auth.log, git repo, memory excerpt, ext2 disk images, registry export, Windows event XML, phishing email, WAV, PDF with revisions, XLSX, access.log, CloudTrail); reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
 
 **Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

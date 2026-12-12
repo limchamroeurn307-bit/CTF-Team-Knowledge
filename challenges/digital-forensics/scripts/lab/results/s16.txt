@@ -1,0 +1,6 @@
+    format: 1 channel, 16-bit, 44100 Hz, 8.0 s
+[*] Spectrogram 2.5-15.5 kHz (ffmpeg showspectrumpic), threshold, OCR with tesseract
+    spectrogram text: KEY: BLUEWHALE
+[*] LSB of each 16-bit sample, 8 bits per byte (MSB first), XOR with the key
+    decoded: b'FLAG{look_and_listen_to_the_bits}'
+[+] FLAG: FLAG{look_and_listen_to_the_bits}

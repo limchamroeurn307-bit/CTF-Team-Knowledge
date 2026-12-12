@@ -161,9 +161,9 @@ Output of the verified run:
 ```text
 $ bash solves/s36_websocket.sh
 Connected to ws://127.0.0.1:5006/chat.
-> > 7
+> 7
 [A[L< {"hello": "guest", "rooms_you_can_join": ["general"]}
-8[B> > 7
+8[B> > > 7
 [A[L< {"error": "unknown action", "actions": ["history", "say"]}
 8[B7
 [A[L< {"room": "general", "messages": ["welcome!"]}

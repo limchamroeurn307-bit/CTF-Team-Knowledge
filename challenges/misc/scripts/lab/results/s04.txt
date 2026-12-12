@@ -1,5 +1,5 @@
     banner: Answer 30 questions. You have 2 seconds for each.
 [*] Loop: read the question, compute with integer arithmetic (no eval on untrusted input), reply
-    last question: Q30: 304528 * 8158 = ?
+    last question: Q30: 274810 + 4769 = ?
     server: Well done: FLAG{scripts_answer_faster_than_humans}
 [+] FLAG: FLAG{scripts_answer_faster_than_humans}

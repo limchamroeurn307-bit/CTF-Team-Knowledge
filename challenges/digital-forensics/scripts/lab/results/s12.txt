@@ -1,0 +1,24 @@
+    fsstat: File System Type: Ext2 | Volume Name: evidence | Last Written at: 2026-03-14 07:00:00 (+07)
+[*] fls -r: full listing (deleted entries carry '*')
+    d/d 12:	home
+    + d/d 13:	maria
+    ++ d/d 14:	projects
+    +++ r/r 18:	todo.md
+    ++ d/d 15:	secret
+    +++ r/r * 19:	plan.txt
+    ++ r/r 16:	notes.txt
+    ++ r/r 17:	.bash_history
+    d/d 11:	lost+found
+    V/V 2049:	$OrphanFiles
+    fls -r -d -p (deleted only, full paths): r/r * 19:	home/maria/secret/plan.txt
+[*] istat 19: not allocated, but its block pointers are still there
+    Not Allocated
+    size: 71
+    File Modified:	2026-03-14 16:10:00 (+07)
+    Direct Blocks:
+    569 
+    icat: Meeting point: old harbour, 23:00
+Code word: FLAG{deleted_is_not_gone}
+[*] bash_history agrees: the user deleted it
+    .bash_history: ['ls', 'cd', 'projects', 'vim', 'plan.txt', 'rm', '-f', 'secret/plan.txt', 'history', '-c']
+[+] FLAG: FLAG{deleted_is_not_gone}

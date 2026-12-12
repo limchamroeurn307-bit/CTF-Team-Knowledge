@@ -1,8 +1,8 @@
 http://evil.example/cb         -> 400 
-http://localhost:5000/other    -> 302 http://localhost:5000/other?code=Fl1-aSnKNke3aqac&state=
-http://localhost:5001/collect  -> 302 http://localhost:5001/collect?code=l-J3DqVqCHry8De3&state=
+http://localhost:5000/other    -> 302 http://localhost:5000/other?code=Sy3blUHsILwr7Y1g&state=
+http://localhost:5001/collect  -> 302 http://localhost:5001/collect?code=as0HPT0CGd7Gxbw9&state=
 {"bot":"visited"}
-[*] leaked code: VzXpAmJQov5Aidv9
+[*] leaked code: bSFM7KiMSvb_mRuf
 logged in to client as admin
 {"billing_token":"FLAG{redirect_uri_host_check_only}","user":"admin"}
 

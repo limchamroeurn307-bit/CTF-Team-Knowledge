@@ -1,0 +1,10 @@
+    pdfinfo: Pages:           1
+    visible text: Q1 report. All figures final. No internal references.
+    %%EOF at: [790, 1040]
+    startxref values: [b'587', b'947']
+[*] Revision 1 (everything up to the first %%EOF) is a complete, older PDF
+    revision 1 text: Draft Q1 report. Internal reference: FLAG{incremental_updates_keep_history}
+[*] Same result by hand: inflate every FlateDecode stream
+    BT /F1 14 Tf 72 720 Td (Draft Q1 report. Internal reference: FLAG{incremental_updates_keep_history}) Tj ET
+    BT /F1 14 Tf 72 720 Td (Q1 report. All figures final. No internal references.) Tj ET
+[+] FLAG: FLAG{incremental_updates_keep_history}

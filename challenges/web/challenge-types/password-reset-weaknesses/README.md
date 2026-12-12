@@ -122,10 +122,10 @@ done(find_flag(r.text))
 $ python3 solves/s29_reset.py
 [*] Learn the token format from our own account (in a real CTF: register, request a reset, look at the emailed link). Here the source tells us md5(email + int(time))
     request: {'message': 'If the account exists, a reset link was emailed.'}
-[*] Server time is within [1797055785, 1797055789] - try each second
-    ts=1797055785 token=0e1de34ee1d4... -> 400
-    ts=1797055786 token=203aaab6c5eb... -> 400
-    ts=1797055787 token=ca7ad68678e6... -> 200
+[*] Server time is within [1797092513, 1797092517] - try each second
+    ts=1797092513 token=41e30ee9071a... -> 400
+    ts=1797092514 token=0c112ca6d870... -> 400
+    ts=1797092515 token=16a140d49df7... -> 200
     login: {'flag': 'FLAG{time_is_not_a_secret}'}
 [+] FLAG: FLAG{time_is_not_a_secret}
 ```
@@ -165,9 +165,9 @@ Output of the verified run:
 ```text
 $ bash solves/s29_reset.sh
 {"message":"If the account exists, a reset link was emailed."}
-1797055839 cc3fb8d60293e0eabe5ca422a224622e 400
-1797055840 49854a7bb2d307b407acfbeee45234f2 400
-1797055841 e7e25907519cace4ddb210871f19132f 200
+1797092567 a34bedd0143be199db9910af430c08fd 400
+1797092568 05f746d8ee045afbf02516f8f7375053 400
+1797092569 929e4a43eb7326b2f5e02f079c102dee 200
 {"flag":"FLAG{time_is_not_a_secret}"}
 
 [+] FLAG: FLAG{time_is_not_a_secret}

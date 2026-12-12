@@ -1,0 +1,9 @@
+    Run (autostart): "OneDrive"="\"C:\\Users\\victim\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background"
+    Run (autostart): "WinUpdateHelper"="C:\\Users\\victim\\AppData\\Roaming\\upd\\svch0st.exe"
+    RecentDocs .pdf: invoice_march.pdf
+[*] UserAssist: value name = ROT13(path), data bytes 4-7 = run count
+    1x  C:\Windows\System32\notepad.exe
+    2x  C:\Program Files\Mozilla Firefox\firefox.exe
+    3x  C:\Users\victim\Downloads\FLAG{userassist_speaks_rot13}.exe
+    4x  C:\Windows\System32\cmd.exe
+[+] FLAG: FLAG{userassist_speaks_rot13}

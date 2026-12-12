@@ -9,7 +9,7 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 | cryptography | P2 | 44 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 44/44 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
 | pwn | P3 | 22 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 21/21 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
 | reverse-engineering | P1 | 22 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 21/21 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
-| digital-forensics | P1 | 10 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 10/10 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
+| digital-forensics | P1 | 21 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 21/21 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
 | osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
 | misc | all | 6 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 6/6 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
 | shared | all | — | [fundamentals](challenges/shared/README.md) | [scripts](challenges/shared/scripts/README.md) | — |
@@ -160,7 +160,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 20 | [Game and save-file reversing](challenges/reverse-engineering/challenge-types/game-save-files/README.md) | File formats | Beginner → Intermediate | [`s20_game_save.py`](challenges/reverse-engineering/scripts/lab/solves/s20_game_save.py) |
 | 21 | [Malware-style config extraction](challenges/reverse-engineering/challenge-types/malware-config-extraction/README.md) | Malware analysis | Intermediate | [`s21_malware_config.py`](challenges/reverse-engineering/scripts/lab/solves/s21_malware_config.py) |
 | – | [.NET reversing](challenges/reverse-engineering/challenge-types/dotnet-reversing/README.md) | Language-specific | Beginner → Intermediate | illustrative |
-### Digital forensics (10)
+### Digital forensics (21)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [File signatures and repairing headers](challenges/digital-forensics/challenge-types/file-signatures/README.md) | Files | Beginner | [`s01_file_signatures.py`](challenges/digital-forensics/scripts/lab/solves/s01_file_signatures.py) |
@@ -173,6 +173,17 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 08 | [Browser artifacts (SQLite history)](challenges/digital-forensics/challenge-types/browser-artifacts/README.md) | System artifacts | Beginner → Intermediate | [`s08_sqlite_history.py`](challenges/digital-forensics/scripts/lab/solves/s08_sqlite_history.py) |
 | 09 | [Log analysis (authentication logs)](challenges/digital-forensics/challenge-types/log-analysis/README.md) | System artifacts | Beginner | [`s09_log_analysis.py`](challenges/digital-forensics/scripts/lab/solves/s09_log_analysis.py) |
 | 10 | [Git history forensics](challenges/digital-forensics/challenge-types/git-history-forensics/README.md) | System artifacts | Beginner | [`s10_git_history.py`](challenges/digital-forensics/scripts/lab/solves/s10_git_history.py) |
+| 11 | [Memory forensics](challenges/digital-forensics/challenge-types/memory-forensics/README.md) | Memory | Beginner → Advanced | [`s11_memory_strings.py`](challenges/digital-forensics/scripts/lab/solves/s11_memory_strings.py) |
+| 12 | [Disk images and deleted files](challenges/digital-forensics/challenge-types/disk-image-deleted-files/README.md) | Filesystems | Beginner → Intermediate | [`s12_deleted_files.py`](challenges/digital-forensics/scripts/lab/solves/s12_deleted_files.py) |
+| 13 | [Windows registry artifacts](challenges/digital-forensics/challenge-types/windows-registry/README.md) | Windows artifacts | Beginner → Intermediate | [`s13_registry_userassist.py`](challenges/digital-forensics/scripts/lab/solves/s13_registry_userassist.py) |
+| 14 | [Windows event logs](challenges/digital-forensics/challenge-types/windows-event-logs/README.md) | Windows artifacts | Beginner → Intermediate | [`s14_windows_event_logs.py`](challenges/digital-forensics/scripts/lab/solves/s14_windows_event_logs.py) |
+| 15 | [Email analysis (headers and attachments)](challenges/digital-forensics/challenge-types/email-analysis/README.md) | Files | Beginner | [`s15_email_headers.py`](challenges/digital-forensics/scripts/lab/solves/s15_email_headers.py) |
+| 16 | [Audio steganography and spectrograms](challenges/digital-forensics/challenge-types/audio-steganography/README.md) | Steganography | Beginner → Intermediate | [`s16_audio_steganography.py`](challenges/digital-forensics/scripts/lab/solves/s16_audio_steganography.py) |
+| 17 | [PDF forensics](challenges/digital-forensics/challenge-types/pdf-forensics/README.md) | Files | Beginner → Intermediate | [`s17_pdf_forensics.py`](challenges/digital-forensics/scripts/lab/solves/s17_pdf_forensics.py) |
+| 18 | [Office documents (OOXML and macros)](challenges/digital-forensics/challenge-types/office-documents/README.md) | Files | Beginner → Intermediate | [`s18_office_documents.py`](challenges/digital-forensics/scripts/lab/solves/s18_office_documents.py) |
+| 19 | [Web server access logs](challenges/digital-forensics/challenge-types/web-server-logs/README.md) | Logs | Beginner | [`s19_web_access_logs.py`](challenges/digital-forensics/scripts/lab/solves/s19_web_access_logs.py) |
+| 20 | [Cloud logs (AWS CloudTrail)](challenges/digital-forensics/challenge-types/cloud-logs/README.md) | Logs | Beginner → Intermediate | [`s20_cloud_logs.py`](challenges/digital-forensics/scripts/lab/solves/s20_cloud_logs.py) |
+| 21 | [Timeline analysis](challenges/digital-forensics/challenge-types/timeline-analysis/README.md) | Filesystems | Intermediate | [`s21_timeline.py`](challenges/digital-forensics/scripts/lab/solves/s21_timeline.py) |
 ### OSINT (7)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
@@ -196,7 +207,6 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 ## Planned types (not written yet)
 Type folders are created only when their guide is written (no empty folders).
 
-- **digital-forensics:** memory images (Volatility), disk images and deleted files (Sleuth Kit), Windows registry and event logs, email (EML/MBOX headers), audio steganography and spectrograms, PDF/Office internals, cloud and application logs, timelines.
 - **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.
 - **misc:** audio puzzles (Morse, DTMF, SSTV), blockchain/smart contracts, Docker image layers, algorithmic programming, maths/number theory, network configuration, multi-stage puzzles.
 

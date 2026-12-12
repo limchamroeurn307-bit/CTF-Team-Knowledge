@@ -146,10 +146,10 @@ done(find_flag(r.text))
 <!-- BEGIN demo-output s27 -->
 ```text
 $ python3 solves/s27_jwt.py
-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3MDU1Nzg3fQ.eGRO33YZ06i3hwWTcgGXguP0GOMnIDTo2tNc3A0sFCg
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3MDkyNTE1fQ.k05J06PsSraH8iqQw8sVDRlR8INk6V8ziowHGovNHqI
 [*] Decode header and payload (they are only base64url, not encrypted)
     header: {'alg': 'HS256', 'typ': 'JWT'}
-    payload: {'sub': 'guest', 'role': 'user', 'iat': 1797055787}
+    payload: {'sub': 'guest', 'role': 'user', 'iat': 1797092515}
 [*] Attempt 1: alg=none, empty signature
     alg=none: 401 {"error":"InvalidAlgorithmError"}
 [*] Attempt 2: crack the HMAC secret offline with a wordlist
@@ -205,7 +205,7 @@ Output of the verified run:
 <!-- BEGIN demo-kali-output s27 -->
 ```text
 $ bash solves/s27_jwt.sh
-[*] header {"alg":"HS256","typ":"JWT"}  payload {"sub":"guest","role":"user","iat":1797055839}
+[*] header {"alg":"HS256","typ":"JWT"}  payload {"sub":"guest","role":"user","iat":1797092567}
 [*] alg=none -> {"error":"InvalidAlgorithmError"}
 [*] hashcat: secret = sunshine
 {"flag":"FLAG{weak_hmac_secret_cracked}"}

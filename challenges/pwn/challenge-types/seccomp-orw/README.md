@@ -124,7 +124,7 @@ $ python3 solves/s18_seccomp_orw.py
 [*] Try a normal /bin/sh shellcode first: the process dies from SIGSYS (seccomp kill)
     exit code: -31 (negative = killed by signal; -31 is SIGSYS)
 [*] ORW shellcode: open('flag.txt') -> read(fd, rsp, 100) -> write(1, rsp, 100)
-    output: b'FLAG{open_read_write_no_shell_needed}\n\x00\x00\xd0\xfb\x15\x13\xfd\x7f\x00\x00\xca\xa1"\xc9\x94\x7f\x00\x00\x80\xfb\x15\x13\xfd\x7f\x00\x00X\xfc\x15\x13\xfd\x7f\x00\x00@\xa00Y\x01\x00\x00\x00!\xb50Y\xdeU\x00\x00X\xfc\x15\x13\xfd\x7f\x00\x00\xf6\x82\x07$'
+    output: b'FLAG{open_read_write_no_shell_needed}\n\x00\x00\x10\x17\xe1k\xff\x7f\x00\x00\xca\xa1b\xbfg\x7f\x00\x00\xc0\x16\xe1k\xff\x7f\x00\x00\x98\x17\xe1k\xff\x7f\x00\x00@\x00$^\x01\x00\x00\x00!\x15$^\x9fU\x00\x00\x98\x17\xe1k\xff\x7f\x00\x00\x0c\xb1\xaft'
 [+] FLAG: FLAG{open_read_write_no_shell_needed}
 ```
 <!-- END demo-output s18 -->
@@ -166,7 +166,7 @@ Shellcode (max 4096 bytes): FLAG{open_read_write_no_shell_needed}
 [+] FLAG: FLAG{open_read_write_no_shell_needed}
 
 [stderr]
-s18_seccomp_orw.sh: line 7:  2593 Bad system call         ./chall < /tmp/sh.bin > /dev/null 2>&1
+s18_seccomp_orw.sh: line 7: 11842 Bad system call         ./chall < /tmp/sh.bin > /dev/null 2>&1
 ```
 <!-- END demo-kali-output s18 -->
 

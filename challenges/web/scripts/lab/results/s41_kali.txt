@@ -1,6 +1,6 @@
 ref: refs/heads/main
-a2db822 move API key to environment
-7f5606e initial deploy
+fa2db34 move API key to environment
+022a5b7 initial deploy
 -API_KEY = 'FLAG{git_history_never_forgets}'
 +API_KEY = os.environ['API_KEY']
 +DEBUG = False

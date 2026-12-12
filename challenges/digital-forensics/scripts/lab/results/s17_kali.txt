@@ -1,0 +1,8 @@
+Pages:           1
+Q1 report. All figures final. No internal references.
+
+[*] %%EOF markers: 2
+Draft Q1 report. Internal reference: FLAG{incremental_updates_keep_history}
+
+BT /F1 14 Tf 72 720 Td (Q1 report. All figures final. No internal references.) Tj ET
+[+] FLAG: FLAG{incremental_updates_keep_history}

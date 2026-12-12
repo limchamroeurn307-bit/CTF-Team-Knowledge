@@ -6,4 +6,4 @@ Shellcode (max 4096 bytes): FLAG{open_read_write_no_shell_needed}
 [+] FLAG: FLAG{open_read_write_no_shell_needed}
 
 [stderr]
-s18_seccomp_orw.sh: line 7:  2593 Bad system call         ./chall < /tmp/sh.bin > /dev/null 2>&1
+s18_seccomp_orw.sh: line 7: 11842 Bad system call         ./chall < /tmp/sh.bin > /dev/null 2>&1
