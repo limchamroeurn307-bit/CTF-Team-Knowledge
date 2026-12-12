@@ -1,0 +1,7 @@
+[*] bytes: 810, visible characters: 90
+20:​
+23:‌
+00000010: 6e67 2074 e280 8be2 808c e280 8be2 808b  ng t............
+[*] 240 bits
+FLAG{invisible_ink_in_unicode}
+[+] FLAG: FLAG{invisible_ink_in_unicode}

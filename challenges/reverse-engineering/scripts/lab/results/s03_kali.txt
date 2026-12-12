@@ -1,0 +1,11 @@
+    1239:	31 c0                	xor    eax,eax
+    1257:	48 01 d0             	add    rax,rdx
+    1267:	01 c0                	add    eax,eax
+    1269:	01 c8                	add    eax,ecx
+    126b:	01 d0                	add    eax,edx
+    1273:	80 b5 67 ff ff ff 5a 	xor    BYTE PTR [rbp-0x99],0x5a
+    128b:	c0 e8 07             	shr    al,0x7
+    128e:	09 d0                	or     eax,edx
+[*] length 33, target 0f15c927df25c7e9e7fbf7edfdef8bff8b9d99a5b3b9b9ab5ab3bbb7bb143a2a38
+Flag: Correct!
+[+] FLAG: FLAG{run_the_algorithm_backwards}

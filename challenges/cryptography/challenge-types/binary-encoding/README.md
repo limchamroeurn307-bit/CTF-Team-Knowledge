@@ -87,6 +87,36 @@ length: 147
 
 **Why it works:** ASCII characters fit in 7 bits, so the encoder dropped the leading zero of each byte.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s10 -->
+_File: `challenges/cryptography/scripts/lab/solves/s10_binary.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 10 7-bit binary on Kali: check the length, split into 7-bit groups with fold, convert each with printf.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+b=$(tr -cd '01' < ../public/10/bits.txt)
+echo "[*] ${#b} bits; mod 8 = $(( ${#b} % 8 )), mod 7 = $(( ${#b} % 7 ))"
+OUT=$(fold -w7 <<<"$b" | while read -r g; do printf "\\x$(printf %02x $((2#$g)))"; done)
+echo "[*] decoded: $OUT"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s10 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s10 -->
+```text
+$ bash solves/s10_binary.sh
+[*] 147 bits; mod 8 = 3, mod 7 = 0
+[*] decoded: FLAG{seven_bit_ascii}
+[+] FLAG: FLAG{seven_bit_ascii}
+```
+<!-- END demo-kali-output s10 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

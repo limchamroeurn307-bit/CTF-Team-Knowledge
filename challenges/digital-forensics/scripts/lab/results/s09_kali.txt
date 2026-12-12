@@ -1,0 +1,5 @@
+     60 203.0.113.77
+Mar 14 09:30:54 web01 sshd[4242]: Accepted password for ubuntu from 203.0.113.77 port 51515 ssh2
+Mar 14 09:31:02 web01 sudo:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/bin/bash -c echo ZWNobyBGTEFHe3RoZV9sb2dzX3Nhd190aGVfYXR0YWNrZXJ9ID4gL3RtcC8ueA== | base64 -d | sh
+echo FLAG{the_logs_saw_the_attacker} > /tmp/.x
+[+] FLAG: FLAG{the_logs_saw_the_attacker}

@@ -1,0 +1,6 @@
+../public/03/holiday.png: PNG image data, 320 x 200, 8-bit/color RGB, non-interlaced
+[LSB]
+  R   msb-first: b'FLAG{least_significant_but_most_important}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  !! flag-like in LSB R msb-first: FLAG{least_significant_but_most_important}
+  (only variants that look like text are shown)
+[+] FLAG: FLAG{least_significant_but_most_important}

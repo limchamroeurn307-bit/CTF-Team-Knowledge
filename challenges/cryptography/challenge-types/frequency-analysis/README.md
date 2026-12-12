@@ -111,6 +111,45 @@ $ python3 solves/s06_frequency.py
 
 **Why it works:** IC separates monoalphabetic from polyalphabetic ciphers, and whether E/T/A stay on top separates transposition from substitution.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s06 -->
+_File: `challenges/cryptography/scripts/lab/solves/s06_frequency_analysis.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 06 Frequency analysis on Kali: index of coincidence with awk, then break the Caesar one with tr.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/06
+for f in $P/mystery_*.txt; do
+  tr -cd 'a-zA-Z' < "$f" | tr 'A-Z' 'a-z' | fold -w1 | sort | uniq -c | \
+    awk -v f="$(basename "$f")" '{n+=$1; s+=$1*($1-1); top=top (NR<=4?$2:"")} END{printf "%s IC=%.4f top=%s\n", f, s/(n*(n-1)), top}' \
+    < <(tr -cd 'a-zA-Z' < "$f" | tr 'A-Z' 'a-z' | fold -w1 | sort | uniq -c | sort -rn)
+done
+echo "[*] B: English IC (~0.066) but shifted top letters -> Caesar. A: flat (Vigenère). C: English top letters (transposition)."
+a=abcdefghijklmnopqrstuvwxyz
+for k in $(seq 1 25); do to="${a:k}${a:0:k}"; tr "$a${a^^}" "$to${to^^}" < $P/mystery_B.txt; done | grep -o 'FLAG{[a-z_]*' | head -1 | tee /tmp/c06.txt
+first=$(cat /tmp/c06.txt); rest=$(grep -o 'rest of the flag is: .*' $P/README.txt | cut -d' ' -f6)
+echo "[+] FLAG: ${first}${rest}"
+```
+<!-- END demo-kali s06 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s06 -->
+```text
+$ bash solves/s06_frequency_analysis.sh
+mystery_A.txt IC=0.0416 top=xrku
+mystery_B.txt IC=0.0733 top=peld
+mystery_C.txt IC=0.0753 top=etsa
+[*] B: English IC (~0.066) but shifted top letters -> Caesar. A: flat (Vigenère). C: English top letters (transposition).
+FLAG{index_o
+[+] FLAG: FLAG{index_of_coincidence_tells_all}
+```
+<!-- END demo-kali-output s06 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

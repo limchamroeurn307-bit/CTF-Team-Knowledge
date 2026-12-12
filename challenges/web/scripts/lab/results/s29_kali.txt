@@ -1,0 +1,7 @@
+{"message":"If the account exists, a reset link was emailed."}
+1797055839 cc3fb8d60293e0eabe5ca422a224622e 400
+1797055840 49854a7bb2d307b407acfbeee45234f2 400
+1797055841 e7e25907519cace4ddb210871f19132f 200
+{"flag":"FLAG{time_is_not_a_secret}"}
+
+[+] FLAG: FLAG{time_is_not_a_secret}

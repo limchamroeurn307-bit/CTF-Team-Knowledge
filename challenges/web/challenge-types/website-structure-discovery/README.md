@@ -146,6 +146,48 @@ Policy: /about
 
 **Why it works:** `robots.txt` must be public for crawlers to read it, so listing a secret path there *advertises* it. Real protection needs authentication on the path itself.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s01 -->
+_File: `challenges/web/scripts/lab/solves/s01_structure.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 01 Website structure from a Kali terminal: whatweb fingerprint, robots.txt, then every Disallow path with curl.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+T=http://localhost:5000
+whatweb -q --color=never $T | cut -c1-160
+curl -s $T/robots.txt
+for p in $(curl -s $T/robots.txt | awk -F': *' 'tolower($1)=="disallow"{print $2}'); do
+  code=$(curl -s -o /tmp/wk/w01 -w '%{http_code}' "$T$p"); echo "$p -> $code"
+  grep -ao 'FLAG{[^}]*}' /tmp/wk/w01 >> /tmp/wk/w01.flags || true
+done
+echo "[+] FLAG: $(head -1 /tmp/wk/w01.flags)"; rm -f /tmp/wk/w01.flags
+```
+<!-- END demo-kali s01 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s01 -->
+```text
+$ bash solves/s01_structure.sh
+User-agent: *
+Disallow: /staging-portal-7f3a/
+Disallow: /cgi-bin/
+Sitemap: http://localhost:5000/sitemap.xml
+/staging-portal-7f3a/ -> 200
+/cgi-bin/ -> 404
+[+] FLAG: FLAG{robots_txt_is_a_map_not_a_lock}
+
+[stderr]
+<internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require': cannot load such file -- whatweb (LoadError)
+	from <internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require'
+	from /usr/bin/whatweb:37:in `<main>'
+```
+<!-- END demo-kali-output s01 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

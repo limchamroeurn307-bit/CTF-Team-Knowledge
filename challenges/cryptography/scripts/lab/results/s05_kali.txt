@@ -1,0 +1,4 @@
+[*] letter counts look English (E/T/A/O on top) -> letters moved, not replaced:
+     10 e       9 t       6 a       5 s       4 r 
+width 5 order (2, 0, 3, 1, 4): meet_at_the_old_bridge_after_sunset_and_bring_the_map_FLAG{columns_move_letters_stay}
+[+] FLAG: FLAG{columns_move_letters_stay}

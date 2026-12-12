@@ -1,0 +1,8 @@
+"admin"  -> {"error":"invalid credentials"}
+null     -> {"logged_in":"admin","message":"FLAG{null_equals_null}"}
+true     -> {"error":"invalid credentials"}
+0        -> {"error":"invalid credentials"}
+[]       -> {"error":"invalid credentials"}
+{}       -> {"error":"invalid credentials"}
+""       -> {"error":"invalid credentials"}
+[+] FLAG: FLAG{null_equals_null}

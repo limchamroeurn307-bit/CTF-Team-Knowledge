@@ -108,6 +108,42 @@ first 16 encrypted bytes: 5acf1231d9ce50ee5a2567fd9ad71824
 
 **Why it works:** 16 known bytes > 12-byte key, so the whole key appears in c ⊕ header and repeats after 12 bytes.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s07 -->
+_File: `challenges/cryptography/scripts/lab/solves/s07_known_plaintext.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 07 Known plaintext on Kali: XOR the first 16 bytes with the PNG header to get the key, decrypt, check.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/07
+hdr=89504e470d0a1a0a0000000d49484452                     # every PNG starts with these 16 bytes
+ct=$(xxd -p -l 16 $P/secret.png.enc)
+ks=$(python3 -c "print(bytes(a^b for a,b in zip(bytes.fromhex('$ct'), bytes.fromhex('$hdr'))).hex())")
+echo "[*] key stream from the header: $ks   (repeats after 12 bytes)"
+key=${ks:0:24}
+xortool-xor -h "$key" -f $P/secret.png.enc > /tmp/c07.png   # xortool-xor: XOR a file with a hex key
+file /tmp/c07.png
+strings /tmp/c07.png | grep FLAG | tee /tmp/c07.txt
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' /tmp/c07.txt | head -1)"
+```
+<!-- END demo-kali s07 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s07 -->
+```text
+$ bash solves/s07_known_plaintext.sh
+[*] key stream from the header: d39f5c76d4c44ae45a2567f0d39f5c76   (repeats after 12 bytes)
+/tmp/c07.png: PNG image data, 64 x 64, 8-bit/color RGB, non-interlaced
+FLAG{png_header_gives_the_key}
+[+] FLAG: FLAG{png_header_gives_the_key}
+```
+<!-- END demo-kali-output s07 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

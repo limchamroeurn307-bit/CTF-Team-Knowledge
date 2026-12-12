@@ -1,0 +1,6 @@
+
+backup
+db.sql.bak
+-- dump
+INSERT INTO secrets VALUES ('FLAG{403_means_it_exists}');
+[+] FLAG: FLAG{403_means_it_exists}

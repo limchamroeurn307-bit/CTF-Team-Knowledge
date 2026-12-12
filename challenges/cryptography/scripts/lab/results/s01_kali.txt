@@ -1,0 +1,3 @@
+[*] ciphertext: Lzw xdsy ak XDSY{jglslw_sfv_jwsv}
+shift 8: The flag is FLAG{rotate_and_read}
+[+] FLAG: FLAG{rotate_and_read}

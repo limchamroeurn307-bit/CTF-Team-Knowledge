@@ -1,0 +1,8 @@
+GPS Position                    : 13 deg 26' 28.86" N, 103 deg 51' 32.83" E
+Modify Date                     : 2026:02:01 07:14:09
+Make                            : PhoneCam
+[*] decimal: 13.44135, 103.859119444444 -> https://www.openstreetmap.org/?mlat=13.44135&mlon=103.859119444444#map=18/13.44135/103.859119444444
+      21 m  Bayon Temple
+    1959 m  Phnom Bakheng
+    3308 m  Ta Prohm
+[+] FLAG: FLAG{bayon_temple}

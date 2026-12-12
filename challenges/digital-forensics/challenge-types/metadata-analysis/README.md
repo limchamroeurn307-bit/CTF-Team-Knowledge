@@ -85,6 +85,40 @@ $ python3 solves/s02_metadata.py
 
 **Why it works:** `UserComment` sits in the Exif sub-IFD; exiftool shows every group with `-a -G1`.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s02 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s02_metadata.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 02 Metadata from a Kali terminal: exiftool with every group, then grep the interesting fields.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+exiftool -a -G1 ../public/02/photo.jpg | grep -Ei 'make|model|artist|description|comment|date' | tee /tmp/f02
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f02 | head -1)"
+```
+<!-- END demo-kali s02 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s02 -->
+```text
+$ bash solves/s02_metadata.sh
+[System]        File Modification Date/Time     : 2026:12:12 13:11:45+07:00
+[System]        File Access Date/Time           : 2026:12:12 13:11:45+07:00
+[System]        File Inode Change Date/Time     : 2026:12:12 13:11:45+07:00
+[IFD0]          Image Description               : Harbour survey photo 17
+[IFD0]          Make                            : LabCam
+[IFD0]          Camera Model Name               : LC-2026
+[IFD0]          Modify Date                     : 2026:03:14 09:26:53
+[IFD0]          Artist                          : Field team
+[IFD0]          User Comment                    : FLAG{exif_remembers_everything}
+[+] FLAG: FLAG{exif_remembers_everything}
+```
+<!-- END demo-kali-output s02 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

@@ -1,0 +1,2 @@
+[*] decoded: FLAG{shuffled_alphabet_same_math}
+[+] FLAG: FLAG{shuffled_alphabet_same_math}

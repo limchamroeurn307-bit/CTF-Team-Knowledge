@@ -117,6 +117,35 @@ $ python3 solves/s03_source.py
 
 **Why it works:** HTML and CSS control *presentation*, not *delivery*. Everything in the response body is readable by the client.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s03 -->
+_File: `challenges/web/scripts/lab/solves/s03_source.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 03 Client-side source from a Kali terminal: curl the page, grep comments and hidden elements.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+curl -s http://localhost:5000/about > /tmp/wk/w03
+grep -oE '<!--.*-->' /tmp/wk/w03
+grep -oiE '<[^>]+(display:\s*none|type="hidden")[^>]*>[^<]*' /tmp/wk/w03
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/wk/w03 | head -1)"
+```
+<!-- END demo-kali s03 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s03 -->
+```text
+$ bash solves/s03_source.sh
+<!-- TODO(dev): remove before release. QA account qa:qa-pass-2026 -->
+<div style="display:none" id="debug">FLAG{comments_ship_to_production}
+[+] FLAG: FLAG{comments_ship_to_production}
+```
+<!-- END demo-kali-output s03 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

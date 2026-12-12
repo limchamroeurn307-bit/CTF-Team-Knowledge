@@ -1,0 +1,6 @@
+sticker x1 -> {"balance":95,"bought":"sticker","qty":1}
+sticker x0 -> {"balance":95,"bought":"sticker","qty":0}
+sticker x-200 -> {"balance":1095,"bought":"sticker","qty":-200}
+{"balance":95,"bought":"flag","flag":"FLAG{negative_quantity_positive_balance}","qty":1}
+
+[+] FLAG: FLAG{negative_quantity_positive_balance}

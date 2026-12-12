@@ -102,6 +102,47 @@ $ python3 solves/s05_bytecode.py
 
 **Why it works:** the constants live in the code object, and the operations are visible in the disassembly; XOR is inverted by XOR.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s05 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s05_bytecode.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 05 Python bytecode from a Kali terminal: identify with file/xxd, dump with the team's pyc_dump.py
+# (decompilers like pycdc/decompyle3 lag behind new Python versions), invert the check with a one-liner.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/05
+file checker.pyc
+xxd checker.pyc | head -1
+T=../../../../../reverse-engineering/scripts/pyc_dump.py           # team script (same Python version as the .pyc)
+python3 $T checker.pyc > /tmp/r05.txt; sed -n 1,4p /tmp/r05.txt
+flag=$(python3 -c "
+import marshal
+code = marshal.loads(open('checker.pyc', 'rb').read()[16:])
+target, key = [c for c in code.co_consts if isinstance(c, tuple)][:2]
+print(''.join(chr(t ^ key[i % len(key)] ^ (i * 11 % 256)) for i, t in enumerate(target)))")
+echo "[+] FLAG: $flag"
+```
+<!-- END demo-kali s05 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s05 -->
+```text
+$ bash solves/s05_bytecode.sh
+checker.pyc: Byte-compiled Python module for CPython 3.12 or newer, timestamp-based, .py timestamp: Sat Dec 12 06:11:42 2026 UTC, .py size: 524 bytes
+00000000: f30d 0d0a 0000 0000 9ee5 1c6b 0c02 0000  ...........k....
+magic f30d0d0a (#3571) -> Python 3.13; this interpreter: 3.13.18 (magic f30d0d0a)
+code '<module>' (line 1) names=['TARGET', 'KEY', 'check', '__name__', 'print', 'input']
+  consts: [(65, 74, 66, 101, 94, 82, 54, 44, 62, 9, 6, 16, 244, 211, 250, 209, 226, 196, 176, 171, 175, 181, 134, 144, 110, 96, 123, 89, 69, 105, 33, 57, 27, 15, 10, 231, 230, 231, 220), (7, 13, 21, 3, 9), '__main__', 'Flag: ', 'Correct!', 'Nope.']
+  code 'check' (line 6) names=['len', 'TARGET', 'all', 'enumerate']
+[+] FLAG: FLAG{bytecode_is_just_another_language}
+```
+<!-- END demo-kali-output s05 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

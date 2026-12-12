@@ -94,6 +94,35 @@ characters used: ['+', '-', '.']
 
 **Why it works:** each `.` prints the current cell; the cell is moved up/down to each character code in turn.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s03 -->
+_File: `challenges/misc/scripts/lab/solves/s03_brainfuck.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 03 Brainfuck from a Kali terminal: identify by the character set, run with the `beef` interpreter (apt install beef).
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/03/program.txt
+echo "[*] characters used: $(tr -d '\n' < $P | fold -w1 | sort -u | tr -d '\n')"
+beef $P | tee /tmp/m03; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/m03 | head -1)"
+```
+<!-- END demo-kali s03 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s03 -->
+```text
+$ bash solves/s03_brainfuck.sh
+[*] characters used: +-.
+FLAG{plus_minus_brackets_and_dots}
+[+] FLAG: FLAG{plus_minus_brackets_and_dots}
+```
+<!-- END demo-kali-output s03 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

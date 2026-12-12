@@ -84,6 +84,40 @@ image: (264, 264) mode L
 
 **Why it works:** zbar looks for dark-on-light finder patterns; after inversion the same image scans instantly.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s02 -->
+_File: `challenges/misc/scripts/lab/solves/s02_qr.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 02 QR code from a Kali terminal: zbarimg fails on the inverted code; invert with ImageMagick and scan again.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/02/badge.png
+zbarimg --raw -q $P || echo "[*] zbarimg: nothing decoded (white modules on black)"
+convert $P -negate /tmp/m02.png
+zbarimg --raw -q /tmp/m02.png | tee /tmp/m02
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/m02 | head -1)"
+```
+<!-- END demo-kali s02 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s02 -->
+```text
+$ bash solves/s02_qr.sh
+[*] zbarimg: nothing decoded (white modules on black)
+FLAG{invert_then_scan}
+[+] FLAG: FLAG{invert_then_scan}
+
+[stderr]
+Connection Error (Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory)
+Connection Null
+```
+<!-- END demo-kali-output s02 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

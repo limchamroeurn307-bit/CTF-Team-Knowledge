@@ -1,0 +1,9 @@
+[*] top letters (compare with English ETAOINSHRDLU):
+     82 q      58 o      48 j      46 u      42 l      36 m      32 v      29 c 
+[*] most common 3-letter words (likely THE/AND):
+      4 umz       4 orq       2 hlv 
+[*] quadgram hill climbing (lab solver)
+    plaintext: Long before computers evisted, armies and merchants needed ways to xeep their messages prikate. A messenger could be captured, a letter could be opened, and a single careless word could cost a battle  ...[truncated]
+    ending: an afternoon. the flag is FLAG{hill_climbing_beats_guessing}
+[+] FLAG: FLAG{hill_climbing_beats_guessing}
+[+] FLAG: FLAG{hill_climbing_beats_guessing}

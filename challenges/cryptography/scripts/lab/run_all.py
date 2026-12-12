@@ -3,6 +3,7 @@
 
     python3 run_all.py            # everything (writes RESULTS.md + results/sNN.txt)
     python3 run_all.py 02 41      # selected
+    python3 run_all.py --kali-only  # only the Kali terminal solves (solves/*.sh)
     python3 run_all.py --serve    # practice: generate + start services, wait (Ctrl+C)
 """
 import platform
@@ -37,6 +38,10 @@ def port_open(p):
         return s.connect_ex(("127.0.0.1", p)) == 0
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared" / "scripts"))
+from lab_runner import run_kali, kali_table  # noqa: E402
+
+
 def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     wanted = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -44,7 +49,7 @@ def main():
     if port_open(6017):
         sys.exit("port 6017 in use: stop the old services first")
     srv = subprocess.Popen([sys.executable, "services.py"], cwd=LAB, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    rows = []
+    rows, krows = [], []
     try:
         for _ in range(100):
             if port_open(6044):
@@ -56,7 +61,8 @@ def main():
             while True:
                 time.sleep(3600)
         (LAB / "results").mkdir(exist_ok=True)
-        for script in sorted((LAB / "solves").glob("s[0-9][0-9]_*.py")):
+        kali_only = "--kali-only" in sys.argv
+        for script in [] if kali_only else sorted((LAB / "solves").glob("s[0-9][0-9]_*.py")):
             nn = script.name[1:3]
             if wanted and nn not in wanted:
                 continue
@@ -71,6 +77,7 @@ def main():
             ok = f"[+] FLAG: {FLAGS[nn]}" in out
             rows.append((nn, script.name, ok, time.time() - t0))
             print(f"{'PASS' if ok else 'FAIL'}  {script.name:30} {time.time() - t0:6.1f}s", flush=True)
+        krows = run_kali(LAB, FLAGS, wanted)
     except KeyboardInterrupt:
         pass
     finally:
@@ -85,9 +92,11 @@ def main():
                  "| # | Solve script | Result | Seconds | Output |", "|---|---|---|---|---|"]
         lines += [f"| {n} | `solves/{s}` | {'PASS' if ok else 'FAIL'} | {t:.1f} | [results/s{n}.txt](results/s{n}.txt) |"
                   for n, s, ok, t in rows]
+        lines += kali_table(krows)
         (LAB / "RESULTS.md").write_text("\n".join(lines) + "\n")
-        print(f"{passed}/{len(rows)} passed; wrote RESULTS.md")
-    return 0 if rows and all(r[2] for r in rows) else 1
+        print(f"{passed}/{len(rows)} passed, kali {sum(r[2] for r in krows)}/{len(krows)}; wrote RESULTS.md")
+    allrows = rows + krows
+    return 0 if allrows and all(r[2] for r in allrows) else 1
 
 
 if __name__ == "__main__":

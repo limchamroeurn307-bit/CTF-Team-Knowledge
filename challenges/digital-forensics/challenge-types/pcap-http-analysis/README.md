@@ -102,6 +102,51 @@ FLAG{http_objects_export_nicely}
 
 **Why it works:** Export Objects reassembles the gzip file from its TCP segments; decompressing it reveals the flag. `strings` on the pcap finds nothing because the data is compressed.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s05 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s05_pcap_http.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 05 HTTP in a PCAP from a Kali terminal: tshark statistics, request list, --export-objects, zcat.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/05/traffic.pcap; W=$(mktemp -d)
+capinfos -c $P 2>/dev/null | tail -1 || true
+tshark -r $P -q -z http,tree 2>/dev/null | grep -E 'Total|GET' | head -4
+tshark -r $P -Y http.request -T fields -e ip.src -e http.host -e http.request.uri -e http.user_agent 2>/dev/null
+tshark -r $P --export-objects http,$W/obj >/dev/null 2>&1
+ls $W/obj; file $W/obj/*
+zcat $W/obj/secret.txt.gz | head -2 | tee /tmp/f05
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f05 | head -1)"
+```
+<!-- END demo-kali s05 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s05 -->
+```text
+$ bash solves/s05_pcap_http.sh
+Number of packets:   22
+Total HTTP Packets      6                                                       0.0075        100%          0.0200        0.150        
+  GET                   3                                                       0.0037        100.00%       0.0100        0.150        
+10.0.0.23	intranet.lab	/	curl/8.5
+10.0.0.23	intranet.lab	/reports/q1.html	curl/8.5
+10.0.0.66	intranet.lab	/backup/secret.txt.gz	python-requests/2.32
+%2f
+q1.html
+secret.txt.gz
+/tmp/tmp.3LQtQYyOQq/obj/%2f:           HTML document, ASCII text, with no line terminators
+/tmp/tmp.3LQtQYyOQq/obj/q1.html:       HTML document, ASCII text, with no line terminators
+/tmp/tmp.3LQtQYyOQq/obj/secret.txt.gz: gzip compressed data, max compression, original size modulo 2^32 4598
+CONFIDENTIAL backup
+FLAG{http_objects_export_nicely}
+[+] FLAG: FLAG{http_objects_export_nicely}
+```
+<!-- END demo-kali-output s05 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

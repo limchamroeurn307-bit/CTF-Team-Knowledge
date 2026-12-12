@@ -1,0 +1,2 @@
+a=17 b=8 -> FLAG{two_letters_fix_the_line}
+[+] FLAG: FLAG{two_letters_fix_the_line}

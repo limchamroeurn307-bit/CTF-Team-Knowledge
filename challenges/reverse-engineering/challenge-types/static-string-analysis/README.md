@@ -98,6 +98,47 @@ $ python3 solves/s01_password.py
 
 **Why it works:** `strcmp` compares the input with a constant in `.rodata`; giving that constant makes the program decode and print the flag.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s01 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s01_password.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 01 Hard-coded password from a Kali terminal: strings shows candidates, ltrace shows exactly what strcmp compares.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/01
+file ./crackme | cut -d, -f1-2
+strings -n 8 ./crackme | grep -vE '^(GLIBC|_|\.)|GCC' | head -6
+echo "[*] ltrace: the second strcmp argument is the password"
+echo test | ltrace -e strcmp ./crackme 2>&1 | grep strcmp
+pw=$(echo test | ltrace -e strcmp ./crackme 2>&1 | grep -oP 'strcmp\("test", "\K[^"]+')
+echo "$pw" | ./crackme | tee /tmp/r01
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/r01 | head -1)"
+```
+<!-- END demo-kali s01 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s01 -->
+```text
+$ bash solves/s01_password.sh
+./crackme: ELF 64-bit LSB pie executable, x86-64
+/lib64/ld-linux-x86-64.so.2
+libc.so.6
+icnhT\[]FAH\p[JCCp[GJp_N\\X@]KRPassword: 
+hunter2_is_not_secure
+Wrong password.
+crtstuff.c
+[*] ltrace: the second strcmp argument is the password
+crackme->strcmp("test", "hunter2_is_not_secure") = 12
+Password: FLAG{strings_tell_the_password}
+[+] FLAG: FLAG{strings_tell_the_password}
+```
+<!-- END demo-kali-output s01 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

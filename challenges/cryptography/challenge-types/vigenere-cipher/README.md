@@ -132,6 +132,41 @@ ciphertext: Pvrkc krlm gaek cwall grceuex xyr qlnz pvncnf mlv flmr eijfzn fhserc
 
 **Why it works:** each column was shifted by one key letter, so each column alone is a Caesar cipher with English statistics.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s02 -->
+_File: `challenges/cryptography/scripts/lab/solves/s02_vigenere.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 02 Vigenère on Kali: no stock CLI breaks it, so use the team script (period by IC, key by chi-squared).
+# Online alternative: dcode.fr/vigenere-cipher or guballa.de/vigenere-solver.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/02
+S=../../classic_solver.py                       # challenges/cryptography/scripts/classic_solver.py
+python3 $S analyze $P/ciphertext.txt
+python3 $S vigenere $P/ciphertext.txt | grep -E 'key length .*<-|^key' 
+OUT=$(python3 $S vigenere $P/ciphertext.txt)
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s02 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s02 -->
+```text
+$ bash solves/s02_vigenere.sh
+letters: 505   IC: 0.0424 (English 0.066, random 0.038)   top letters: RELNGXFY
+guess: flat frequencies -> polyalphabetic: try `vigenere` (or not a classical cipher)
+  key length  7: avg IC 0.0654  <-
+  key length 14: avg IC 0.0625  <-
+key length 7, key: LANTERN
+[+] FLAG: FLAG{kasiski_found_the_period}
+```
+<!-- END demo-kali-output s02 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

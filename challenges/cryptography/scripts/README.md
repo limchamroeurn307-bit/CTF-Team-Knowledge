@@ -26,3 +26,5 @@ Hex and base64 input is detected automatically; use `-` to read stdin.
 
 ## Local lab
 [`lab/`](lab/): generators and oracle services for 44 crypto challenge types, reference solves (verified so far: see [lab/RESULTS.md](lab/RESULTS.md)) and [practice exercises](lab/EXERCISES.md).
+
+**Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

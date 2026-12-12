@@ -83,6 +83,36 @@ encoded: 9nOP9HhrMCSJeJOzevlL/CP0iD7z6vlriDXz4gXL6NLl
 
 **Why it works:** the translation is a one-to-one table, so the inverse table restores standard base64.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s12 -->
+_File: `challenges/cryptography/scripts/lab/solves/s12_custom_encoding.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 12 Custom base64 alphabet on Kali: copy the alphabets from encoder.py, translate back with tr, decode.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/12
+ALPHA=$(grep -oP '^ALPHABET = "\K[^"]+' $P/encoder.py)
+STD=$(grep -oP '^STD = "\K[^"]+' $P/encoder.py)
+OUT=$(tr -- "$ALPHA" "$STD" < $P/encoded.txt | base64 -d)
+echo "[*] decoded: $OUT"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s12 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s12 -->
+```text
+$ bash solves/s12_custom_encoding.sh
+[*] decoded: FLAG{shuffled_alphabet_same_math}
+[+] FLAG: FLAG{shuffled_alphabet_same_math}
+```
+<!-- END demo-kali-output s12 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

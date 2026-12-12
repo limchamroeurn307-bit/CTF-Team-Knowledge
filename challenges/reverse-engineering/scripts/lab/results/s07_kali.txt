@@ -1,0 +1,10 @@
+vUPX!
+$Info: This file is packed with the UPX executable packer http://upx.sf.net $
+[*] entropy is high and strings are junk until unpacked: 43 strings of 12+ chars
+
+Unpacked 1 file.
+/tmp/r07: ELF 64-bit LSB executable, x86-64
+[*] static binary (no ltrace): take lowercase word-like strings from the unpacked file and try each
+[*] password: upx_is_not_encryption
+Password: FLAG{unpack_before_you_read}
+[+] FLAG: FLAG{unpack_before_you_read}

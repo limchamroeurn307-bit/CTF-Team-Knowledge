@@ -1,0 +1,5 @@
+[*] hosted at http://localhost:5001/page/csrf.html
+{"bot":"visited"}
+{"balance":2000,"flag":"FLAG{same_site_is_not_same_origin}","user":"attacker"}
+
+[+] FLAG: FLAG{same_site_is_not_same_origin}

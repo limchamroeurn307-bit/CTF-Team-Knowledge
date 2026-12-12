@@ -1,0 +1,6 @@
+mystery_A.txt IC=0.0416 top=xrku
+mystery_B.txt IC=0.0733 top=peld
+mystery_C.txt IC=0.0753 top=etsa
+[*] B: English IC (~0.066) but shifted top letters -> Caesar. A: flat (Vigenère). C: English top letters (transposition).
+FLAG{index_o
+[+] FLAG: FLAG{index_of_coincidence_tells_all}

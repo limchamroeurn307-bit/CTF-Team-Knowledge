@@ -128,6 +128,48 @@ ciphertext bytes: 690
 
 **Why it works:** the first version of this solve picked the best-scoring candidate (a 24-byte multiple) and got two wrong letters. Choosing the shortest near-best size uses three times more bytes per column, so every key byte comes out right.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s14 -->
+_File: `challenges/cryptography/scripts/lab/solves/s14_repeating_xor.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 14 Repeating-key XOR on Kali: xortool guesses the key length and key (assuming space is the most common byte),
+# then you read the key, fix obvious damage by hand and decrypt with xortool-xor.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+base64 -d ../public/14/ciphertext.b64 > /tmp/c14.bin
+cd /tmp && rm -rf xortool_out
+xortool -c 20 c14.bin 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^ *8:|possible key|^[A-Za-z]'
+echo "[*] xortool's key has two unprintable bytes (columns where space wasn't the top byte)."
+echo "[*] Read it as a word: OBS?DI?N -> guess OBSIDIAN and verify by decrypting:"
+xortool-xor -s OBSIDIAN -f c14.bin > c14.txt
+head -c 160 c14.txt; echo " ..."
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' c14.txt | head -1)"
+```
+<!-- END demo-kali s14 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s14 -->
+```text
+$ bash solves/s14_repeating_xor.sh
+The most probable key lengths:
+ 8:  16.1%
+Key-length can be 4*n
+1 possible key(s) of length 8:
+OBS\x0cDI\x04N
+Found 1 plaintexts with 95%+ valid characters
+See files filename-key.csv, filename-char_used-perc_valid.csv
+[*] xortool's key has two unprintable bytes (columns where space wasn't the top byte).
+[*] Read it as a word: OBS?DI?N -> guess OBSIDIAN and verify by decrypting:
+Long before computers existed, armies and merchants needed ways to keep their messages private. A messenger could be captured, a letter could be opened, and a s ...
+[+] FLAG: FLAG{hamming_distance_finds_keysize}
+```
+<!-- END demo-kali-output s14 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

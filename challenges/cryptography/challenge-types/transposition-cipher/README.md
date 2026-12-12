@@ -110,6 +110,50 @@ ciphertext: e_or_rsnihpGumlramae_gtu_b_mLosetsttlia_edne_{moesyet_beenartaAl__et
 
 **Why it works:** only the true width and order put common English quadgrams (`THE_`, `FLAG`) back together, so they score highest.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s05 -->
+_File: `challenges/cryptography/scripts/lab/solves/s05_transposition.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 05 Columnar transposition on Kali: confirm English letter counts, then try every width/column order.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/05
+echo "[*] letter counts look English (E/T/A/O on top) -> letters moved, not replaced:"
+tr -cd 'a-zA-Z' < $P/ciphertext.txt | fold -w1 | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -5 | tr '\n' ' '; echo
+python3 - "$P/ciphertext.txt" <<'PY' | tee /tmp/c05.txt
+import itertools, sys
+ct = open(sys.argv[1]).read().strip()
+for w in range(2, 9):                                   # width = number of columns
+    n, full = len(ct), len(ct) % w or w
+    for order in itertools.permutations(range(w)):      # order in which columns were read out
+        cols, pos = {}, 0
+        for c in order:
+            ln = n // w + (1 if c < (n % w) else 0)
+            cols[c], pos = ct[pos:pos + ln], pos + ln
+        pt = "".join(cols[c][r] for r in range(n // w + 1) for c in range(w) if r < len(cols[c]))
+        if pt.startswith(("FLAG{",)) or "FLAG{" in pt and pt.count("_") > 5 and "}" in pt[pt.index("FLAG{"):]:
+            print(f"width {w} order {order}: {pt}")
+PY
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' /tmp/c05.txt | head -1)"
+```
+<!-- END demo-kali s05 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s05 -->
+```text
+$ bash solves/s05_transposition.sh
+[*] letter counts look English (E/T/A/O on top) -> letters moved, not replaced:
+     10 e       9 t       6 a       5 s       4 r 
+width 5 order (2, 0, 3, 1, 4): meet_at_the_old_bridge_after_sunset_and_bring_the_map_FLAG{columns_move_letters_stay}
+[+] FLAG: FLAG{columns_move_letters_stay}
+```
+<!-- END demo-kali-output s05 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

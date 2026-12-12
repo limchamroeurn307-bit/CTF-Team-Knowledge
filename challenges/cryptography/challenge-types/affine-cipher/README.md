@@ -102,6 +102,41 @@ ciphertext: PNIG{tsm_nyttylc_poj_txy_novy}
 
 **Why it works:** the first attempt (F, L) fails because the difference is not invertible mod 26; the solve then tries the next pair automatically.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s03 -->
+_File: `challenges/cryptography/scripts/lab/solves/s03_affine.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 03 Affine on Kali: build the substitution alphabet for each of the 312 keys and decrypt with tr.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/03
+a=abcdefghijklmnopqrstuvwxyz
+for A in 1 3 5 7 9 11 15 17 19 21 23 25; do
+  for B in $(seq 0 25); do
+    enc=""
+    for x in $(seq 0 25); do enc+=${a:$(( (A*x+B) % 26 )):1}; done    # plaintext letter x -> cipher letter
+    pt=$(tr "$enc${enc^^}" "$a${a^^}" < $P/ciphertext.txt)
+    if grep -q 'FLAG{' <<<"$pt"; then echo "a=$A b=$B -> $pt"; fi
+  done
+done | tee /tmp/c03.txt | cut -c1-120
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' /tmp/c03.txt | head -1)"
+```
+<!-- END demo-kali s03 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s03 -->
+```text
+$ bash solves/s03_affine.sh
+a=17 b=8 -> FLAG{two_letters_fix_the_line}
+[+] FLAG: FLAG{two_letters_fix_the_line}
+```
+<!-- END demo-kali-output s03 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

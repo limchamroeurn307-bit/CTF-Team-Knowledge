@@ -1,0 +1,8 @@
+[*] stats as user: {"error":"admin only"}
+{"email":"p@x","role":"user","username":"player"}
+
+{"email":"p@x","role":"admin","username":"player"}
+
+{"flag":"FLAG{mass_assignment_promoted_me}"}
+
+[+] FLAG: FLAG{mass_assignment_promoted_me}

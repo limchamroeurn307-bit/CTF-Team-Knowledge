@@ -1,0 +1,4 @@
+{{7*7}} -> Hello 49!
+{{7*'7'}} -> Hello 7777777!
+FLAG{jinja_globals_lead_to_os}
+[+] FLAG: FLAG{jinja_globals_lead_to_os}

@@ -8,10 +8,10 @@
     packed-refs          -> 200
     refs/heads/main      -> 404
     objects/info/packs   -> 200
-    packs listed: ['pack-9bd6f45d497ff1f46991f0b78dd44a2f05ac2ed3.pack']
+    packs listed: ['pack-ed7946d7bde881b200ff76cd5f522703fdd71459.pack']
 [*] Repository rebuilt. Read the history
-    git log: 7b5699f move API key to environment
-6afefd3 initial deploy
+    git log: a2db822 move API key to environment
+7f5606e initial deploy
     settings.py history: --- a/settings.py
 +++ b/settings.py
 -API_KEY = 'FLAG{git_history_never_forgets}'

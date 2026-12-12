@@ -94,6 +94,37 @@ message: 70 76 65 71 123 | \u006e\u006f\u0072\u006d\u0061\u006c\u0069\u007a | ï½
 
 **Why it works:** each representation needs its own decoder; NFKC turns fullwidth letters into ASCII.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s11 -->
+_File: `challenges/cryptography/scripts/lab/solves/s11_unicode.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 11 Mixed representations on Kali: printf for decimal and \u escapes, uconv (ICU) for fullwidth -> ASCII.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+IFS='|' read -r p1 p2 p3 p4 < ../public/11/message.txt
+a=$(for n in $p1; do printf "\\x$(printf %x "$n")"; done)                   # decimal ASCII codes
+b=$(printf '%b' "$(echo $p2)")                                               # \uXXXX escapes
+c=$(echo $p3 | uconv -x Any-NFKC)                                            # fullwidth letters -> ASCII
+d=$(printf "\\x$(printf %x $(echo $p4))")
+echo "[*] parts: $a | $b | $c | $d"
+echo "[+] FLAG: $a$b$c$d"
+```
+<!-- END demo-kali s11 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s11 -->
+```text
+$ bash solves/s11_unicode.sh
+[*] parts: FLAG{ | normaliz | e_before_you_read | }
+[+] FLAG: FLAG{normalize_before_you_read}
+```
+<!-- END demo-kali-output s11 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

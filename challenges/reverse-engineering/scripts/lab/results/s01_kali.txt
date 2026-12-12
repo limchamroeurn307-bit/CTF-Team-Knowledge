@@ -1,0 +1,11 @@
+./crackme: ELF 64-bit LSB pie executable, x86-64
+/lib64/ld-linux-x86-64.so.2
+libc.so.6
+icnhT\[]FAH\p[JCCp[GJp_N\\X@]KRPassword: 
+hunter2_is_not_secure
+Wrong password.
+crtstuff.c
+[*] ltrace: the second strcmp argument is the password
+crackme->strcmp("test", "hunter2_is_not_secure") = 12
+Password: FLAG{strings_tell_the_password}
+[+] FLAG: FLAG{strings_tell_the_password}

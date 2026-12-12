@@ -1,0 +1,4 @@
+[*] key stream from the header: d39f5c76d4c44ae45a2567f0d39f5c76   (repeats after 12 bytes)
+/tmp/c07.png: PNG image data, 64 x 64, 8-bit/color RGB, non-interlaced
+FLAG{png_header_gives_the_key}
+[+] FLAG: FLAG{png_header_gives_the_key}

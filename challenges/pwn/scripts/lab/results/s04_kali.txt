@@ -1,0 +1,6 @@
+    %8$p = 0x7265707b47414c46 -> FLAG{per
+    %9$p = 0x725f705f746e6563 -> cent_p_r
+    %10$p = 0x6568745f73646165 -> eads_the
+    %11$p = 0xa7d6b636174735f -> _stack}
+[*] joined: FLAG{percent_p_reads_the_stack}
+[+] FLAG: FLAG{percent_p_reads_the_stack}

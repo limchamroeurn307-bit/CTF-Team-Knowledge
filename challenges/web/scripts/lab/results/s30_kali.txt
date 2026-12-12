@@ -1,0 +1,5 @@
+[*] sequential: {"balance":10} / {"error":"already redeemed"}
+     10 200
+{"flag":"FLAG{check_then_act_is_racy}"}
+
+[+] FLAG: FLAG{check_then_act_is_racy}

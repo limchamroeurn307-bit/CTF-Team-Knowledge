@@ -1,0 +1,7 @@
+{"error":"character ';' not allowed"}
+
+{"output":"uid=0(root) gid=0(root) groups=0(root)\n"}
+
+{"output":"FLAG{newline_is_a_command_separator}\n"}
+
+[+] FLAG: FLAG{newline_is_a_command_separator}

@@ -1,0 +1,6 @@
+"==wZ1JWZk9Cbh5mclRnbp9SawF2L","X-Debug-Key"
+[*] endpoint: /api/internal/debug, header: X-Debug-Key
+[*] key: dbg-2026
+{"debug":true,"flag":"FLAG{client_side_secrets_are_public}"}
+
+[+] FLAG: FLAG{client_side_secrets_are_public}

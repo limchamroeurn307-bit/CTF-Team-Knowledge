@@ -1,0 +1,9 @@
+0000000000002010 R expected
+000000000000202c R key
+[*] key bytes: 4b337921 (K3y!)
+[*] expected XOR key: FLAG{xor_is_its_own_inverse}Ku@,	Y!
+Flag: Correct!
+[+] FLAG: FLAG{xor_is_its_own_inverse}
+
+[stderr]
+s02_xor_check.sh: line 10: warning: command substitution: ignored null byte in input

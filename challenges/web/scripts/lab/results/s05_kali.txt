@@ -1,0 +1,6 @@
+/api/v1/products
+/api/v1/status
+{"status":"ok","supported_versions":["v1","v2-beta"]}
+[*] /api/v2-beta/products
+[*] /api/v2-beta/admin/export
+[+] FLAG: FLAG{undocumented_is_not_unreachable}

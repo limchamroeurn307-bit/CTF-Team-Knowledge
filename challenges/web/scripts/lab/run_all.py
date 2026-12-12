@@ -4,9 +4,10 @@
     python3 run_all.py            # all demos
     python3 run_all.py 08 27      # selected demos
     python3 run_all.py --serve    # practice mode: start every service and wait (Ctrl+C to stop)
+    python3 run_all.py --kali-only  # only the Kali terminal solves (solves/sNN_*.sh)
 
 Writes:
-    results/sNN.txt   verbatim output of each solve (quoted in the knowledge chapters)
+    results/sNN.txt   verbatim output of each Python solve; results/sNN_kali.txt of each terminal solve
     RESULTS.md        pass/fail table with date and environment
 """
 import os
@@ -33,6 +34,10 @@ SERVICES = [
     ("php", ["php", "-d", "allow_url_include=1", "-S", "127.0.0.1:5007", "-t", "php",
              "php/router.php"], 5007, {}),
 ]
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared" / "scripts"))
+from lab_runner import run_kali, kali_table  # noqa: E402
 
 
 def port_open(port):
@@ -72,7 +77,8 @@ def main():
 
         rows = []
         (LAB / "results").mkdir(exist_ok=True)
-        for script in sorted((LAB / "solves").glob("s[0-9][0-9]_*.py")):
+        kali_only = "--kali-only" in sys.argv
+        for script in [] if kali_only else sorted((LAB / "solves").glob("s[0-9][0-9]_*.py")):
             num = script.name[1:3]
             if wanted and num not in wanted:
                 continue
@@ -84,6 +90,7 @@ def main():
             ok = f"[+] FLAG: {FLAGS[num]}" in p.stdout
             rows.append((num, script.name, ok, time.time() - t0))
             print(f"{'PASS' if ok else 'FAIL'}  {script.name:28} {time.time() - t0:5.1f}s")
+        krows = run_kali(LAB, FLAGS, wanted)
     finally:
         for p in procs:
             p.terminate()
@@ -93,7 +100,7 @@ def main():
             except subprocess.TimeoutExpired:
                 p.kill()
 
-    if not wanted:
+    if not wanted and rows:
         passed = sum(r[2] for r in rows)
         lines = ["# Web Lab Verification Results", "",
                  f"- Run: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
@@ -102,9 +109,11 @@ def main():
                  "| # | Solve script | Result | Seconds | Output |", "|---|---|---|---|---|"]
         lines += [f"| {n} | `solves/{s}` | {'PASS' if ok else 'FAIL'} | {t:.1f} | "
                   f"[results/s{n}.txt](results/s{n}.txt) |" for n, s, ok, t in rows]
+        lines += kali_table(krows)
         (LAB / "RESULTS.md").write_text("\n".join(lines) + "\n")
-        print(f"{passed}/{len(rows)} passed; wrote RESULTS.md")
-    return 0 if all(r[2] for r in rows) else 1
+        print(f"{passed}/{len(rows)} passed, kali {sum(r[2] for r in krows)}/{len(krows)}; wrote RESULTS.md")
+    allrows = rows + krows
+    return 0 if allrows and all(r[2] for r in allrows) else 1
 
 
 if __name__ == "__main__":

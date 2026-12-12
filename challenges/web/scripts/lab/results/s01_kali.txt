@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /staging-portal-7f3a/
+Disallow: /cgi-bin/
+Sitemap: http://localhost:5000/sitemap.xml
+/staging-portal-7f3a/ -> 200
+/cgi-bin/ -> 404
+[+] FLAG: FLAG{robots_txt_is_a_map_not_a_lock}
+
+[stderr]
+<internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require': cannot load such file -- whatweb (LoadError)
+	from <internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require'
+	from /usr/bin/whatweb:37:in `<main>'

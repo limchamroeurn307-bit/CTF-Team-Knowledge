@@ -100,6 +100,42 @@ $ python3 solves/s08_sqlite_history.py
 
 **Why it works:** the `urls` table keeps the full URL; the parameter is base64url (no padding).
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s08 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s08_sqlite_history.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 08 Chrome History from a Kali terminal: sqlite3 on a copy, convert Chrome time in SQL, base64 -d the odd parameter.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+W=$(mktemp -d); cp ../public/08/History $W/; cd $W
+sqlite3 History '.tables'
+sqlite3 -separator ' | ' History "SELECT datetime(last_visit_time/1000000 - 11644473600, 'unixepoch'), visit_count, url FROM urls ORDER BY last_visit_time;"
+note=$(sqlite3 History "SELECT url FROM urls WHERE url LIKE '%note=%';" | sed 's/.*note=//')
+pad=$(( (4 - ${#note} % 4) % 4 )); [ $pad -gt 0 ] && note+=$(printf '=%.0s' $(seq $pad))
+echo "$note" | tr -- '-_' '+/' | base64 -d | tee /tmp/f08; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f08 | head -1)"
+```
+<!-- END demo-kali s08 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s08 -->
+```text
+$ bash solves/s08_sqlite_history.sh
+urls    visits
+2026-02-19 18:41:00 | 1 | https://www.google.com/search?q=how+to+hide+files
+2026-02-19 18:42:00 | 3 | https://news.lab/today
+2026-02-19 18:43:00 | 1 | https://paste.lab/view?id=7f3a&note=RkxBR3ticm93c2Vyc19rZWVwX2FfZGlhcnl9
+2026-02-19 18:44:00 | 9 | https://mail.lab/inbox
+FLAG{browsers_keep_a_diary}
+[+] FLAG: FLAG{browsers_keep_a_diary}
+```
+<!-- END demo-kali-output s08 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

@@ -23,3 +23,5 @@ Typical order: `pwn_triage.py` → `find_offset.py` → `exploit_template.py` �
 
 ## Local lab
 [`lab/`](lab/): 8 vulnerable C programs (`src/`), compiled by `build.py` with the right protections, exploited by `solves/` (verified: [lab/RESULTS.md](lab/RESULTS.md)). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+
+**Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

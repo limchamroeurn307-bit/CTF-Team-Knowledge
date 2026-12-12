@@ -1,0 +1,3 @@
+[*] characters used: +-.
+FLAG{plus_minus_brackets_and_dots}
+[+] FLAG: FLAG{plus_minus_brackets_and_dots}

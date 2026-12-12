@@ -1,0 +1,4 @@
+0x47414c46 0x74696c7b 0x5f656c74 0x69646e65 0x775f6e61 0x7364726f 0x0000007d
+[*] naive decode: GALFtil{_eltidnew_nasdro}
+[*] per-word byte swap: FLAG{little_endian_words}
+[+] FLAG: FLAG{little_endian_words}

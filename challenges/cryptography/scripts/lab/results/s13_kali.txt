@@ -1,0 +1,2 @@
+key 0x9a: Message for the team: FLAG{one_byte_two_hundred_fifty_six_tries}
+[+] FLAG: FLAG{one_byte_two_hundred_fifty_six_tries}

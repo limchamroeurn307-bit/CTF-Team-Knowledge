@@ -101,6 +101,43 @@ start: b'GMZWENZTGM3DMNZTGY3TANZRGM2TGZRWMM2DENJWGQ3TOMJSGMZDSNDCGZRD'
 
 **Why it works:** hex decoding failed until the string was reversed (it began with a valid byte only when read backwards); zlib was recognised by its `78 da` header.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s01 -->
+_File: `challenges/misc/scripts/lab/solves/s01_encoding_chain.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 01 Encoding chain from a Kali terminal: base32 -d -> rev -> xxd -r -p -> base85 -> zlib -> tr (ROT13).
+# coreutils has no RFC1924 base85 / raw zlib decoder, so those two steps are python3 one-liners
+# (CyberChef recipe equivalent: From Base32, Reverse, From Hex, From Base85, Zlib Inflate, ROT13).
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+M=../public/01/message.txt
+base32 -d $M | head -c 40; echo " ..."
+base32 -d $M | rev | xxd -r -p > /tmp/m01.b85
+head -c 40 /tmp/m01.b85; echo " ..."
+python3 -c "import base64,sys,zlib; sys.stdout.write(zlib.decompress(base64.b85decode(open('/tmp/m01.b85','rb').read())).decode())" > /tmp/m01.rot
+cat /tmp/m01.rot; echo
+tr 'A-Za-z' 'N-ZA-Mn-za-m' < /tmp/m01.rot | tee /tmp/m01; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/m01 | head -1)"
+```
+<!-- END demo-kali s01 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s01 -->
+```text
+$ bash solves/s01_encoding_chain.sh
+33b733667367071353f6c4256477123294b6b344 ...
+c-jk&^b4s@E-I>wPf9F`uguFSN{!D;kI#!wFRLo5 ...
+SYNT{crry_bar_ynlre_ng_n_gvzr}
+FLAG{peel_one_layer_at_a_time}
+[+] FLAG: FLAG{peel_one_layer_at_a_time}
+```
+<!-- END demo-kali-output s01 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

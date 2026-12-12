@@ -25,7 +25,9 @@ Folders are created when their first guide or challenge is added.
 ```bash
 git clone https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge && cd CTF-Team-Knowledge
 pip install -r requirements.txt                       # Python packages for all scripts and labs
-sudo apt install gcc gdb binutils upx-ucl tshark libimage-exiftool-perl foremost zip unzip libzbar0 sqlite3 xxd git
+sudo apt install gcc gdb binutils upx-ucl tshark libimage-exiftool-perl foremost zip unzip libzbar0 zbar-tools sqlite3 xxd git \
+     ltrace checksec ncat jq ffuf sqlmap hashcat fcrackzip imagemagick beef      # Kali already ships most of these
+pip install xortool ROPgadget                          # if not already on Kali
 python3 challenges/shared/scripts/tests/run_tests.py --lab challenges/web/scripts/lab   # test every team script
 python3 challenges/<category>/scripts/lab/run_all.py            # verify a category lab (all must PASS)
 python3 challenges/<category>/scripts/lab/run_all.py --serve    # practise: build the challenge files / start services
@@ -56,6 +58,8 @@ Every category's `scripts/README.md` starts with a **"Pick the right script"** t
 4. **Know when to stop:** if a script says "nothing found", switch method (the guide's *If that fails* list) instead of re-running it with random options.
 5. **Only run challenge binaries in a VM** (`gdb_peek.py`, `find_offset.py --cyclic` and the RE/PWN labs execute programs).
 6. **Practise on the labs:** each `scripts/lab/EXERCISES.md` is solvable with that category's scripts; it's the fastest way to learn which script fits which task.
+
+**Kali terminal solutions:** every lab-backed worked example also shows the same solve as a Kali terminal session (`scripts/lab/solves/sNN_*.sh`: curl, sqlmap, ffuf, tshark, exiftool, gdb, ltrace, ROPgadget, hashcat, xortool, coreutils…). They are run and checked by `run_all.py` like the Python solves.
 
 ## New challenge: checklist
 1. Classify the category and exact type; search KNOWLEDGE_INDEX and `challenges/` for an existing record.

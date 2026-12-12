@@ -1,0 +1,6 @@
+letters: 505   IC: 0.0424 (English 0.066, random 0.038)   top letters: RELNGXFY
+guess: flat frequencies -> polyalphabetic: try `vigenere` (or not a classical cipher)
+  key length  7: avg IC 0.0654  <-
+  key length 14: avg IC 0.0625  <-
+key length 7, key: LANTERN
+[+] FLAG: FLAG{kasiski_found_the_period}

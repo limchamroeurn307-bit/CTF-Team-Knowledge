@@ -1,0 +1,5 @@
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Credentials: true
+{"bot":"visited"}
+"{\"api_key\":\"FLAG{reflected_origin_with_credentials}\",\"user\":\"admin\"}\n"
+[+] FLAG: FLAG{reflected_origin_with_credentials}

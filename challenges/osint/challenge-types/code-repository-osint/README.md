@@ -94,6 +94,42 @@ $ python3 solves/s02_git_identity.py
 
 **Why it works:** the leaked identity edits the same file minutes between two `nightowl` commits, which links them. In a real case, look for more corroboration before concluding.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s02 -->
+_File: `challenges/osint/scripts/lab/solves/s02_git_identity.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 02 Commit metadata from a Kali terminal: every author identity with counts, then the odd one in context.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/02/tool-repo
+git log --all --format='%an <%ae>' | sort | uniq -c | sort -rn
+git log --all --format='%h %ad %an <%ae> %s' --date=iso --reverse -- README.md scan.py
+name=$(git log --all --format='%an' | grep -v nightowl | head -1)
+echo "[*] the only non-pseudonymous identity, editing the same files minutes before 'nightowl': $name"
+echo "[+] FLAG: FLAG{$(tr 'A-Z ' 'a-z_' <<<"$name")}"
+```
+<!-- END demo-kali s02 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s02 -->
+```text
+$ bash solves/s02_git_identity.sh
+3 nightowl <nightowl@users.noreply.example>
+      1 Dara Keo <dara.keo.dev@mail.example>
+7b9559d 2026-01-03 22:10:00 +0700 nightowl <nightowl@users.noreply.example> initial scanner
+5c0f049 2026-01-04 23:40:00 +0700 nightowl <nightowl@users.noreply.example> add ports
+933d693 2026-01-05 08:02:00 +0700 Dara Keo <dara.keo.dev@mail.example> fix typo
+be450f6 2026-01-05 08:15:00 +0700 nightowl <nightowl@users.noreply.example> cleanup
+[*] the only non-pseudonymous identity, editing the same files minutes before 'nightowl': Dara Keo
+[+] FLAG: FLAG{dara_keo}
+```
+<!-- END demo-kali-output s02 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

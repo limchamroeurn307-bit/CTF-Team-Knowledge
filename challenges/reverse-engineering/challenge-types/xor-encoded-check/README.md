@@ -96,6 +96,48 @@ $ python3 solves/s02_xor_check.py
 
 **Why it works:** XORing the stored array with the same key undoes the XOR, giving the required input.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s02 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s02_xor_check.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 02 XOR check from a Kali terminal: dump the `expected` and `key` arrays with gdb (no run needed), XOR them with perl.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/02
+nm ./crackme | grep -E ' (expected|key)$'
+exp=$(gdb -q -batch -ex 'x/40xb &expected' ./crackme | grep -o '0x[0-9a-f]\{2\}\b' | tr -d '\n' | sed 's/0x//g')
+key=$(gdb -q -batch -ex 'x/4xb &key' ./crackme | grep -o '0x[0-9a-f]\{2\}\b' | tr -d '\n' | sed 's/0x//g')
+echo "[*] key bytes: $key ($(echo $key | xxd -r -p))"
+out=$(perl -e '@e = map hex, unpack "(A2)*", $ARGV[0]; @k = map hex, unpack "(A2)*", $ARGV[1];
+               print join "", map chr($e[$_] ^ $k[$_ % 4]), 0..$#e' "$exp" "$key")
+echo "[*] expected XOR key: $out"
+flag=$(grep -ao 'FLAG{[^}]*}' <<<"$out" | head -1)
+echo "$flag" | ./crackme
+echo "[+] FLAG: $flag"
+```
+<!-- END demo-kali s02 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s02 -->
+```text
+$ bash solves/s02_xor_check.sh
+0000000000002010 R expected
+000000000000202c R key
+[*] key bytes: 4b337921 (K3y!)
+[*] expected XOR key: FLAG{xor_is_its_own_inverse}Ku@,	Y!
+Flag: Correct!
+[+] FLAG: FLAG{xor_is_its_own_inverse}
+
+[stderr]
+s02_xor_check.sh: line 10: warning: command substitution: ignored null byte in input
+```
+<!-- END demo-kali-output s02 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

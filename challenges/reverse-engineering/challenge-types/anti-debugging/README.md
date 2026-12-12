@@ -112,6 +112,46 @@ $ python3 solves/s06_antidebug.py
 
 **Why it works:** replacing `jne` with `jmp` always takes the 'not traced' path, so the patched copy runs under gdb and the decoded flag is visible as strcmp's second argument.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s06 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s06_antidebug.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 06 Anti-debugging from a Kali terminal: see the check fail under ltrace, patch jne->jmp with dd,
+# then read strcmp's second argument with ltrace on the patched copy.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/06
+echo AAAA | ltrace ./crackme 2>&1 | grep -E 'ptrace|Debugger' | head -2
+line=$(objdump -d -M intel ./crackme | grep -A2 'call.*<ptrace@plt>' | grep -E '\sjne\s')
+echo "[*] check: $line"
+off=$(( 0x$(awk -F: '{gsub(/ /,"",$1); print $1}' <<<"$line") ))
+byte=$(xxd -s $off -l 1 -p ./crackme)
+echo "[*] byte at file offset $off = $byte (75 = short jne); patch to eb (short jmp)"
+cp ./crackme /tmp/r06.patched
+printf '\xeb' | dd of=/tmp/r06.patched bs=1 seek=$off conv=notrunc status=none
+echo AAAA | ltrace -s 64 -e strcmp /tmp/r06.patched 2>&1 | grep strcmp | tee /tmp/r06
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/r06 | head -1)"
+```
+<!-- END demo-kali s06 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s06 -->
+```text
+$ bash solves/s06_antidebug.sh
+ptrace(0, 0, 0, 0)                               = -1
+puts("Debugger detected. Bye.")                  = 24
+[*] check:     1269:	75 19                	jne    1284 <main+0x5b>
+[*] byte at file offset 4713 = 75 (75 = short jne); patch to eb (short jmp)
+r06.patched->strcmp("AAAA", "FLAG{ptrace_says_nobody_is_watching}") = -5
+[+] FLAG: FLAG{ptrace_says_nobody_is_watching}
+```
+<!-- END demo-kali-output s06 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

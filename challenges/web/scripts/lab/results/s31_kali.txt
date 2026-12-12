@@ -1,0 +1,5 @@
+[*] before: {"error":"admins only"}
+{"error":"isAdmin cannot be set by users"}   <- direct property
+{"profile":{"name":"guest"}}   <- polluted prototype
+{"flag":"FLAG{proto_poisoned_every_object}"}
+[+] FLAG: FLAG{proto_poisoned_every_object}

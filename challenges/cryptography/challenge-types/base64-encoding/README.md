@@ -99,6 +99,39 @@ input length: 9856
 
 **Why it works:** each layer is detected by its alphabet; padding is repaired before decoding.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s08 -->
+_File: `challenges/cryptography/scripts/lab/solves/s08_base64.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 08 Nested base64 on Kali: loop base64 -d (fixing URL-safe characters and padding) until the flag appears.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+d=$(tr -d '\n' < ../public/08/blob.txt)
+i=0
+while ! grep -q 'FLAG{' <<<"$d"; do
+  d=$(tr -- '-_' '+/' <<<"$d")                           # URL-safe -> standard alphabet
+  while (( ${#d} % 4 )); do d+="="; done                 # restore padding
+  d=$(base64 -d <<<"$d"); i=$((i+1))
+done
+echo "[*] layers: $i"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$d" | head -1)"
+```
+<!-- END demo-kali s08 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s08 -->
+```text
+$ bash solves/s08_base64.sh
+[*] layers: 20
+[+] FLAG: FLAG{twenty_layers_of_base64}
+```
+<!-- END demo-kali-output s08 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

@@ -6,7 +6,8 @@ Checks every Markdown file (except lab result logs):
   2. ```python blocks compile (syntax only; snippets may use placeholder names)
   3. layout: challenges/<category>/{challenge-types,tools,scripts}; every type folder has a README.md
      guide with the required sections in order; every challenge folder has a writeup.md
-  4. worked examples are identical to the lab code and recorded output (sync_demos.py --check)
+  4. worked examples (Python and Kali terminal solves) are identical to the lab code and recorded output
+     (sync_demos.py --check), and every lab-backed guide has a Kali terminal solution
   5. every lab with a RESULTS.md has 100% PASS (or is listed as in-progress below)
 Exit code 1 on any problem.
 """
@@ -94,6 +95,8 @@ for cat in (ROOT / "challenges").iterdir():
         heads = [h for h in REQUIRED if not re.search("^" + re.escape(h), text, re.M)]
         if heads:
             problems.append(f"{rel}: missing sections {heads}")
+        if "<!-- BEGIN demo-output" in text and "<!-- BEGIN demo-kali " not in text:
+            problems.append(f"{rel}: lab-backed worked example without a Kali terminal solution")
         pos = [text.find("\n" + h) for h in REQUIRED if h not in heads]
         if pos != sorted(pos):
             problems.append(f"{rel}: sections out of order")
@@ -114,7 +117,10 @@ for res in (ROOT / "challenges").glob("*/scripts/lab/RESULTS.md"):
     name = res.parents[2].name + " lab"
     if m and m.group(1) != m.group(2) and name not in IN_PROGRESS_LABS:
         problems.append(f"{name}: only {m.group(1)}/{m.group(2)} PASS")
-    print(f"lab {name}: {m.group(1)}/{m.group(2)} PASS" if m else f"lab {name}: no summary")
+    k = re.search(r"\*\*(\d+)/(\d+) terminal solves", res.read_text())
+    if k and k.group(1) != k.group(2) and name not in IN_PROGRESS_LABS:
+        problems.append(f"{name}: only {k.group(1)}/{k.group(2)} Kali terminal solves PASS")
+    print(f"lab {name}: {m.group(1)}/{m.group(2)} PASS" + (f", kali {k.group(1)}/{k.group(2)}" if k else "") if m else f"lab {name}: no summary")
 
 print("checked {files} md files, {links} links ({anchors} anchors), {py} python blocks, {types} type guides".format(**counts))
 for p in problems:

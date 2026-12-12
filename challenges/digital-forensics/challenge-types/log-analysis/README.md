@@ -94,6 +94,41 @@ $ python3 solves/s09_log_analysis.py
 
 **Why it works:** pivoting on the IP with most failures leads to the compromised account; its sudo line contains a base64 command that writes the flag.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s09 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s09_log_analysis.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 09 auth.log from a Kali terminal: count failures per IP, pivot on the top IP, read its sudo command, base64 -d.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+L=../public/09/auth.log
+grep 'Failed password' $L | grep -oP 'from \K\S+' | sort | uniq -c | sort -rn | head -3
+ip=$(grep 'Failed password' $L | grep -oP 'from \K\S+' | sort | uniq -c | sort -rn | awk 'NR==1{print $2}')
+grep "Accepted" $L | grep "$ip"
+user=$(grep "Accepted" $L | grep "$ip" | grep -oP 'for \K\S+' | head -1)
+grep "sudo:.* $user :" $L
+grep "sudo:.* $user :" $L | grep -oP 'echo \K\S+(?= \| base64 -d)' | base64 -d | tee /tmp/f09; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f09 | head -1)"
+```
+<!-- END demo-kali s09 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s09 -->
+```text
+$ bash solves/s09_log_analysis.sh
+60 203.0.113.77
+Mar 14 09:30:54 web01 sshd[4242]: Accepted password for ubuntu from 203.0.113.77 port 51515 ssh2
+Mar 14 09:31:02 web01 sudo:   ubuntu : TTY=pts/1 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/bin/bash -c echo ZWNobyBGTEFHe3RoZV9sb2dzX3Nhd190aGVfYXR0YWNrZXJ9ID4gL3RtcC8ueA== | base64 -d | sh
+echo FLAG{the_logs_saw_the_attacker} > /tmp/.x
+[+] FLAG: FLAG{the_logs_saw_the_attacker}
+```
+<!-- END demo-kali-output s09 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

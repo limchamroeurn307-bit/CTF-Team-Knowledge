@@ -1,0 +1,3 @@
+[*] cookie: eyJ1c2VyIjogImd1ZXN0IiwgImlzX2FkbWluIjogZmFsc2V9 -> {"user": "guest", "is_admin": false}
+Welcome admin guest: FLAG{unsigned_cookies_are_suggestions}
+[+] FLAG: FLAG{unsigned_cookies_are_suggestions}

@@ -1,0 +1,6 @@
+./chall: ELF 64-bit LSB executable, x86-64
+[*] offset 56; generating the chain
+    76 gadgets/values in the generated chain
+ROP me if you can:
+FLAG{gadgets_all_the_way_down}
+[+] FLAG: FLAG{gadgets_all_the_way_down}

@@ -92,6 +92,45 @@ DB_PASS=${DB_PASS}
 
 **Why it works:** the commit *add config* introduced the real value and *remove hard-coded password* only replaced it; `git log -p` shows both versions.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s10 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s10_git_history.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 10 Git history from a Kali terminal: log of all branches, then the patches that touched config.env.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+W=$(mktemp -d); cp -r ../public/10/repo $W/; cd $W/repo
+cat config.env
+git log --oneline --all
+git log -p --all -- config.env | grep -E '^(commit|[-+]DB_PASS)' | tee /tmp/f10
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f10 | head -1)"
+```
+<!-- END demo-kali s10 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s10 -->
+```text
+$ bash solves/s10_git_history.sh
+DB_USER=app
+DB_PASS=${DB_PASS}
+1d41dd5 docs
+cb4fad4 remove hard-coded password
+43a5de6 add config
+338c6d1 initial app
+commit cb4fad49dc2bb7bd13f16e6baa57ece7a9e7ec13
+-DB_PASS=FLAG{git_never_forgets}
++DB_PASS=${DB_PASS}
+commit 43a5de636846bfa63154fff4f6f764897cf22b34
++DB_PASS=FLAG{git_never_forgets}
+[+] FLAG: FLAG{git_never_forgets}
+```
+<!-- END demo-kali-output s10 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

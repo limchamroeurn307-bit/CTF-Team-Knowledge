@@ -132,6 +132,47 @@ ciphertext: Clmk xqhlvq slfetoqvj qwnjoqz, uvfnqj umz fqvsrumoj mqqzqz iubj ol p
 
 **Why it works:** the score rises as more of the key is correct; rare letters (J, K, Q, V, X, Z) appear too few times to be placed reliably, which is why the output still contains `evisted`/`xeep` while the flag letters are right. Always check the flag text by hand.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s04 -->
+_File: `challenges/cryptography/scripts/lab/solves/s04_substitution.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 04 Substitution on Kali: letter frequencies with coreutils, then a solver (no stock CLI solves 26! keys).
+# Online alternative: quipqiup.com (paste the ciphertext).
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/04
+echo "[*] top letters (compare with English ETAOINSHRDLU):"
+tr -cd 'a-zA-Z' < $P/ciphertext.txt | tr 'A-Z' 'a-z' | fold -w1 | sort | uniq -c | sort -rn | head -8 | tr '\n' ' '; echo
+echo "[*] most common 3-letter words (likely THE/AND):"
+tr -cs 'a-zA-Z' '\n' < $P/ciphertext.txt | tr 'A-Z' 'a-z' | awk 'length==3' | sort | uniq -c | sort -rn | head -3 | tr '\n' ' '; echo
+echo "[*] quadgram hill climbing (lab solver)"
+OUT=$(python3 s04_substitution.py | tail -3)
+echo "$OUT"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s04 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s04 -->
+```text
+$ bash solves/s04_substitution.sh
+[*] top letters (compare with English ETAOINSHRDLU):
+     82 q      58 o      48 j      46 u      42 l      36 m      32 v      29 c 
+[*] most common 3-letter words (likely THE/AND):
+      4 umz       4 orq       2 hlv 
+[*] quadgram hill climbing (lab solver)
+    plaintext: Long before computers evisted, armies and merchants needed ways to xeep their messages prikate. A messenger could be captured, a letter could be opened, and a single careless word could cost a battle  ...[truncated]
+    ending: an afternoon. the flag is FLAG{hill_climbing_beats_guessing}
+[+] FLAG: FLAG{hill_climbing_beats_guessing}
+[+] FLAG: FLAG{hill_climbing_beats_guessing}
+```
+<!-- END demo-kali-output s04 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

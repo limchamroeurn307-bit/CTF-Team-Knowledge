@@ -84,6 +84,43 @@ $ python3 solves/s05_zero_width.py
 
 **Why it works:** two zero-width characters stand for 0 and 1; 8 of them per byte give the flag.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s05 -->
+_File: `challenges/misc/scripts/lab/solves/s05_zero_width.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 05 Zero-width characters from a Kali terminal: show them with grep -P / xxd, map U+200B/U+200C to bits with perl.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+N=../public/05/note.txt
+echo "[*] bytes: $(wc -c < $N), visible characters: $(perl -CSD -pe 's/[\x{200b}\x{200c}]//g' $N | wc -m)"
+grep -obP '\x{200b}|\x{200c}' $N | head -2
+xxd $N | sed -n 2p
+perl -CSD -ne 'print map { $_ eq "\x{200b}" ? 0 : 1 } /([\x{200b}\x{200c}])/g' $N > /tmp/m05.bits
+echo "[*] $(wc -c < /tmp/m05.bits) bits"
+perl -ne 'print pack("B*", $_)' /tmp/m05.bits | tee /tmp/m05; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/m05 | head -1)"
+```
+<!-- END demo-kali s05 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s05 -->
+```text
+$ bash solves/s05_zero_width.sh
+[*] bytes: 810, visible characters: 90
+20:​
+23:‌
+00000010: 6e67 2074 e280 8be2 808c e280 8be2 808b  ng t............
+[*] 240 bits
+FLAG{invisible_ink_in_unicode}
+[+] FLAG: FLAG{invisible_ink_in_unicode}
+```
+<!-- END demo-kali-output s05 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

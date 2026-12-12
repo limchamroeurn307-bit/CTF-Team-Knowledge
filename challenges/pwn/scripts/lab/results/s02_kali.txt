@@ -1,0 +1,5 @@
+Username: role = 0x00c0ffee
+Welcome, admin.
+FLAG{neighbours_share_memory}
+
+[+] FLAG: FLAG{neighbours_share_memory}

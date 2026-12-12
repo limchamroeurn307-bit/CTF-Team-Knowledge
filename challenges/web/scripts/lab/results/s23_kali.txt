@@ -1,0 +1,9 @@
+[*] cookie starts with gASVNQAA (gASV = pickle protocol 4)
+usage: pickletools.py [-h] [-o OUTPUT] [-m] [-l INDENTLEVEL] [-a]
+                      [-p PREAMBLE] [-t] [-v]
+                      [pickle_file ...]
+
+disassemble one or more pickle files
+
+FLAG{pickle_reduce_runs_code}
+[+] FLAG: FLAG{pickle_reduce_runs_code}

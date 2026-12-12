@@ -1,0 +1,12 @@
+evidence.dat: data
+00000000: 0000 0000 1400 0000 0800 404b 6e5c cd8e  ..........@Kn\..
+00000010: 40f3 3500 0000 3300 0000 0e00 0000 6e6f  @.5...3.......no
+[*] 'notes/flag.txt' + version/method fields = a ZIP whose PK\x03\x04 header was zeroed
+[*] central directory signature PK 01 02 still present
+0000009d: 0000 0000                                ....
+evidence.dat: Zip archive data, at least v2.0 to extract, compression method=deflate
+Archive:  evidence.dat
+  inflating: notes/flag.txt          
+Recovered evidence note
+FLAG{magic_bytes_dont_lie}
+[+] FLAG: FLAG{magic_bytes_dont_lie}

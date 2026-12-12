@@ -1,0 +1,8 @@
+2:@app.get("/review/flag")
+3:def flag():
+4:    token = request.args.get("token", "")
+5:    # Compare only as many characters as the user sent (to "support short tokens")
+6:    if REVIEW_SECRET.startswith(token):
+7:        return FLAG
+FLAG{empty_prefix_matches_everything}
+[+] FLAG: FLAG{empty_prefix_matches_everything}

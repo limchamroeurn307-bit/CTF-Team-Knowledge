@@ -83,6 +83,37 @@ words: 0x47414c46 0x74696c7b 0x5f656c74 0x69646e65 ...
 
 **Why it works:** each 32-bit word must be converted back to bytes in little-endian order.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s09 -->
+_File: `challenges/cryptography/scripts/lab/solves/s09_hex_endianness.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 09 Little-endian hex words on Kali: reverse the 4 bytes of each 32-bit word, then xxd -r -p.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cat ../public/09/dump.txt
+echo "[*] naive decode: $(tr -d ' ' < ../public/09/dump.txt | sed 's/0x//g' | xxd -r -p | tr -d '\0')"
+OUT=$(for w in $(cat ../public/09/dump.txt); do echo "${w#0x}" | sed 's/../& /g' | awk '{print $4 $3 $2 $1}'; done | xxd -r -p | tr -d '\0')
+echo "[*] per-word byte swap: $OUT"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s09 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s09 -->
+```text
+$ bash solves/s09_hex_endianness.sh
+0x47414c46 0x74696c7b 0x5f656c74 0x69646e65 0x775f6e61 0x7364726f 0x0000007d
+[*] naive decode: GALFtil{_eltidnew_nasdro}
+[*] per-word byte swap: FLAG{little_endian_words}
+[+] FLAG: FLAG{little_endian_words}
+```
+<!-- END demo-kali-output s09 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

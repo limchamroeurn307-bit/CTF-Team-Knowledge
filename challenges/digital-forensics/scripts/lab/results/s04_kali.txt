@@ -1,0 +1,7 @@
+[*] size 8116
+[*] first FF D9 (JPEG end) at 7948
+[*] ZIP local header at 7950
+Archive:  tail.zip
+  inflating: secret/flag.txt         
+FLAG{there_is_a_zip_after_the_jpeg}
+[+] FLAG: FLAG{there_is_a_zip_after_the_jpeg}

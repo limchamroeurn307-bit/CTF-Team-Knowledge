@@ -1,0 +1,4 @@
+[*] offset 72, win 0x00000000004013a8
+FLAG{minus_one_is_very_large}
+
+[+] FLAG: FLAG{minus_one_is_very_large}

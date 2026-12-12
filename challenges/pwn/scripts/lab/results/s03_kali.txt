@@ -1,0 +1,9 @@
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled on new kernels
+    PIE:        No PIE (0x400000)
+    Stack:      Executable
+[*] shellcode: 51 bytes
+    Buffer is at 0x7ffda74a45c0
+Send your payload: FLAG{your_code_on_their_stack}
+[+] FLAG: FLAG{your_code_on_their_stack}

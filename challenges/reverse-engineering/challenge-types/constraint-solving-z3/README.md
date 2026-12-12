@@ -179,6 +179,54 @@ constraints: 52
 
 **Why it works:** each line becomes one z3 equation; together they pin down every character, and z3 finds that assignment in under a second.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s04 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s04_constraints.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 04 Constraint solving from a Kali terminal: grep the conditions out of the decompiled check and feed them to z3.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/04
+n=$(grep -oP 'strlen\(in\) != \K[0-9]+' 04_constraints.c)
+grep -c 'return 0;' 04_constraints.c | xargs echo "[*] constraints:"
+grep -oP 'if \(\K.+(?=\) return 0;)' 04_constraints.c | sed 's/ != / == /' > /tmp/r04.txt
+head -2 /tmp/r04.txt
+flag=$(python3 - "$n" <<'PY'
+import sys
+from z3 import BitVec, Solver
+n = int(sys.argv[1])
+s = [BitVec(f"s{i}", 16) for i in range(n)]
+z = Solver()
+z.add(*[c >= 32 for c in s], *[c <= 126 for c in s])
+for line in open("/tmp/r04.txt"):
+    z.add(eval(line))
+z.check()
+m = z.model()
+print("".join(chr(m[c].as_long()) for c in s))
+PY
+)
+echo "$flag" | ./crackme
+echo "[+] FLAG: $flag"
+```
+<!-- END demo-kali s04 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s04 -->
+```text
+$ bash solves/s04_constraints.sh
+[*] constraints: 58
+5 * s[0] + 2 * s[1] - 8 * s[22] == -306
+1 * s[9] + 3 * s[23] - 6 * s[3] == -10
+Flag: Correct!
+[+] FLAG: FLAG{let_z3_do_the_algebra}
+```
+<!-- END demo-kali-output s04 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

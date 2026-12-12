@@ -1,0 +1,11 @@
+    RELRO:      Partial RELRO
+    Stack:      Canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x400000)
+[*] buffer at rbp-0x50, canary at rbp-0x8 -> 72 bytes of padding before the canary
+    leak: Name: Hi 0x7f6fae2f7000 0x40128d 0xd0c1e776ea94de00 0x4014e1 0xd0c1e776ea94de00
+[*] canary = 0xd0c1e776ea94de00 (random, lowest byte 00)
+Now your message: Canary preserved.
+FLAG{leak_the_canary_keep_it_alive}
+
+[+] FLAG: FLAG{leak_the_canary_keep_it_alive}

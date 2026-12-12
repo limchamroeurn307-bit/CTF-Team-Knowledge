@@ -1,0 +1,6 @@
+ptrace(0, 0, 0, 0)                               = -1
+puts("Debugger detected. Bye.")                  = 24
+[*] check:     1269:	75 19                	jne    1284 <main+0x5b>
+[*] byte at file offset 4713 = 75 (75 = short jne); patch to eb (short jmp)
+r06.patched->strcmp("AAAA", "FLAG{ptrace_says_nobody_is_watching}") = -5
+[+] FLAG: FLAG{ptrace_says_nobody_is_watching}

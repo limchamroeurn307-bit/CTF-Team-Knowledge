@@ -97,6 +97,45 @@ $ python3 solves/s06_dns_exfil.py
 
 **Why it works:** each label carries 8 bytes as hex with a sequence prefix; sorted and joined they decode to the flag.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s06 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s06_dns_exfil.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 06 DNS exfiltration from a Kali terminal: tshark query names -> count by domain -> sort chunks -> xxd -r -p.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/06/dns.pcap
+tshark -r $P -Y 'dns.flags.response == 0' -T fields -e ip.src -e dns.qry.name 2>/dev/null > /tmp/f06.q
+awk '{n=split($2,a,"."); print $1, a[n-2]"."a[n-1]"."a[n]}' /tmp/f06.q | sort | uniq -c | sort -rn
+grep badcdn /tmp/f06.q | head -3
+data=$(grep badcdn /tmp/f06.q | awk '{print $2}' | cut -d. -f1 | sort -t- -k1,1n -u | cut -d- -f2 | tr -d '\n')
+echo "[*] joined hex: $data"
+echo "$data" | xxd -r -p | tee /tmp/f06; echo
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f06 | head -1)"
+```
+<!-- END demo-kali s06 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s06 -->
+```text
+$ bash solves/s06_dns_exfil.sh
+4 10.0.0.99 x.badcdn.lab
+      3 10.0.0.12 updates.vendor.lab
+      2 10.0.0.12 .mail.lab
+10.0.0.99	00-464c41477b646e73.x.badcdn.lab
+10.0.0.99	01-5f69735f6e6f745f.x.badcdn.lab
+10.0.0.99	02-6a7573745f666f72.x.badcdn.lab
+[*] joined hex: 464c41477b646e735f69735f6e6f745f6a7573745f666f725f6e616d65737d
+FLAG{dns_is_not_just_for_names}
+[+] FLAG: FLAG{dns_is_not_just_for_names}
+```
+<!-- END demo-kali-output s06 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

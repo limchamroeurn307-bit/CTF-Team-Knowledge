@@ -1,0 +1,6 @@
+{"note":"session cookie set","plaintext_format":"role=guest;user=<name>;ts=<n>"}
+[*] cookie: 128 hex chars = 64 bytes (16 IV + blocks)
+{"role":"guest"}
+{"flag":"FLAG{cbc_bitflip_made_me_admin}","role":"admin"}
+
+[+] FLAG: FLAG{cbc_bitflip_made_me_admin}

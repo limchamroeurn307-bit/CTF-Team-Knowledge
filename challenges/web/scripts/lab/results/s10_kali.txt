@@ -1,0 +1,4 @@
+value="zq1&lt;&gt;"'`"
+{"bot":"visited"}
+{"c":"admin_token=FLAG{context_decides_the_payload}"}
+[+] FLAG: FLAG{context_decides_the_payload}

@@ -96,6 +96,42 @@ image: 320x200 RGB
 
 **Why it works:** only the red-channel variant produces printable text; green/blue LSBs are untouched (all 1s from the picture).
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s03 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s03_lsb.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 03 LSB steganography from a Kali terminal. On Kali the usual first command is:
+#     zsteg -a holiday.png          (gem install zsteg)  -> lists b1,r,msb,xy ... text
+# zsteg could not be installed in the lab machine (no rubygems access), so the verified run uses
+# the team's stego_check.py, which tries the same LSB variants (R/G/B/A/RGB, MSB/LSB-first).
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/03/holiday.png
+file $P
+exiftool -s -s -s -Comment $P || true
+python3 ../../stego_check.py $P | sed -n '/\[LSB\]/,$p' | tee /tmp/f03
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f03 | head -1)"
+```
+<!-- END demo-kali s03 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s03 -->
+```text
+$ bash solves/s03_lsb.sh
+../public/03/holiday.png: PNG image data, 320 x 200, 8-bit/color RGB, non-interlaced
+[LSB]
+  R   msb-first: b'FLAG{least_significant_but_most_important}\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  !! flag-like in LSB R msb-first: FLAG{least_significant_but_most_important}
+  (only variants that look like text are shown)
+[+] FLAG: FLAG{least_significant_but_most_important}
+```
+<!-- END demo-kali-output s03 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

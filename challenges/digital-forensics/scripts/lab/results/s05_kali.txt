@@ -1,0 +1,15 @@
+Number of packets:   22
+Total HTTP Packets      6                                                       0.0075        100%          0.0200        0.150        
+  GET                   3                                                       0.0037        100.00%       0.0100        0.150        
+10.0.0.23	intranet.lab	/	curl/8.5
+10.0.0.23	intranet.lab	/reports/q1.html	curl/8.5
+10.0.0.66	intranet.lab	/backup/secret.txt.gz	python-requests/2.32
+%2f
+q1.html
+secret.txt.gz
+/tmp/tmp.3LQtQYyOQq/obj/%2f:           HTML document, ASCII text, with no line terminators
+/tmp/tmp.3LQtQYyOQq/obj/q1.html:       HTML document, ASCII text, with no line terminators
+/tmp/tmp.3LQtQYyOQq/obj/secret.txt.gz: gzip compressed data, max compression, original size modulo 2^32 4598
+CONFIDENTIAL backup
+FLAG{http_objects_export_nicely}
+[+] FLAG: FLAG{http_objects_export_nicely}

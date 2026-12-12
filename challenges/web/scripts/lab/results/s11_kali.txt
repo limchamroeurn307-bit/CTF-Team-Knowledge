@@ -1,0 +1,4 @@
+<b>zq1</b>
+{"bot":"visited"}
+{"c":"admin_token=FLAG{stored_payload_waits_for_admin}"}
+[+] FLAG: FLAG{stored_payload_waits_for_admin}

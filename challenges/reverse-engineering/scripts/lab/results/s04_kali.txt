@@ -1,0 +1,5 @@
+[*] constraints: 58
+5 * s[0] + 2 * s[1] - 8 * s[22] == -306
+1 * s[9] + 3 * s[23] - 6 * s[3] == -10
+Flag: Correct!
+[+] FLAG: FLAG{let_z3_do_the_algebra}

@@ -1,0 +1,11 @@
+The most probable key lengths:
+ 8:  16.1%
+Key-length can be 4*n
+1 possible key(s) of length 8:
+OBS\x0cDI\x04N
+Found 1 plaintexts with 95%+ valid characters
+See files filename-key.csv, filename-char_used-perc_valid.csv
+[*] xortool's key has two unprintable bytes (columns where space wasn't the top byte).
+[*] Read it as a word: OBS?DI?N -> guess OBSIDIAN and verify by decrypting:
+Long before computers existed, armies and merchants needed ways to keep their messages private. A messenger could be captured, a letter could be opened, and a s ...
+[+] FLAG: FLAG{hamming_distance_finds_keysize}

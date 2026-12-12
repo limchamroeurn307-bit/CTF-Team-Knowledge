@@ -99,6 +99,41 @@ def encrypt(data: bytes) -> bytes:
 
 **Why it works:** each operation is a bijection on a byte, so applying the inverses in reverse order restores the input.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s15 -->
+_File: `challenges/cryptography/scripts/lab/solves/s15_bitwise.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 15 Bitwise chain on Kali: read encrypt.py, then run the inverse steps in reverse order (python3 one-liner).
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+P=../public/15
+grep -E 'x = |x \^' $P/encrypt.py
+OUT=$(python3 -c "
+c = bytes.fromhex(open('$P/output.hex').read().strip())
+ror = lambda x, n: ((x >> n) | (x << (8 - n))) & 0xFF
+print(bytes(ror(((b & 0x0F) << 4) | (b >> 4), 3) ^ (i * 7 & 0xFF) for i, b in enumerate(c)).decode())")
+echo "[*] decrypted: $OUT"
+echo "[+] FLAG: $(grep -o 'FLAG{[^}]*}' <<<"$OUT" | head -1)"
+```
+<!-- END demo-kali s15 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s15 -->
+```text
+$ bash solves/s15_bitwise.sh
+x = ch ^ (i * 7 & 0xFF)
+        x = rol(x, 3)
+        x = ((x & 0x0F) << 4) | (x >> 4)
+[*] decrypted: FLAG{undo_each_step_backwards}
+[+] FLAG: FLAG{undo_each_step_backwards}
+```
+<!-- END demo-kali-output s15 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

@@ -1,0 +1,6 @@
+[*] header {"alg":"HS256","typ":"JWT"}  payload {"sub":"guest","role":"user","iat":1797055839}
+[*] alg=none -> {"error":"InvalidAlgorithmError"}
+[*] hashcat: secret = sunshine
+{"flag":"FLAG{weak_hmac_secret_cracked}"}
+
+[+] FLAG: FLAG{weak_hmac_secret_cracked}

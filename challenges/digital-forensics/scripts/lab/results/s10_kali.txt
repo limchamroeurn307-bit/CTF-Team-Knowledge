@@ -1,0 +1,12 @@
+DB_USER=app
+DB_PASS=${DB_PASS}
+1d41dd5 docs
+cb4fad4 remove hard-coded password
+43a5de6 add config
+338c6d1 initial app
+commit cb4fad49dc2bb7bd13f16e6baa57ece7a9e7ec13
+-DB_PASS=FLAG{git_never_forgets}
++DB_PASS=${DB_PASS}
+commit 43a5de636846bfa63154fff4f6f764897cf22b34
++DB_PASS=FLAG{git_never_forgets}
+[+] FLAG: FLAG{git_never_forgets}

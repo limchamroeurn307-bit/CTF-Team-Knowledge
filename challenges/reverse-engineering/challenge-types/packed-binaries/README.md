@@ -100,6 +100,49 @@ $ python3 solves/s07_packed.py
 
 **Why it works:** `upx -d` restores the original file; after that it is an ordinary [static string](../static-string-analysis/README.md) crackme.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s07 -->
+_File: `challenges/reverse-engineering/scripts/lab/solves/s07_packed.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 07 Packed binary from a Kali terminal: spot UPX, unpack a copy with upx -d, then strings + ltrace as usual.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+cd ../public/07
+strings ./crackme | grep -m2 UPX
+echo "[*] entropy is high and strings are junk until unpacked: $(strings -n 12 ./crackme | wc -l) strings of 12+ chars"
+cp ./crackme /tmp/r07 && upx -q -d /tmp/r07 | tail -2
+file /tmp/r07 | cut -d, -f1-2
+echo "[*] static binary (no ltrace): take lowercase word-like strings from the unpacked file and try each"
+for pw in $(strings -n 12 /tmp/r07 | grep -E '^[a-z]+(_[a-z]+)+$' | head -20); do
+  if echo "$pw" | /tmp/r07 | grep -q FLAG; then echo "[*] password: $pw"; break; fi
+done
+echo "$pw" | /tmp/r07 | tee /tmp/r07.out
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/r07.out | head -1)"
+```
+<!-- END demo-kali s07 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s07 -->
+```text
+$ bash solves/s07_packed.sh
+vUPX!
+$Info: This file is packed with the UPX executable packer http://upx.sf.net $
+[*] entropy is high and strings are junk until unpacked: 43 strings of 12+ chars
+
+Unpacked 1 file.
+/tmp/r07: ELF 64-bit LSB executable, x86-64
+[*] static binary (no ltrace): take lowercase word-like strings from the unpacked file and try each
+[*] password: upx_is_not_encryption
+Password: FLAG{unpack_before_you_read}
+[+] FLAG: FLAG{unpack_before_you_read}
+```
+<!-- END demo-kali-output s07 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

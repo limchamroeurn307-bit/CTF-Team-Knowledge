@@ -23,3 +23,5 @@ Tested by `python3 challenges/shared/scripts/tests/run_tests.py` against the lab
 
 ## Local lab
 [`lab/`](lab/): `build.py` generates 10 evidence files (ZIP with wiped magic, EXIF photo, LSB PNG, JPEG+ZIP, HTTP and DNS PCAPs, encrypted ZIP + wordlist, Chrome History DB, auth.log, git repo); reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+
+**Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

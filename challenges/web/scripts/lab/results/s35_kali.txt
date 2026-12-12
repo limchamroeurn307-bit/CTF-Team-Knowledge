@@ -1,0 +1,7 @@
+{"data":{"me":{"id":2,"username":"alice"}}}
+
+[{"args":[],"name":"me"},{"args":[{"name":"id"}],"name":"user"}]
+["id","username","internalNote"]
+{"data":{"user":{"id":1,"internalNote":"FLAG{introspection_reveals_hidden_fields}","username":"admin"}}}
+
+[+] FLAG: FLAG{introspection_reveals_hidden_fields}

@@ -1,0 +1,9 @@
+PHP files are not allowed
+   <- .php
+Only images allowed
+   <- text/plain
+Uploaded to /uploads/shell.phtml
+   <- .phtml + image/png
+FLAG{phtml_is_still_php}
+
+[+] FLAG: FLAG{phtml_is_still_php}

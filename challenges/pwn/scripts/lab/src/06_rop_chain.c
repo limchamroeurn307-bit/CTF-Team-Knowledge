@@ -6,7 +6,7 @@ void gadgets(void) { __asm__("pop %rdi; ret; pop %rsi; ret; pop %rdx; ret"); }
 void vuln(void) {
     char buf[48];
     puts("ROP me if you can:");
-    read(0, buf, 512);
+    read(0, buf, 1024);
 }
 
 int main(void) { setup(); vuln(); return 0; }

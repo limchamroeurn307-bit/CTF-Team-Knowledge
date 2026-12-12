@@ -116,6 +116,53 @@ FLAG{magic_bytes_dont_lie}
 
 **Why it works:** the rest of the ZIP structure (version, method, filename `notes/flag.txt`, central directory) was intact, so restoring the two signatures made `unzip` work.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s01 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s01_file_signatures.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 01 Broken file signatures from a Kali terminal: file + xxd to see the damage, printf | dd to restore the magic bytes.
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+W=$(mktemp -d); cp ../public/01/evidence.dat $W/; cd $W
+file evidence.dat
+xxd evidence.dat | head -2
+echo "[*] 'notes/flag.txt' + version/method fields = a ZIP whose PK\\x03\\x04 header was zeroed"
+grep -c $'PK\x01\x02' evidence.dat >/dev/null && echo "[*] central directory signature PK 01 02 still present"
+eocd=$(( $(stat -c %s evidence.dat) - 22 ))                  # end-of-central-directory = last 22 bytes (no comment)
+xxd -s $eocd -l 4 evidence.dat
+printf 'PK\x03\x04' | dd of=evidence.dat bs=1 seek=0 conv=notrunc status=none
+printf 'PK\x05\x06' | dd of=evidence.dat bs=1 seek=$eocd conv=notrunc status=none
+file evidence.dat
+unzip -o evidence.dat
+cat notes/flag.txt | tee /tmp/f01
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f01 | head -1)"
+```
+<!-- END demo-kali s01 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s01 -->
+```text
+$ bash solves/s01_file_signatures.sh
+evidence.dat: data
+00000000: 0000 0000 1400 0000 0800 404b 6e5c cd8e  ..........@Kn\..
+00000010: 40f3 3500 0000 3300 0000 0e00 0000 6e6f  @.5...3.......no
+[*] 'notes/flag.txt' + version/method fields = a ZIP whose PK\x03\x04 header was zeroed
+[*] central directory signature PK 01 02 still present
+0000009d: 0000 0000                                ....
+evidence.dat: Zip archive data, at least v2.0 to extract, compression method=deflate
+Archive:  evidence.dat
+  inflating: notes/flag.txt          
+Recovered evidence note
+FLAG{magic_bytes_dont_lie}
+[+] FLAG: FLAG{magic_bytes_dont_lie}
+```
+<!-- END demo-kali-output s01 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

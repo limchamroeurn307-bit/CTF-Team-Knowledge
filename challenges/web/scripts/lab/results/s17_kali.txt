@@ -1,0 +1,4 @@
+RFI-42   <- code executed
+FLAG{include_over_http_is_rce}
+
+[+] FLAG: FLAG{include_over_http_is_rce}

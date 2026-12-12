@@ -1,0 +1,2 @@
+[*] layers: 20
+[+] FLAG: FLAG{twenty_layers_of_base64}

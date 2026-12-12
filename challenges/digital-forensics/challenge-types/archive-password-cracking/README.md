@@ -91,6 +91,40 @@ member: flag.txt (encrypted: True, method 0)
 
 **Why it works:** a wrong password fails ZipCrypto's check (or the CRC), so the loop stops at the right word.
 
+### Kali terminal solution
+
+The same lab challenge solved from a Kali Linux terminal with standard tools (verified: the script below is run by `run_all.py` and must print the flag, see `RESULTS.md`).
+
+<!-- BEGIN demo-kali s07 -->
+_File: `challenges/digital-forensics/scripts/lab/solves/s07_zip_password.sh` (run from `solves/`)_
+
+```bash
+#!/usr/bin/env bash
+# 07 Encrypted ZIP from a Kali terminal: inspect with 7z/unzip, dictionary attack with fcrackzip, extract.
+# (Same with john:  zip2john backup.zip > h.txt; john --wordlist=wordlist.txt h.txt; john --show h.txt)
+set -eu            # (no pipefail: `cmd | head` would abort on SIGPIPE)
+W=$(mktemp -d); cp ../public/07/backup.zip ../public/07/wordlist.txt $W/; cd $W
+unzip -Z -v backup.zip | grep -E 'file name|encrypted|compression method' | head -3 || true
+pw=$(fcrackzip -u -D -p wordlist.txt backup.zip | grep -oP 'pw == \K\S+')
+echo "[*] fcrackzip: password = $pw"
+unzip -o -P "$pw" backup.zip >/dev/null && cat flag.txt | tee /tmp/f07
+echo "[+] FLAG: $(grep -ao 'FLAG{[^}]*}' /tmp/f07 | head -1)"
+```
+<!-- END demo-kali s07 -->
+
+Output of the verified run:
+
+<!-- BEGIN demo-kali-output s07 -->
+```text
+$ bash solves/s07_zip_password.sh
+compression method:                             none (stored)
+  file security status:                           encrypted
+[*] fcrackzip: password = angkorwat
+FLAG{weak_zip_passwords_fall_fast}
+[+] FLAG: FLAG{weak_zip_passwords_fall_fast}
+```
+<!-- END demo-kali-output s07 -->
+
 ## Troubleshooting and advanced approaches
 
 ### Common mistakes and dead ends

@@ -24,3 +24,5 @@ Typical order: `re_triage.py` → decompiler → either invert (Python), solve (
 
 ## Local lab
 [`lab/`](lab/): 8 crackmes generated from templates in `src/` by `build.py` (flags stored only encoded), reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+
+**Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

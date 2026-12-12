@@ -1,0 +1,4 @@
+[*] page=config -> 0 bytes
+<?php
+$db_pass = 'FLAG{php_filter_reads_source}';
+[+] FLAG: FLAG{php_filter_reads_source}
