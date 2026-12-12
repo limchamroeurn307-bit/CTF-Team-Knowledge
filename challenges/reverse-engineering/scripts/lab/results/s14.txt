@@ -1,0 +1,14 @@
+    code[]: 371 bytes in .rodata
+[*] Disassembly (first two checks)
+    LOAD  0x03
+    XOR   0xe3
+    ADD   0x8f
+    ROL   0x01
+    CMP   0x66
+    LOAD  0x23
+    XOR   0xb8
+    ADD   0xac
+    ROL   0x01
+    CMP   0x03
+    check: Flag: Correct!
+[+] FLAG: FLAG{write_a_disassembler_for_the_vm}

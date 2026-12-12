@@ -1,5 +1,5 @@
-checker.pyc: Byte-compiled Python module for CPython 3.12 or newer, timestamp-based, .py timestamp: Sat Dec 12 06:11:42 2026 UTC, .py size: 524 bytes
-00000000: f30d 0d0a 0000 0000 9ee5 1c6b 0c02 0000  ...........k....
+checker.pyc: Byte-compiled Python module for CPython 3.12 or newer, timestamp-based, .py timestamp: Sat Dec 12 16:17:45 2026 UTC, .py size: 524 bytes
+00000000: f30d 0d0a 0000 0000 a973 1d6b 0c02 0000  .........s.k....
 magic f30d0d0a (#3571) -> Python 3.13; this interpreter: 3.13.18 (magic f30d0d0a)
 code '<module>' (line 1) names=['TARGET', 'KEY', 'check', '__name__', 'print', 'input']
   consts: [(65, 74, 66, 101, 94, 82, 54, 44, 62, 9, 6, 16, 244, 211, 250, 209, 226, 196, 176, 171, 175, 181, 134, 144, 110, 96, 123, 89, 69, 105, 33, 57, 27, 15, 10, 231, 230, 231, 220), (7, 13, 21, 3, 9), '__main__', 'Flag: ', 'Correct!', 'Nope.']

@@ -23,6 +23,6 @@ Typical order: `re_triage.py` → decompiler → either invert (Python), solve (
 | [`pyc_dump.py`](pyc_dump.py) | Python version from the magic, nested code objects, constants, disassembly of one function | Must run under the same Python version as the .pyc |
 
 ## Local lab
-[`lab/`](lab/): 8 crackmes generated from templates in `src/` by `build.py` (flags stored only encoded), reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
+[`lab/`](lab/): 21 crackmes (C, Go, Rust, Java, JavaScript, WebAssembly, a custom VM, firmware, a save file, a protocol client and a config-carrying 'implant') generated from templates in `src/` by `build.py` (flags stored only encoded), reference solves verified in [lab/RESULTS.md](lab/RESULTS.md). Practice: [lab/EXERCISES.md](lab/EXERCISES.md).
 
 **Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

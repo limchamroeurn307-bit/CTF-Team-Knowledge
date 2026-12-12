@@ -1,0 +1,4 @@
+[*] blob: 102 bytes
+[*] key hex 6c61622d696d706c616e742d32303236 = lab-implant-2026
+{"c2": "https://c2.lab.invalid:8443/beacon", "campaign": "FLAG{configs_decrypt_offline}", "sleep": 60}
+[+] FLAG: FLAG{configs_decrypt_offline}

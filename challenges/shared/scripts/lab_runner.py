@@ -35,7 +35,7 @@ def run_kali(lab, flags, wanted=()):
             continue
         t0 = time.time()
         try:
-            p = subprocess.run(["bash", script.name], cwd=lab / "solves", capture_output=True, text=True, timeout=300)
+            p = subprocess.run(["bash", script.name], cwd=lab / "solves", capture_output=True, text=True, errors="replace", timeout=300)
             out = p.stdout + (("\n[stderr]\n" + p.stderr) if p.stderr.strip() else "")
         except subprocess.TimeoutExpired:
             out = "[timeout]"

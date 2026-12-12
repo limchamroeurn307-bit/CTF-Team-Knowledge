@@ -1,0 +1,14 @@
+hypervisor
+/proc/cpuinfo
+VirtualBox
+/sys/class/dmi/id/product_name
+QEMU
+/sys/class/dmi/id/sys_vendor
+docker
+/proc/1/cgroup
+Analysis environment detected. Exiting.
+[*] is_vm at 0x00000000000012f7 -> file offset 4855
+    12f7:	31 c0                	xor    eax,eax
+    12f9:	c3                   	ret
+FLAG{patch_the_vm_check_out}
+[+] FLAG: FLAG{patch_the_vm_check_out}

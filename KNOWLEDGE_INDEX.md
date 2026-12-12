@@ -8,7 +8,7 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 | web | P4 | 42 | [tools](challenges/web/tools/README.md) | [7 scripts](challenges/web/scripts/README.md) | [lab](challenges/web/scripts/lab/) 42/42 PASS · [exercises](challenges/web/scripts/lab/EXERCISES.md) |
 | cryptography | P2 | 44 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 44/44 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
 | pwn | P3 | 22 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 21/21 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
-| reverse-engineering | P1 | 8 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 8/8 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
+| reverse-engineering | P1 | 22 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 21/21 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
 | digital-forensics | P1 | 10 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 10/10 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
 | osint | all | 7 | [tools](challenges/osint/tools/README.md) | [3 scripts](challenges/osint/scripts/README.md) | [lab](challenges/osint/scripts/lab/) 2/2 PASS · [exercises](challenges/osint/scripts/lab/EXERCISES.md) |
 | misc | all | 6 | [tools](challenges/misc/tools/README.md) | [4 scripts](challenges/misc/scripts/README.md) | [lab](challenges/misc/scripts/lab/) 6/6 PASS · [exercises](challenges/misc/scripts/lab/EXERCISES.md) |
@@ -135,7 +135,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 20 | [ret2dlresolve](challenges/pwn/challenge-types/ret2dlresolve/README.md) | ROP | Advanced | [`s20_ret2dlresolve.py`](challenges/pwn/scripts/lab/solves/s20_ret2dlresolve.py) |
 | 21 | [Race conditions (TOCTOU)](challenges/pwn/challenge-types/race-condition-toctou/README.md) | Logic | Intermediate | [`s21_toctou_race.py`](challenges/pwn/scripts/lab/solves/s21_toctou_race.py) |
 | – | [Linux kernel exploitation basics](challenges/pwn/challenge-types/kernel-exploitation-basics/README.md) | Kernel | Advanced | illustrative |
-### Reverse engineering (8)
+### Reverse engineering (22)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [Static string analysis (hard-coded passwords)](challenges/reverse-engineering/challenge-types/static-string-analysis/README.md) | Static analysis | Beginner | [`s01_password.py`](challenges/reverse-engineering/scripts/lab/solves/s01_password.py) |
@@ -146,6 +146,20 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 06 | [Anti-debugging](challenges/reverse-engineering/challenge-types/anti-debugging/README.md) | Dynamic analysis | Intermediate | [`s06_antidebug.py`](challenges/reverse-engineering/scripts/lab/solves/s06_antidebug.py) |
 | 07 | [Packed binaries (UPX and friends)](challenges/reverse-engineering/challenge-types/packed-binaries/README.md) | Obfuscation | Beginner → Advanced | [`s07_packed.py`](challenges/reverse-engineering/scripts/lab/solves/s07_packed.py) |
 | 08 | [Dynamic analysis with gdb](challenges/reverse-engineering/challenge-types/dynamic-analysis-gdb/README.md) | Dynamic analysis | Beginner → Intermediate | [`s08_runtime.py`](challenges/reverse-engineering/scripts/lab/solves/s08_runtime.py) |
+| 09 | [Go binaries](challenges/reverse-engineering/challenge-types/go-binaries/README.md) | Language-specific | Intermediate | [`s09_go_binary.py`](challenges/reverse-engineering/scripts/lab/solves/s09_go_binary.py) |
+| 10 | [Rust binaries](challenges/reverse-engineering/challenge-types/rust-binaries/README.md) | Language-specific | Intermediate | [`s10_rust_binary.py`](challenges/reverse-engineering/scripts/lab/solves/s10_rust_binary.py) |
+| 11 | [Java bytecode and Android apps](challenges/reverse-engineering/challenge-types/java-and-android/README.md) | Language-specific | Beginner → Intermediate | [`s11_java_bytecode.py`](challenges/reverse-engineering/scripts/lab/solves/s11_java_bytecode.py) |
+| 12 | [JavaScript obfuscation](challenges/reverse-engineering/challenge-types/javascript-obfuscation/README.md) | Language-specific | Beginner → Intermediate | [`s12_javascript_obfuscation.py`](challenges/reverse-engineering/scripts/lab/solves/s12_javascript_obfuscation.py) |
+| 13 | [WebAssembly (WASM)](challenges/reverse-engineering/challenge-types/webassembly/README.md) | Language-specific | Intermediate | [`s13_webassembly.py`](challenges/reverse-engineering/scripts/lab/solves/s13_webassembly.py) |
+| 14 | [Custom VMs and bytecode](challenges/reverse-engineering/challenge-types/custom-vm-bytecode/README.md) | Obfuscation | Intermediate → Advanced | [`s14_custom_vm.py`](challenges/reverse-engineering/scripts/lab/solves/s14_custom_vm.py) |
+| 15 | [Symbolic execution with angr](challenges/reverse-engineering/challenge-types/symbolic-execution-angr/README.md) | Automation | Intermediate | [`s15_symbolic_execution.py`](challenges/reverse-engineering/scripts/lab/solves/s15_symbolic_execution.py) |
+| 16 | [Anti-VM and environment checks](challenges/reverse-engineering/challenge-types/anti-vm-environment-checks/README.md) | Dynamic analysis | Beginner → Intermediate | [`s16_anti_vm.py`](challenges/reverse-engineering/scripts/lab/solves/s16_anti_vm.py) |
+| 17 | [Self-modifying code](challenges/reverse-engineering/challenge-types/self-modifying-code/README.md) | Obfuscation | Intermediate | [`s17_self_modifying_code.py`](challenges/reverse-engineering/scripts/lab/solves/s17_self_modifying_code.py) |
+| 18 | [Network protocol reversing](challenges/reverse-engineering/challenge-types/network-protocol-reversing/README.md) | Dynamic analysis | Intermediate | [`s18_network_protocol.py`](challenges/reverse-engineering/scripts/lab/solves/s18_network_protocol.py) |
+| 19 | [Firmware analysis](challenges/reverse-engineering/challenge-types/firmware-analysis/README.md) | Embedded | Beginner → Intermediate | [`s19_firmware.py`](challenges/reverse-engineering/scripts/lab/solves/s19_firmware.py) |
+| 20 | [Game and save-file reversing](challenges/reverse-engineering/challenge-types/game-save-files/README.md) | File formats | Beginner → Intermediate | [`s20_game_save.py`](challenges/reverse-engineering/scripts/lab/solves/s20_game_save.py) |
+| 21 | [Malware-style config extraction](challenges/reverse-engineering/challenge-types/malware-config-extraction/README.md) | Malware analysis | Intermediate | [`s21_malware_config.py`](challenges/reverse-engineering/scripts/lab/solves/s21_malware_config.py) |
+| – | [.NET reversing](challenges/reverse-engineering/challenge-types/dotnet-reversing/README.md) | Language-specific | Beginner → Intermediate | illustrative |
 ### Digital forensics (10)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
@@ -182,7 +196,6 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 ## Planned types (not written yet)
 Type folders are created only when their guide is written (no empty folders).
 
-- **reverse-engineering:** Go/Rust binaries, Java/Android (jadx), .NET, JavaScript/WASM, custom VMs and bytecode, symbolic execution (angr), anti-VM, self-modifying code, network protocols, firmware, game/save files, malware-style samples.
 - **digital-forensics:** memory images (Volatility), disk images and deleted files (Sleuth Kit), Windows registry and event logs, email (EML/MBOX headers), audio steganography and spectrograms, PDF/Office internals, cloud and application logs, timelines.
 - **osint:** social media investigation, email addresses, IP and ASN lookups, search operators, public records and documents, organisations, chronolocation, source verification.
 - **misc:** audio puzzles (Morse, DTMF, SSTV), blockchain/smart contracts, Docker image layers, algorithmic programming, maths/number theory, network configuration, multi-stage puzzles.

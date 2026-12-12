@@ -1,0 +1,7 @@
+ELF 64-bit LSB executable, x86-64
+00000000005585e0 0000000000000023 D main.enc
+0000000000493980 00000000000002ad T main.main
+[*] main.enc is 35 bytes
+0xc0000aa000:	'A' <repeats 35 times>, "\n"
+0xc0000aa030:	"FLAG{go_strings_have_no_null_bytes}"
+[+] FLAG: FLAG{go_strings_have_no_null_bytes}

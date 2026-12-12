@@ -1,0 +1,7 @@
+    polynomial in the code: 0xedb88320
+    original run: ['Welcome back player1: level 7, 150 gold', 'Shop: the flag costs 1000000 gold.']
+    save fields: magic b'SAVE' version 1 level 7 gold 150 name b'player1\x00\x00\x00\x00\x00\x00\x00\x00\x00' crc 56859402
+    crc matches zlib.crc32: True
+[*] gold = 1000000, new CRC appended
+    edited run: ['Welcome back player1: level 7, 1000000 gold', 'Shop: you bought the flag: FLAG{fix_the_checksum_get_rich}']
+[+] FLAG: FLAG{fix_the_checksum_get_rich}

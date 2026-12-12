@@ -1,0 +1,13 @@
+00000000: 4657 494d 4700 0701 5254 2d4c 4142 3100  FWIMG...RT-LAB1.
+00000010: 0000 0000 0000 0000 5482 0000 0688 6de5  ........T.....m.
+00000020: 4000 0000 ffff ffff ffff ffff ffff ffff  @...............
+[*] gzip at offset 32832
+rootfs/etc/config/admin.cfg
+rootfs/etc/passwd
+rootfs/etc/banner
+rootfs/www/cgi-bin/login.lua
+rootfs/usr/sbin/startup.sh
+/tmp/fw19/rootfs/etc/config/admin.cfg:password_enc=NDhsKxoEWEFdRxMGSDMKB1RDQ28bAF4zEgdSQVVEAStEAj4HRVBN
+[*] key rt-lab1300
+FLAG{firmware_keeps_its_secrets_in_etc}
+[+] FLAG: FLAG{firmware_keeps_its_secrets_in_etc}

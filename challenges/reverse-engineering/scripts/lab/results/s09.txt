@@ -1,0 +1,12 @@
+    file: ['ELF 64-bit LSB executable', ' x86-64']
+[*] Go keeps function and variable names: look at main.*
+    00000000005585e0 0000000000000023 D main.enc
+    0000000000493980 00000000000002ad T main.main
+    len(main.enc) = expected flag length: 35
+[*] Strings are stored back to back without NUL bytes, so `strings` shows them glued together
+    strings | grep Correct: imetls3desCorrect!GoString48
+[*] gdb: break runtime.memequal when RCX (length) == 35; RAX/RBX point at the two strings
+    0xc0000b8000:	'A' <repeats 35 times>, "\n"
+    0xc0000b8030:	"FLAG{go_strings_have_no_null_bytes}"
+    check: Flag: Correct!
+[+] FLAG: FLAG{go_strings_have_no_null_bytes}

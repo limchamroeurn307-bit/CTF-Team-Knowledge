@@ -1,0 +1,11 @@
+    client run: ['server (type 1): HELLO client v1.3, this is RT-LAB1 fw 1.0.7', 'server (type 2): uptime 4 days, 3 clients']
+[*] send_pkt() constants from the disassembly
+    12d9:	mov    BYTE PTR [rbp-0x140],0xc7
+    12e0:	movzx  eax,BYTE PTR [rbp-0x168]
+    1329:	movzx  eax,BYTE PTR [rax]
+    1339:	xor    edx,0x5a
+    1354:	movzx  eax,BYTE PTR [rax]
+    1357:	add    BYTE PTR [rbp-0x151],al
+    packet: c70300073d3f2e3c363b3dda
+    reply type / text: 3 / FLAG{packets_have_grammar_too}
+[+] FLAG: FLAG{packets_have_grammar_too}

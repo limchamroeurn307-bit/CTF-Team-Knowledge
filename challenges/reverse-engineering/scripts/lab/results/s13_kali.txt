@@ -1,0 +1,9 @@
+00000000: 0061 736d 0100 0000 0106 0160 017f 017f  .asm.......`....
+00000010: 0302 0100 0503 0100 0107 1202 0563 6865  .............che
+00000020: 636b 0000 066d 656d 6f72 7902 000a 4601  ck...memory...F.
+00000030: 4401 017f 2000 411d 4704 4041 000f 0b02  D... .A.G.@A....
+exports: check:function memory:memory
+expected bytes: 29 xor key from known plaintext: 0x42
+FLAG{wasm_is_a_stack_machine}
+Correct!
+[+] FLAG: FLAG{wasm_is_a_stack_machine}

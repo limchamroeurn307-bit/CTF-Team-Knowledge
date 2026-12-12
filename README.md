@@ -26,8 +26,10 @@ Folders are created when their first guide or challenge is added.
 git clone https://github.com/limchamroeurn307-bit/CTF-Team-Knowledge && cd CTF-Team-Knowledge
 pip install -r requirements.txt                       # Python packages for all scripts and labs
 sudo apt install gcc gdb binutils upx-ucl tshark libimage-exiftool-perl foremost zip unzip libzbar0 zbar-tools sqlite3 xxd git \
-     ltrace checksec ncat jq ffuf sqlmap hashcat fcrackzip imagemagick beef      # Kali already ships most of these
+     ltrace checksec ncat jq ffuf sqlmap hashcat fcrackzip imagemagick beef \
+     golang rustc default-jdk nodejs crc32                                            # Kali already ships most of these
 pip install xortool ROPgadget                          # if not already on Kali
+pip install angr                                       # only for RE type 15 (large; best in a separate venv)
 python3 challenges/shared/scripts/tests/run_tests.py --lab challenges/web/scripts/lab   # test every team script
 python3 challenges/<category>/scripts/lab/run_all.py            # verify a category lab (all must PASS)
 python3 challenges/<category>/scripts/lab/run_all.py --serve    # practise: build the challenge files / start services

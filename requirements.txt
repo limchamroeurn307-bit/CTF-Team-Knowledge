@@ -1,7 +1,9 @@
 # Python packages for the team scripts and all category labs: pip install -r requirements.txt
 -r challenges/web/scripts/lab/requirements.txt   # web lab (Flask, requests, PyJWT, ...); then: python3 -m playwright install chromium
 pycryptodome>=3.20    # crypto lab
-pwntools>=4.12        # pwn scripts + pwn/RE labs
+gmpy2>=2.1            # crypto lab (RSA attacks)
+sympy>=1.12           # crypto lab (factoring, discrete logs)
+pwntools>=4.12        # pwn scripts + pwn/RE labs (brings capstone and pyelftools)
 z3-solver>=4.12       # RE constraint solving
 pillow>=10            # forensics/misc/osint images
 pyzbar>=0.1.9         # misc QR decoding (needs the libzbar0 system package)

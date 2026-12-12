@@ -1,0 +1,6 @@
+    environment strings: ['hypervisor', '/proc/cpuinfo', 'VirtualBox', '/sys/class/dmi/id/product_name', 'QEMU', '/sys/class/dmi/id/sys_vendor', 'docker', '/proc/1/cgroup']
+    run as is: Analysis environment detected. Exiting.
+    is_vm: address 0x12f7 -> file offset 0x12f7
+[*] Patched is_vm: 31 c0 c3 = xor eax, eax ; ret (always 'not a VM')
+    run patched copy: FLAG{patch_the_vm_check_out}
+[+] FLAG: FLAG{patch_the_vm_check_out}

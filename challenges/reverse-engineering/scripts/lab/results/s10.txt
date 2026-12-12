@@ -1,0 +1,10 @@
+[*] Demangled program functions (everything else is std/core)
+    0000000000014d10 t crackme::main
+    length compared with: 33
+    bcmp call inside crackme::main at offset: 0x151df
+    wrong length: Flag: Wrong length.
+[*] gdb: break *0x5555555691df (PIE base under gdb + offset), print both arguments
+    0x5555555afd70:	'A' <repeats 33 times>, "\n"
+    0x5555555adae0:	"FLAG{rust_hides_behind_iterators}"
+    check: Flag: Correct!
+[+] FLAG: FLAG{rust_hides_behind_iterators}

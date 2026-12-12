@@ -1,0 +1,10 @@
+[*] code[] at 0x0000000000002020, 371 bytes (file offset 8224)
+    LOAD 0x03
+    XOR 0xe3
+    ADD 0x8f
+    ROL 0x01
+    CMP 0x66
+FLAG{write_a_disassembler_for_the_vm}
+Flag: Correct!
+
+[+] FLAG: FLAG{write_a_disassembler_for_the_vm}

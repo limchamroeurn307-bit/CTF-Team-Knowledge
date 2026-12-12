@@ -1,0 +1,10 @@
+00000000004013c2 <check>:
+  4013c2:	push   rsp
+  4013c3:	test   al,0xb9
+  4013e1:	c6 45 d0 46          	mov    BYTE PTR [rbp-0x30],0x46
+  4013e5:	c6 45 d1 4c          	mov    BYTE PTR [rbp-0x2f],0x4c
+  4013e9:	c6 45 d2 41          	mov    BYTE PTR [rbp-0x2e],0x41
+FLAG{dump_the_code_after_it_decrypts}
+Flag: Correct!
+
+[+] FLAG: FLAG{dump_the_code_after_it_decrypts}

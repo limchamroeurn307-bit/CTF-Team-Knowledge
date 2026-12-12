@@ -1,0 +1,6 @@
+Checker.class
+META-INF
+[*] 30 array values
+FLAG{javap_reads_the_bytecode}
+Correct!
+[+] FLAG: FLAG{javap_reads_the_bytecode}

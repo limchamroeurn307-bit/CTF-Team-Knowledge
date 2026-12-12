@@ -50,7 +50,7 @@
 
 A static binary packed with UPX `--best`: no password visible in `strings` until it is unpacked.
 
-Challenge files (`public/07/`): `crackme`, `crackme.unpacked`
+Challenge files (`public/07/`): `crackme`
 
 <!-- BEGIN demo-code s07 -->
 _File: `challenges/reverse-engineering/scripts/lab/solves/s07_packed.py`_

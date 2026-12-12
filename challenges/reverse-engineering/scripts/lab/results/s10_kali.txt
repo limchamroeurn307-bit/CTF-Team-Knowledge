@@ -1,0 +1,5 @@
+0000000000014d10 t crackme::main
+[*] length 33, bcmp call at offset 0x151df
+0x5555555afd70:	'A' <repeats 33 times>, "\n"
+0x5555555adae0:	"FLAG{rust_hides_behind_iterators}"
+[+] FLAG: FLAG{rust_hides_behind_iterators}

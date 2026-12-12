@@ -1,0 +1,39 @@
+server (type 1): HELLO client v1.3, this is RT-LAB1 fw 1.0.7
+server (type 2): uptime 4 days, 3 clients
+    12d9:	mov    BYTE PTR [rbp-0x140],0xc7
+    1339:	xor    edx,0x5a
+[*] packet: \xc7\x03\x00\x07\x3d\x3f\x2e\x3c\x36\x3b\x3d\xda
+FLAG{packets_have_grammar_too}
+[+] FLAG: FLAG{packets_have_grammar_too}
+
+[stderr]
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x
+s18_network_protocol.sh: line 13: printf: missing hex digit for \x

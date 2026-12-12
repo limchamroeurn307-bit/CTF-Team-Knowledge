@@ -1,0 +1,6 @@
+    rc4 hints: 17 byte loads in rc4(); 256-iteration loops: KSA + PRGA
+    config blob: 102 bytes in .rodata: 21a098ca7d4a472ca6c6b16128ac2c05...
+    stack-string key: b'lab-implant-2026'
+[*] Decrypt offline with RC4
+    config: {"c2": "https://c2.lab.invalid:8443/beacon", "campaign": "FLAG{configs_decrypt_offline}", "sleep": 60}
+[+] FLAG: FLAG{configs_decrypt_offline}

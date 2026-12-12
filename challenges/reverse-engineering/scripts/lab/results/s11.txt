@@ -1,0 +1,13 @@
+    jar contents: ['./Checker.class', './META-INF/MANIFEST.MF']
+[*] javap -c -p: the check() loop
+    25: invokevirtual #19                 // Method java/lang/String.charAt:(I)C
+    28: iconst_3
+    29: imul
+    31: iadd
+    32: bipush        85
+    34: ixor
+    39: iaload
+[*] static {} fills DATA: each element = (index push, value push, iastore)
+    DATA: [135, 176, 144, 141, 288, 278, 380, 316, '...']
+    check: Correct!
+[+] FLAG: FLAG{javap_reads_the_bytecode}

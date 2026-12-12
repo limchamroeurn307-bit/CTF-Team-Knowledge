@@ -1,0 +1,9 @@
+    check() in the file (garbage): 4013c2:	push   rsp |   4013c3:	test   al,0xb9 |   4013c5:	pop    rbp
+[*] gdb: break at main's call to check (0x401386) and dump 0x4013c2..0x4014aa
+    0x4013e1: mov byte ptr [rbp - 0x30], 0x46
+    0x4013e5: mov byte ptr [rbp - 0x2f], 0x4c
+    0x4013e9: mov byte ptr [rbp - 0x2e], 0x41
+    0x4013ed: mov byte ptr [rbp - 0x2d], 0x47
+    stored bytes: FLAG{dump_the_code_after_it_decrypts}
+    check: Flag: Correct!
+[+] FLAG: FLAG{dump_the_code_after_it_decrypts}

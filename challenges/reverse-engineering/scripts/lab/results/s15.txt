@@ -1,0 +1,6 @@
+    checks in main: 50 puts calls (one per failure branch)
+[*] explore(find='Correct' in stdout, avoid='Nope'/'Almost')
+    simulation manager: <SimulationManager with 1 found, 31 avoid>
+    solved stdin: b'FLAG{let_angr_walk_every_path}'
+    check: Flag: Correct!
+[+] FLAG: FLAG{let_angr_walk_every_path}

@@ -52,7 +52,7 @@
 
 The crackme calls `ptrace(PTRACE_TRACEME)` and quits under a debugger; otherwise it decodes the flag into memory and compares it with your input via `strcmp`.
 
-Challenge files (`public/06/`): `crackme`, `crackme.patched`
+Challenge files (`public/06/`): `crackme`
 
 <!-- BEGIN demo-code s06 -->
 _File: `challenges/reverse-engineering/scripts/lab/solves/s06_antidebug.py`_

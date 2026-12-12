@@ -1,0 +1,6 @@
+    sections: type(6B), function(2B), memory(3B), export(18B), code(70B), data(36B)
+    data segment: 29 bytes at memory offset 1024
+    xor constant (i32.const k before i32.xor 0x73): 0x42
+[*] Invert: in[i] = ((expected[i] - i) & 255) ^ k
+    check: Correct!
+[+] FLAG: FLAG{wasm_is_a_stack_machine}

@@ -1,0 +1,9 @@
+function check(s) {
+  const k = [152, 34, 188, 149, 79];
+  const t = "de6fffd130f54bd4f619f75fd1f41ee35df2f232fc56c9e908f550c2d638f540";
+  return s.split('').map((c, i) => (c.charCodeAt(0) ^ k[i % k.length] ^ i).toString(16).padStart(2, '0')).join('') === t;
+}
+
+FLAG{hook_eval_to_unpack_the_js}
+Correct!
+[+] FLAG: FLAG{hook_eval_to_unpack_the_js}

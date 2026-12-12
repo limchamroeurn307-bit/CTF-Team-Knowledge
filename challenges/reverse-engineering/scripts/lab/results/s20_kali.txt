@@ -1,0 +1,11 @@
+0xedb88320
+00000000: 5341 5645 0100 0700 9600 0000 706c 6179  SAVE........play
+00000010: 6572 3100 0000 0000 0000 0000 5685 9402  er1.........V...
+Welcome back player1: level 7, 150 gold
+Shop: the flag costs 1000000 gold.
+[*] new crc32 f7bb1d2d
+00000000: 5341 5645 0100 0700 4042 0f00 706c 6179  SAVE....@B..play
+00000010: 6572 3100 0000 0000 0000 0000 2d1d bbf7  er1.........-...
+Welcome back player1: level 7, 1000000 gold
+Shop: you bought the flag: FLAG{fix_the_checksum_get_rich}
+[+] FLAG: FLAG{fix_the_checksum_get_rich}
