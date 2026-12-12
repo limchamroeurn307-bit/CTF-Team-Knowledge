@@ -1,0 +1,5 @@
+[*] Block size: input length at which the ciphertext grows
+    block size: 16
+    ECB check (identical blocks repeat): True
+    secret: b'FLAG{byte_at_a_time_ecb}'
+[+] FLAG: FLAG{byte_at_a_time_ecb}

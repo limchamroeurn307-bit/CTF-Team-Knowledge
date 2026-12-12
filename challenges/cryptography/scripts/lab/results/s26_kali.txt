@@ -1,0 +1,5 @@
+    pbkdf2_sha256, 1000 iterations, salt ab7eed766272787b
+    2772 candidates
+    password: falcon1999
+FLAG{low_iterations_crack_fast}
+[+] FLAG: FLAG{low_iterations_crack_fast}

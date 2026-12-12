@@ -1,0 +1,4 @@
+    43,356 tries, prefix 08c02a34
+    check: 08c02a34 = 08c02a34
+    collision! FLAG{birthday_bound_on_32_bits}
+[+] FLAG: FLAG{birthday_bound_on_32_bits}

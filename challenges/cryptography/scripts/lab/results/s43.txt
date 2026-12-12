@@ -1,0 +1,4 @@
+    tries: 43,356 (expected about 65,536)
+    collision: aa3ef45920bcb31f / 1432de38f3c5aa00 -> 08c02a34
+    server: collision! FLAG{birthday_bound_on_32_bits}
+[+] FLAG: FLAG{birthday_bound_on_32_bits}

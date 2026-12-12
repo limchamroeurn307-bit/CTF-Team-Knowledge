@@ -1,0 +1,3 @@
+    CRT modulus 1534 bits, exact cube root: True
+FLAG{crt_then_cube_root}
+[+] FLAG: FLAG{crt_then_cube_root}

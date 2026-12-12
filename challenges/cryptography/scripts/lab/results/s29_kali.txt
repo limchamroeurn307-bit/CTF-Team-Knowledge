@@ -1,0 +1,5 @@
+    20 moduli, ciphertext for index 5
+    shares a prime with index 13
+RSA key ok
+FLAG{gcd_finds_shared_primes}
+[+] FLAG: FLAG{gcd_finds_shared_primes}

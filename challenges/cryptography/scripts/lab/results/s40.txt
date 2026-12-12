@@ -1,0 +1,8 @@
+    messages: 21, lengths 35-52
+[*] Statistics: per column, the keystream byte that makes the column look most like English
+[*] Crib: one line should start with 'flag: FLAG{'. Try it at the start of each line and keep the line where it turns the same columns of all other lines into lowercase words; fixes the first columns
+    the backup finished at midnight without any errors
+    please remember to rotate the database passwords
+    the new interns start on monday morning at nine
+    flag: FLAG{many_time_pad_is_no_pad}
+[+] FLAG: FLAG{many_time_pad_is_no_pad}

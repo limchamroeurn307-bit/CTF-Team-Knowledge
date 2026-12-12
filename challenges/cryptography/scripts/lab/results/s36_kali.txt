@@ -1,0 +1,4 @@
+    seeds 1795132800..1795219199 (2026-11-20 UTC)
+    seed 1795185429 = 2026-11-20 14:37:09 UTC, key a47a8f1d142654dc3d91d3c9aca88939
+FLAG{time_is_a_bad_seed}
+[+] FLAG: FLAG{time_is_a_bad_seed}

@@ -1,13 +1,14 @@
-# Crypto lab (work in progress)
+# Crypto lab
 
-Local, deterministic reproductions of the 44 cryptography challenge types planned for `challenges/cryptography/challenge-types/`, plus reference solves. The same design as the web lab: a type counts as **verified** only when its solve script recovers the expected flag.
+Local, deterministic reproductions of the 44 cryptography challenge types in `challenges/cryptography/challenge-types/`, plus reference solves. The same design as the web lab: a type counts as **verified** only when its solve script recovers the expected flag.
 
-**Status:** artifact generators and oracle services exist for all 44 types; **solves 01–15 written and passing (15/15)**; 16–44 still to write. See [RESULTS.md](RESULTS.md) for the latest run.
+**Status:** all 44 types have a Python solve (`solves/sNN_*.py`) and a Kali terminal solve (`solves/sNN_*.sh`); **44/44 and 44/44 PASS**. See [RESULTS.md](RESULTS.md) for the latest run and [EXERCISES.md](EXERCISES.md) to practise.
 
 ```bash
 python3 run_all.py            # generate public/ artifacts, start services, run every solve that exists
 python3 run_all.py 14         # one demo
 python3 run_all.py --serve    # practice: generate + start the oracles, then wait (Ctrl+C)
+python3 run_all.py --kali-only  # only the Kali terminal solves
 ```
 
 | Part | Contents |

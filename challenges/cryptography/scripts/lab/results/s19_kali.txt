@@ -1,0 +1,2 @@
+FLAG{same_key_same_nonce_same_stream}
+[+] FLAG: FLAG{same_key_same_nonce_same_stream}

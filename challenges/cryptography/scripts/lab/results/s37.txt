@@ -1,0 +1,4 @@
+    outputs: 624
+[*] Check: re-tempering the recovered state reproduces the draws, then predict the next getrandbits(128)
+    prize: b'FLAG{six_hundred_twenty_four_outputs}'
+[+] FLAG: FLAG{six_hundred_twenty_four_outputs}

@@ -1,0 +1,2 @@
+FLAG{padding_errors_leak_plaintext}
+[+] FLAG: FLAG{padding_errors_leak_plaintext}

@@ -1,0 +1,10 @@
+    pos 0: 'a' 30 ms
+    pos 1: '2' 60 ms
+    pos 2: '2' 90 ms
+    pos 3: '5' 120 ms
+    pos 4: '4' 151 ms
+    pos 5: 'd' 181 ms
+    pos 6: '5' 211 ms
+    pos 7: '8' 241 ms
+    token a2254d58 -> granted: FLAG{each_correct_char_takes_longer}
+[+] FLAG: FLAG{each_correct_char_takes_longer}

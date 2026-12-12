@@ -1,0 +1,5 @@
+    known keystream bits: 168
+    linear complexity: 31
+[*] Extend: s[n] = XOR of c[i] * s[n-i]
+    plaintext: b'-----BEGIN FLAG-----\nFLAG{berlekamp_massey_rebuilds_lfsr}\n-----END FLAG-----\n'
+[+] FLAG: FLAG{berlekamp_massey_rebuilds_lfsr}

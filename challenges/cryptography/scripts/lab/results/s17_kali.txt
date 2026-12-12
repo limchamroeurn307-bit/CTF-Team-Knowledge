@@ -1,0 +1,4 @@
+    profile service: register <email> | login <hex>
+    token 2 blocks: 15302912c51a4d7de3553fe793318f6c deaebb53269776f2e6ef8db3212afa47 29b1b56ad99668dd70c6c8a0c5c934f2 
+welcome admin: FLAG{ecb_blocks_are_lego}
+[+] FLAG: FLAG{ecb_blocks_are_lego}

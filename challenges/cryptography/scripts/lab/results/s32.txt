@@ -1,0 +1,3 @@
+    e size: 1022 bits (huge e is the hint for a small d)
+    convergent #141: d = 1647076973752548541448954592404099473715041898237953520212338550157348623 (240 bits)
+[+] FLAG: FLAG{continued_fractions_find_small_d}

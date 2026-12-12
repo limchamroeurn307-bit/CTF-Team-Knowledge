@@ -1,0 +1,2 @@
+    shared secret 119788069727... -> FLAG{public_key_of_one_is_not_a_key}
+[+] FLAG: FLAG{public_key_of_one_is_not_a_key}

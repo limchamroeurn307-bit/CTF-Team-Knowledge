@@ -1,0 +1,6 @@
+[*] Token 1: choose the email so that block 2 is exactly 'admin' + PKCS#7 padding
+[*] Token 2: choose the email length so that 'role=' ends a block (6 + 13 + 13 = 32)
+    token 2 blocks: ['15302912c51a4d7de3553fe793318f6c', 'deaebb53269776f2e6ef8db3212afa47', '29b1b56ad99668dd70c6c8a0c5c934f2']
+[*] Forged token = first two blocks of token 2 + the 'admin' block of token 1
+    server: welcome admin: FLAG{ecb_blocks_are_lego}
+[+] FLAG: FLAG{ecb_blocks_are_lego}

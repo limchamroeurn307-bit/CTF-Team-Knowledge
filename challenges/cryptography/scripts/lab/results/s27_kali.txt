@@ -1,0 +1,4 @@
+    decrypt c      -> nice try
+    decrypt c*2^e  -> 8c98828ef6e8caf0e8c4deded6bee4e6c2bed2e6...
+FLAG{textbook_rsa_is_malleable}
+[+] FLAG: FLAG{textbook_rsa_is_malleable}

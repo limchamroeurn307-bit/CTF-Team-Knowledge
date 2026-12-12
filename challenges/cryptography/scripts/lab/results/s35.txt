@@ -1,0 +1,4 @@
+    p - 1 factors: 14 primes, largest 20 bits
+[*] sympy.discrete_log uses Pohlig-Hellman for smooth orders (Sage: discrete_log(Mod(h,p), Mod(g,p)))
+    x: 8277026257227070461447891844372861992980325022943260010563676957603639607122
+[+] FLAG: FLAG{pohlig_hellman_splits_the_group}

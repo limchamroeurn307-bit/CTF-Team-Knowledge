@@ -1,0 +1,3 @@
+    sizes: n 2048 bits, c 787 bits (c << n: no modular reduction happened)
+    exact cube root: True
+[+] FLAG: FLAG{cube_root_no_modulus_needed}

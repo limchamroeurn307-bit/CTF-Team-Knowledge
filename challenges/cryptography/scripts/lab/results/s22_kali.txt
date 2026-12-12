@@ -1,0 +1,3 @@
+    a = b = 0 (cusp), d = 271408535759237705527355015533539228574688932360524476771789
+FLAG{singular_curve_is_not_a_curve}
+[+] FLAG: FLAG{singular_curve_is_not_a_curve}

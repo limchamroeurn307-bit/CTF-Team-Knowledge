@@ -23,6 +23,7 @@ def c28(flag, out):
     q = int(nextprime(p + r.getrandbits(200)))
     n, e = p * q, 65537
     rsa_out(out, "pub.json", n=n, e=e, c=pow(bytes_to_long(flag.encode()), e, n))
+    write(out, "README.txt", "Our key generator picks p, then searches for the next prime after p for q (plus a little noise).\n")
 
 
 def c29(flag, out):
@@ -43,6 +44,7 @@ def c30(flag, out):
     r = rng("30")
     n = getPrime(1024, randfunc=r.randbytes) * getPrime(1024, randfunc=r.randbytes)
     rsa_out(out, "pub.json", n=n, e=3, c=pow(bytes_to_long(flag.encode()), 3, n))
+    write(out, "README.txt", "2048-bit RSA, e = 3, textbook (no padding). The message is short.\n")
 
 
 def c31(flag, out):
@@ -92,6 +94,7 @@ def c34(flag, out):
     q = getPrime(512, randfunc=r.randbytes)
     n, e = p * q, 65537
     rsa_out(out, "pub.json", n=n, e=e, c=pow(bytes_to_long(flag.encode()), e, n))
+    write(out, "README.txt", "Our prime generator multiplies many small random primes together and adds 1 until it gets a prime.\n")
 
 
 def c35(flag, out):

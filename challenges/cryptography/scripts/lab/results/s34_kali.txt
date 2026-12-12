@@ -1,0 +1,5 @@
+    n: 1012 bits, e = 65537
+    p = 341370461404546267099475118871...
+RSA key ok
+FLAG{smooth_p_minus_one}
+[+] FLAG: FLAG{smooth_p_minus_one}

@@ -1,0 +1,4 @@
+    message: b'user=guest&expires=2027-01-01'
+    secret length: 29
+    server: valid. FLAG{sha256_state_continues}
+[+] FLAG: FLAG{sha256_state_continues}

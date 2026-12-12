@@ -1,0 +1,4 @@
+[*] keystream = report XOR report.enc (known plaintext)
+    keystream bytes: 139
+    flag.txt: b'FLAG{same_key_same_nonce_same_stream}'
+[+] FLAG: FLAG{same_key_same_nonce_same_stream}

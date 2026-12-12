@@ -53,3 +53,18 @@ class Remote:
 
     def close(self):
         self.s.close()
+
+
+def aes_cbc_decrypt(key: bytes, iv_ct: bytes) -> bytes:
+    """IV || ciphertext -> plaintext (PKCS#7 removed). Raises ValueError on bad padding."""
+    from Crypto.Cipher import AES
+    from Crypto.Util.Padding import unpad
+    return unpad(AES.new(key, AES.MODE_CBC, iv_ct[:16]).decrypt(iv_ct[16:]), 16)
+
+
+def try_key(key: bytes, iv_ct: bytes):
+    """Decrypt and return the flag if the key is right, else None."""
+    try:
+        return find_flag(aes_cbc_decrypt(key, iv_ct))
+    except ValueError:
+        return None

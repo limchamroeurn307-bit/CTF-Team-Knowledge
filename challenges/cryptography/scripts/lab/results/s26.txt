@@ -1,0 +1,4 @@
+    format: pbkdf2_sha256, 1000 iterations, salt ab7eed766272787b
+[*] 36 words x years 1950-2026 = 2772 PBKDF2 computations
+    password: falcon1999 (0.3s)
+[+] FLAG: FLAG{low_iterations_crack_fast}

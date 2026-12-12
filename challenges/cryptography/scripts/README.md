@@ -18,6 +18,16 @@ Tested by `python3 challenges/shared/scripts/tests/run_tests.py` (see [TEST_RESU
 
 Hex and base64 input is detected automatically; use `-` to read stdin.
 
+**Modern crypto (AES, RSA, DH, ECC, PRNGs, oracles): no generic team script.** These attacks depend on the exact bug, so start from the lab solve for the matching type guide and adapt it (each is short and commented):
+
+| Situation | Copy and adapt |
+|---|---|
+| Recovered a key, need to decrypt IV‖AES-CBC | `lab/solves/common.py` `try_key()` / `aes_cbc_decrypt()` |
+| Talk to an `nc` oracle line by line | `lab/solves/common.py` `Remote(port)` (Python) or the `coproc ncat` pattern in any `lab/solves/s17–s27*.sh` |
+| Have p for an RSA key, want openssl to decrypt | the last lines of `lab/solves/s28_fermat.sh` (PEM from p, `openssl pkeyutl` raw) |
+| Byte-by-byte oracle attacks | `s41_padding_oracle.py`, `s44_ecb_byte_at_a_time.py`, `s39_timing.py` |
+| Big-number attacks | `s28`–`s35` (Fermat, gcd, roots, Bézout, Wiener, CRT, p−1, Pohlig-Hellman) |
+
 ## Scripts
 | Script | What it does | Limitations |
 |---|---|---|
@@ -25,6 +35,6 @@ Hex and base64 input is detected automatically; use `-` to read stdin.
 | [`xor_breaker.py`](xor_breaker.py) | Single-byte brute force; repeating-key (Hamming key size, picks the shortest near-best size); key recovery from known plaintext or file headers (PNG/ZIP/PDF/GIF/JPG) | English scoring needs long text; binary plaintext → use `known` |
 
 ## Local lab
-[`lab/`](lab/): generators and oracle services for 44 crypto challenge types, reference solves (verified so far: see [lab/RESULTS.md](lab/RESULTS.md)) and [practice exercises](lab/EXERCISES.md).
+[`lab/`](lab/): generators and oracle services for 44 crypto challenge types, reference solves (44/44 verified, see [lab/RESULTS.md](lab/RESULTS.md)) and [practice exercises](lab/EXERCISES.md) C01–C44.
 
 **Kali terminal solutions:** each lab challenge also has `lab/solves/sNN_*.sh`, the same solve with standard Kali tools; `python3 lab/run_all.py --kali-only` runs just those. They appear in each type guide under *Kali terminal solution*.

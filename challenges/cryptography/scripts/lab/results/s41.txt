@@ -1,0 +1,6 @@
+    blocks: IV + 3 ciphertext blocks
+    block 1: b'FLAG{padding_err'
+    block 2: b'ors_leak_plainte'
+    block 3: b'xt}\r\r\r\r\r\r\r\r\r\r\r\r\r'
+    plaintext: b'FLAG{padding_errors_leak_plaintext}'
+[+] FLAG: FLAG{padding_errors_leak_plaintext}

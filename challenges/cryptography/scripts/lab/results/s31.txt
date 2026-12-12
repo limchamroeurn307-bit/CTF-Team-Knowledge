@@ -1,0 +1,2 @@
+    Bezout: 30841*17 + -8*65537 = 1
+[+] FLAG: FLAG{bezout_breaks_common_modulus}

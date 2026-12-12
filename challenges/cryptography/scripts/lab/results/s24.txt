@@ -1,0 +1,5 @@
+    sign role=user: bb
+    sign role=admin: refused
+[*] Try all 256 two-hex-digit tags for 'role=admin'
+    tag 16: valid. FLAG{truncated_mac_is_guessable}
+[+] FLAG: FLAG{truncated_mac_is_guessable}

@@ -1,0 +1,12 @@
+[*] For each position: time every hex digit (best of 2 runs); the slowest one is correct
+    pos 0: 'a' 30 ms (next best 0 ms)
+    pos 1: '2' 60 ms (next best 30 ms)
+    pos 2: '2' 91 ms (next best 61 ms)
+    pos 3: '5' 121 ms (next best 91 ms)
+    pos 4: '4' 151 ms (next best 121 ms)
+    pos 5: 'd' 181 ms (next best 151 ms)
+    pos 6: '5' 211 ms (next best 181 ms)
+    pos 7: '8' 242 ms (next best 211 ms)
+    token: a2254d58
+    server: granted: FLAG{each_correct_char_takes_longer}
+[+] FLAG: FLAG{each_correct_char_takes_longer}

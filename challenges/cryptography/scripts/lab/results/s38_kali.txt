@@ -1,0 +1,6 @@
+    168 known bits, linear complexity 31
+-----BEGIN FLAG-----
+FLAG{berlekamp_massey_rebuilds_lfsr}
+-----END FLAG-----
+
+[+] FLAG: FLAG{berlekamp_massey_rebuilds_lfsr}

@@ -1,0 +1,5 @@
+[*] Forward table: DES_k1(P) for all 65,536 seeds
+[*] Backward: DES^-1_k2(C) for all seeds, look it up in the table
+    seeds: k1 seed 41804, k2 seed 47677
+    plaintext: b'FLAG{meet_in_the_middle_halves_the_work}'
+[+] FLAG: FLAG{meet_in_the_middle_halves_the_work}

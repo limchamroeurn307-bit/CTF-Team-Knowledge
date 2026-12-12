@@ -1,0 +1,3 @@
+    n = 149606237781104446390956923 = 10072283276977 x 14853259550699
+FLAG{small_n_factors_fast}
+[+] FLAG: FLAG{small_n_factors_fast}

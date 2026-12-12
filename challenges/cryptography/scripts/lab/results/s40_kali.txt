@@ -1,0 +1,22 @@
+the backup finished at midnight without any errors
+please remember to rotate the database passwords
+the new interns start on monday morning at nine
+lunch will be provided in the large meeting room
+do not forget to lock the server room door tonight
+the printer on the second floor is broken again
+we moved the weekly meeting to thursday afternoon
+the vpn certificate expires at the end of the montl
+security training is mandatory for every employee
+the coffee machine has been repaired by the vendor
+our website traffic doubled after the announcement
+please submit your expense reports before friday
+the fire alarm test is scheduled for wednesday nooj
+remember that the parking lot will be closed today
+the quarterly review slides are in the shared driva
+two new laptops arrived and need to be configured
+the firewall rules were updated by the network teai
+customer feedback has been mostly positive this wea 
+the elevator in building b is under maintenance nos
+we are hiring two more engineers for the cloud teai
+flag: FLAG{many_time_pad_is_no_pad}
+[+] FLAG: FLAG{many_time_pad_is_no_pad}

@@ -1,0 +1,5 @@
+    n: 149606237781104446390956923 (87 bits)
+[*] Factor n (sympy factorint; Pollard rho / ECM inside). factordb.com or yafu for bigger n
+    p, q: 14853259550699, 10072283276977
+    plaintext: b'FLAG{small_n_factors_fast}'
+[+] FLAG: FLAG{small_n_factors_fast}

@@ -1,0 +1,4 @@
+    c: 787 bits, n: 2048 bits
+    exact cube root: True
+FLAG{cube_root_no_modulus_needed}
+[+] FLAG: FLAG{cube_root_no_modulus_needed}

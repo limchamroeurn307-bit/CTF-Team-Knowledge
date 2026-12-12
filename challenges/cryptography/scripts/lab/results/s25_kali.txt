@@ -1,0 +1,4 @@
+    r values:  2 11429946983874503900;
+    d = 81047190887738764025421856365634358796463962613534388562989028496160504583611
+FLAG{reused_k_leaks_the_private_key}
+[+] FLAG: FLAG{reused_k_leaks_the_private_key}

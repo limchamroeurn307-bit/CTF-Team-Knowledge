@@ -6,7 +6,7 @@ Layout (same for every category): `challenges/<category>/challenge-types/<type>/
 | Category | Owner | Type guides | Tools | Scripts | Lab / practice |
 |---|---|---|---|---|---|
 | web | P4 | 42 | [tools](challenges/web/tools/README.md) | [7 scripts](challenges/web/scripts/README.md) | [lab](challenges/web/scripts/lab/) 42/42 PASS · [exercises](challenges/web/scripts/lab/EXERCISES.md) |
-| cryptography | P2 | 15 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 15/15 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
+| cryptography | P2 | 44 | [tools](challenges/cryptography/tools/README.md) | [2 scripts](challenges/cryptography/scripts/README.md) | [lab](challenges/cryptography/scripts/lab/) 44/44 PASS · [exercises](challenges/cryptography/scripts/lab/EXERCISES.md) |
 | pwn | P3 | 8 | [tools](challenges/pwn/tools/README.md) | [3 scripts](challenges/pwn/scripts/README.md) | [lab](challenges/pwn/scripts/lab/) 8/8 PASS · [exercises](challenges/pwn/scripts/lab/EXERCISES.md) |
 | reverse-engineering | P1 | 8 | [tools](challenges/reverse-engineering/tools/README.md) | [3 scripts](challenges/reverse-engineering/scripts/README.md) | [lab](challenges/reverse-engineering/scripts/lab/) 8/8 PASS · [exercises](challenges/reverse-engineering/scripts/lab/EXERCISES.md) |
 | digital-forensics | P1 | 10 | [tools](challenges/digital-forensics/tools/README.md) | [3 scripts](challenges/digital-forensics/scripts/README.md) | [lab](challenges/digital-forensics/scripts/lab/) 10/10 PASS · [exercises](challenges/digital-forensics/scripts/lab/EXERCISES.md) |
@@ -63,7 +63,7 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 40 | [Source Code Review (White-Box Web)](challenges/web/challenge-types/source-code-review/README.md) | Advanced | Intermediate → Advanced | [`s40_review.py`](challenges/web/scripts/lab/solves/s40_review.py) |
 | 41 | [Container and Deployment Misconfiguration](challenges/web/challenge-types/container-and-deployment-misconfiguration/README.md) | Advanced | Beginner → Intermediate | [`s41_git.py`](challenges/web/scripts/lab/solves/s41_git.py) |
 | 42 | [Web Cryptography Mistakes](challenges/web/challenge-types/web-cryptography-mistakes/README.md) | Advanced | Intermediate → Advanced | [`s42_cbc.py`](challenges/web/scripts/lab/solves/s42_cbc.py) |
-### Cryptography (15)
+### Cryptography (44)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
 | 01 | [Caesar / ROT cipher](challenges/cryptography/challenge-types/caesar-cipher/README.md) | Classical | Beginner | [`s01_caesar.py`](challenges/cryptography/scripts/lab/solves/s01_caesar.py) |
@@ -81,6 +81,35 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 | 13 | [Single-byte XOR](challenges/cryptography/challenge-types/single-byte-xor/README.md) | XOR | Beginner | [`s13_single_xor.py`](challenges/cryptography/scripts/lab/solves/s13_single_xor.py) |
 | 14 | [Repeating-key XOR](challenges/cryptography/challenge-types/repeating-key-xor/README.md) | XOR | Intermediate | [`s14_repeating_xor.py`](challenges/cryptography/scripts/lab/solves/s14_repeating_xor.py) |
 | 15 | [Bitwise transformation chains](challenges/cryptography/challenge-types/bitwise-transforms/README.md) | XOR | Beginner → Intermediate | [`s15_bitwise.py`](challenges/cryptography/scripts/lab/solves/s15_bitwise.py) |
+| 16 | [Weak key derivation (PIN- and password-derived keys)](challenges/cryptography/challenge-types/weak-key-derivation/README.md) | Symmetric | Beginner | [`s16_pin_key.py`](challenges/cryptography/scripts/lab/solves/s16_pin_key.py) |
+| 17 | [AES-ECB block cut-and-paste](challenges/cryptography/challenge-types/ecb-cut-and-paste/README.md) | Symmetric | Intermediate | [`s17_ecb_cut_paste.py`](challenges/cryptography/scripts/lab/solves/s17_ecb_cut_paste.py) |
+| 18 | [Meet-in-the-middle (double encryption)](challenges/cryptography/challenge-types/meet-in-the-middle/README.md) | Symmetric | Intermediate | [`s18_meet_in_the_middle.py`](challenges/cryptography/scripts/lab/solves/s18_meet_in_the_middle.py) |
+| 19 | [Stream cipher key/nonce reuse (CTR, ChaCha20)](challenges/cryptography/challenge-types/stream-nonce-reuse/README.md) | Symmetric | Beginner → Intermediate | [`s19_nonce_reuse.py`](challenges/cryptography/scripts/lab/solves/s19_nonce_reuse.py) |
+| 20 | [RSA basics and small moduli](challenges/cryptography/challenge-types/rsa-small-modulus/README.md) | Public key | Beginner | [`s20_small_rsa.py`](challenges/cryptography/scripts/lab/solves/s20_small_rsa.py) |
+| 21 | [Diffie-Hellman with unchecked public keys](challenges/cryptography/challenge-types/diffie-hellman-invalid-key/README.md) | Public key | Intermediate | [`s21_dh_invalid_key.py`](challenges/cryptography/scripts/lab/solves/s21_dh_invalid_key.py) |
+| 22 | [Elliptic curves: singular curves](challenges/cryptography/challenge-types/elliptic-curve-singular/README.md) | Public key | Intermediate → Advanced | [`s22_singular_curve.py`](challenges/cryptography/scripts/lab/solves/s22_singular_curve.py) |
+| 23 | [Password hashes: wordlists and rules](challenges/cryptography/challenge-types/password-cracking-rules/README.md) | Hashes | Beginner → Intermediate | [`s23_wordlist_rules.py`](challenges/cryptography/scripts/lab/solves/s23_wordlist_rules.py) |
+| 24 | [MACs with short or truncated tags](challenges/cryptography/challenge-types/truncated-mac/README.md) | Hashes | Beginner | [`s24_truncated_mac.py`](challenges/cryptography/scripts/lab/solves/s24_truncated_mac.py) |
+| 25 | [ECDSA nonce reuse](challenges/cryptography/challenge-types/ecdsa-nonce-reuse/README.md) | Public key | Intermediate | [`s25_ecdsa_nonce_reuse.py`](challenges/cryptography/scripts/lab/solves/s25_ecdsa_nonce_reuse.py) |
+| 26 | [PBKDF2 and slow hashes with weak parameters](challenges/cryptography/challenge-types/slow-hash-weak-parameters/README.md) | Hashes | Beginner → Intermediate | [`s26_pbkdf2_crack.py`](challenges/cryptography/scripts/lab/solves/s26_pbkdf2_crack.py) |
+| 27 | [Textbook RSA malleability (decryption oracle)](challenges/cryptography/challenge-types/rsa-malleability/README.md) | Public key | Intermediate | [`s27_rsa_malleability.py`](challenges/cryptography/scripts/lab/solves/s27_rsa_malleability.py) |
+| 28 | [RSA: close primes (Fermat factorisation)](challenges/cryptography/challenge-types/rsa-fermat-factoring/README.md) | RSA attacks | Beginner → Intermediate | [`s28_fermat.py`](challenges/cryptography/scripts/lab/solves/s28_fermat.py) |
+| 29 | [RSA: shared primes across keys (GCD)](challenges/cryptography/challenge-types/rsa-shared-primes/README.md) | RSA attacks | Beginner | [`s29_shared_prime.py`](challenges/cryptography/scripts/lab/solves/s29_shared_prime.py) |
+| 30 | [RSA: small e without padding (cube root)](challenges/cryptography/challenge-types/rsa-small-exponent/README.md) | RSA attacks | Beginner | [`s30_small_e.py`](challenges/cryptography/scripts/lab/solves/s30_small_e.py) |
+| 31 | [RSA: common modulus attack](challenges/cryptography/challenge-types/rsa-common-modulus/README.md) | RSA attacks | Intermediate | [`s31_common_modulus.py`](challenges/cryptography/scripts/lab/solves/s31_common_modulus.py) |
+| 32 | [RSA: small private exponent (Wiener)](challenges/cryptography/challenge-types/rsa-wiener/README.md) | RSA attacks | Intermediate | [`s32_wiener.py`](challenges/cryptography/scripts/lab/solves/s32_wiener.py) |
+| 33 | [RSA: Håstad broadcast attack](challenges/cryptography/challenge-types/rsa-hastad-broadcast/README.md) | RSA attacks | Intermediate | [`s33_hastad.py`](challenges/cryptography/scripts/lab/solves/s33_hastad.py) |
+| 34 | [RSA: smooth p−1 (Pollard p−1)](challenges/cryptography/challenge-types/rsa-pollard-p-minus-1/README.md) | RSA attacks | Intermediate | [`s34_pollard_pm1.py`](challenges/cryptography/scripts/lab/solves/s34_pollard_pm1.py) |
+| 35 | [Discrete log in smooth groups (Pohlig-Hellman)](challenges/cryptography/challenge-types/discrete-log-pohlig-hellman/README.md) | Discrete log | Intermediate | [`s35_pohlig_hellman.py`](challenges/cryptography/scripts/lab/solves/s35_pohlig_hellman.py) |
+| 36 | [Predictable PRNG seeds (time-based)](challenges/cryptography/challenge-types/weak-prng-seed/README.md) | Randomness | Beginner → Intermediate | [`s36_time_seed.py`](challenges/cryptography/scripts/lab/solves/s36_time_seed.py) |
+| 37 | [Mersenne Twister (MT19937) state recovery](challenges/cryptography/challenge-types/mersenne-twister-prediction/README.md) | Randomness | Intermediate | [`s37_mt19937.py`](challenges/cryptography/scripts/lab/solves/s37_mt19937.py) |
+| 38 | [LFSR keystreams (Berlekamp-Massey)](challenges/cryptography/challenge-types/lfsr-keystream/README.md) | Randomness | Intermediate | [`s38_lfsr.py`](challenges/cryptography/scripts/lab/solves/s38_lfsr.py) |
+| 39 | [Timing side channels](challenges/cryptography/challenge-types/timing-side-channel/README.md) | Oracles & side channels | Intermediate | [`s39_timing.py`](challenges/cryptography/scripts/lab/solves/s39_timing.py) |
+| 40 | [Many-time pad (keystream reuse across many messages)](challenges/cryptography/challenge-types/many-time-pad/README.md) | Symmetric | Intermediate | [`s40_many_time_pad.py`](challenges/cryptography/scripts/lab/solves/s40_many_time_pad.py) |
+| 41 | [CBC padding oracle](challenges/cryptography/challenge-types/cbc-padding-oracle/README.md) | Oracles & side channels | Intermediate → Advanced | [`s41_padding_oracle.py`](challenges/cryptography/scripts/lab/solves/s41_padding_oracle.py) |
+| 42 | [Hash length extension](challenges/cryptography/challenge-types/hash-length-extension/README.md) | Hashes | Intermediate | [`s42_length_extension.py`](challenges/cryptography/scripts/lab/solves/s42_length_extension.py) |
+| 43 | [Hash collisions and the birthday bound](challenges/cryptography/challenge-types/hash-collisions-birthday/README.md) | Hashes | Beginner → Intermediate | [`s43_birthday.py`](challenges/cryptography/scripts/lab/solves/s43_birthday.py) |
+| 44 | [ECB byte-at-a-time (chosen-plaintext)](challenges/cryptography/challenge-types/ecb-byte-at-a-time/README.md) | Oracles & side channels | Intermediate | [`s44_ecb_byte_at_a_time.py`](challenges/cryptography/scripts/lab/solves/s44_ecb_byte_at_a_time.py) |
 ### PWN (8)
 | # | Type guide | Group | Difficulty | Worked example |
 |---|---|---|---|---|
@@ -139,7 +168,6 @@ Every type guide has: Overview · Recognition · Prerequisites · Tools (incl. s
 ## Planned types (not written yet)
 Type folders are created only when their guide is written (no empty folders).
 
-- **cryptography:** (lab types 16–44, solves in progress) PIN-derived keys, AES modes (ECB/CBC/CTR/GCM), DES/2DES meet-in-the-middle, ChaCha20 nonce reuse, RSA basics, Diffie-Hellman, ECC (singular curves), hashes/HMAC/signatures (ECDSA nonce reuse), password hashing, padding · Fermat factoring, shared primes, small e, common modulus, Wiener, Håstad, Pohlig-Hellman/smooth p−1, weak RNG seeds, MT19937 prediction, LFSR, timing side channel, padding oracle, length extension, hash collisions, chosen plaintext/ciphertext (ECB byte-at-a-time).
 - **pwn:** heap (use-after-free, double free, tcache poisoning, heap overflow), PIE leaks and partial overwrites, GOT overwrite, stack pivot, off-by-one, seccomp + ORW, SROP, ret2csu/ret2dlresolve, race conditions/TOCTOU, kernel basics.
 - **reverse-engineering:** Go/Rust binaries, Java/Android (jadx), .NET, JavaScript/WASM, custom VMs and bytecode, symbolic execution (angr), anti-VM, self-modifying code, network protocols, firmware, game/save files, malware-style samples.
 - **digital-forensics:** memory images (Volatility), disk images and deleted files (Sleuth Kit), Windows registry and event logs, email (EML/MBOX headers), audio steganography and spectrograms, PDF/Office internals, cloud and application logs, timelines.

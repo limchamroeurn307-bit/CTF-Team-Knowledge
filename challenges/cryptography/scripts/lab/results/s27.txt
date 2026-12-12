@@ -1,0 +1,4 @@
+    decrypt c: nice try
+[*] Ask for c' = c * 2^e mod n; the answer is 2m; divide by 2
+    plaintext: b'FLAG{textbook_rsa_is_malleable}'
+[+] FLAG: FLAG{textbook_rsa_is_malleable}

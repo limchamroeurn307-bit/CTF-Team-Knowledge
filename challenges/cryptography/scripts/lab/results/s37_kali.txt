@@ -1,0 +1,4 @@
+    624 draws
+    predicted key 08ada63b77eb7b9a7f764d907760d4ca
+FLAG{six_hundred_twenty_four_outputs}
+[+] FLAG: FLAG{six_hundred_twenty_four_outputs}

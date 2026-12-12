@@ -1,0 +1,6 @@
+[*] Two points on y^2 = x^3 + ax + b give two linear equations in a and b
+    a, b: 0, 0
+    discriminant 4a^3 + 27b^2 mod p: 0
+[*] Discriminant 0 and a = b = 0: cusp. phi(x, y) = x / y turns point addition into addition mod p
+    d: 271408535759237705527355015533539228574688932360524476771789
+[+] FLAG: FLAG{singular_curve_is_not_a_curve}

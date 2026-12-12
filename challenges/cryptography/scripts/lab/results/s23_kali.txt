@@ -1,0 +1,3 @@
+    hashcat: 6490f331226005722a2cc9bf249dc91e05f1be1fec5b8e7bb2085d6196ba53ea:Mekong2026!
+FLAG{wordlist_plus_rules}
+[+] FLAG: FLAG{wordlist_plus_rules}
