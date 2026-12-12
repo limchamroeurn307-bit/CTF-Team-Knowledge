@@ -60,11 +60,12 @@ Owner decision: fill every category's planned types before anything else (order:
 | `qa_check.py` | **OK**: 220 Markdown files, 2132 links, 234 Python blocks compile, 181 type guides with all sections in order, worked examples (Python + Kali) in sync |
 
 ## Sync status
-- **GitHub** `limchamroeurn307-bit/CTF-Team-Knowledge` (**public**: owner decision 2026-12-12, keep it public; was private in session 4), `main`: session 6 content commit `4b04e28`; session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
+- **GitHub** `limchamroeurn307-bit/CTF-Team-Knowledge` (**public**: owner decision 2026-12-12, keep it public; was private in session 4), `main`: session 7 content commits `8de60da` … `57c06a5` (see sync log); session 6 content commit `4b04e28`; session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
 - **Google Drive**: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) is current (no archive changes this session). *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) keeps its session-1 content. Owner decision (2026-12-12): **no Docs changes needed**; GitHub is the working copy. Don't update or replace the Docs unless the owner asks.
 
 ## Sync log
 _(only verified operations)_
+- 2026-12-12 session 7: GitHub commits `8de60da` (PWN), `998da85` (RE), `fdebdf0` (forensics), `3747d68` (misc), `57c06a5` (OSINT) pushed; each verified with `gh api .../commits/main` right after the push (main = `57c06a5be8704ddb89c775db2af1a97b23c0d20a` at the end). No Drive changes (owner decision).
 - 2026-12-12 session 6: GitHub `4b04e28` pushed and verified (`gh api .../commits/main` = `4b04e2837e6a6b8ac1e1277e89c81b7e5f9c6396`; 44 crypto type folders listed). `gh api` reports the repository as **public** (`private: false`); visibility was not changed by this session. Owner confirmed: keep it public (README rule updated: nothing secret or unauthorised in commits).
 - 2026-12-12 session 3: GitHub `4524b76`, `545e554` verified with `gh api`; Archive Doc rebuilt in place and renamed; six extra Drive files moved to trash.
 - 2026-12-12 session 5: GitHub `59c23a1` pushed and verified (`gh api` main = `59c23a1811dc9f3e011e1ab2007f7078edd5b8da`; 8 `.sh` solves visible in the pwn lab).
