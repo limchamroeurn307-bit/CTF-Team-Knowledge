@@ -42,12 +42,13 @@ Six team-reported challenges are listed in KNOWLEDGE_INDEX as *reported but not 
 | `qa_check.py` | **OK**: 135 Markdown files, 1175 links, 152 Python blocks compile, 96 type guides with all sections in order, worked examples (Python + Kali) in sync |
 
 ## Sync status
-- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
+- **GitHub** (private) `limchamroeurn307-bit/CTF-Team-Knowledge`, `main`: session 5 content commit `59c23a1`; session 4 content commit `0ba25dd` (verified with `gh api`; all 7 categories show `challenge-types`, `scripts`, `tools`).
 - **Google Drive**: *CTF Challenge Archive* (`1OJ09p3E8BdO14ZUg5iqN_-CFsMu00z5WsAJK8DaeE-s`) is current (no archive changes this session). *CTF Master Handbook* (`1W5BoEjtd9Lt6--ZCpgXvmHtqxhWas7lYsWqvLn-NE5E`) still holds session-1 content: the Docs connector can't open it (too large); **waiting for the owner's decision** (replace it with a new short Doc built by `gdoc_requests.py handbook`, or edit by hand).
 
 ## Sync log
 _(only verified operations)_
 - 2026-12-12 session 3: GitHub `4524b76`, `545e554` verified with `gh api`; Archive Doc rebuilt in place and renamed; six extra Drive files moved to trash.
+- 2026-12-12 session 5: GitHub `59c23a1` pushed and verified (`gh api` main = `59c23a1811dc9f3e011e1ab2007f7078edd5b8da`; 8 `.sh` solves visible in the pwn lab).
 - 2026-12-12 session 4: GitHub `0ba25dd` pushed and verified (`gh api .../commits/main` = `0ba25dd967942876e8a5e7f43be3741042b3dccc`; repo private).
 
 ## Next action
