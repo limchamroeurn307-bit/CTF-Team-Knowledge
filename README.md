@@ -68,6 +68,6 @@ Every category's `scripts/README.md` starts with a **"Pick the right script"** t
 
 ## Rules
 - "Verified" means executed (see each lab's `RESULTS.md`); untested material is labelled. Never invent flags, outputs or steps.
-- No passwords, tokens, private keys, personal data, real flags or unauthorised challenge files in commits. The repository is private.
+- No passwords, tokens, private keys, personal data, real flags or unauthorised challenge files in commits. **The repository is public:** anything committed can be read by anyone.
 - Only analyse or exploit local labs and authorised CTF targets. Never execute unknown files outside a VM.
 - Google Drive folder *CTF Team Preparation* is the reading layer: **CTF Preparation Handbook** and **CTF Challenge Archive**, which link back here for details. GitHub is the source of truth.
